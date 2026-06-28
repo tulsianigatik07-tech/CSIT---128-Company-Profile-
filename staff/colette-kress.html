@@ -1,0 +1,841 @@
+<!DOCTYPE html>
+<!--
+  staff/colette-kress.html — NVIDIA Corporation
+  Individual staff profile: Colette Kress, Executive VP & CFO.
+  Part of the interlinked staff section (assignment requirement:
+  "staff page with interlinked pages").
+  PREV: jensen-huang.html | NEXT: debora-shoquist.html
+-->
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <meta name="description" content="Colette Kress — Executive VP &amp; CFO of NVIDIA Corporation. The financial architect behind NVIDIA's record-breaking revenue growth and AI era capital strategy."/>
+  <meta name="keywords" content="Colette Kress, NVIDIA CFO, NVIDIA finance, executive VP, NVIDIA leadership"/>
+  <!-- Open Graph -->
+  <meta property="og:title" content="Colette Kress — EVP &amp; CFO | NVIDIA"/>
+  <meta property="og:description" content="The financial architect behind NVIDIA's record-breaking $130B+ annual revenue and AI era capital strategy."/>
+  <meta property="og:type" content="profile"/>
+  <title>Colette Kress — EVP &amp; CFO | NVIDIA</title>
+  <!-- Favicon: lightning bolt SVG inline -->
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⚡</text></svg>"/>
+  <!-- Shared design system stylesheet -->
+  <link rel="stylesheet" href="../css/style.css"/>
+
+  <style>
+    /* ═══════════════════════════════════════════════════════════════
+       PAGE-SPECIFIC STYLES — colette-kress.html
+       All layout, avatar, facts, timeline, awards, staff-nav styles.
+       ═══════════════════════════════════════════════════════════════ */
+
+    /* ── Profile hero section ── */
+    .profile-hero {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      position: relative;
+      overflow: hidden;
+      padding-top: var(--nav-height);
+    }
+
+    /* Two-column split: avatar left, info right */
+    .profile-split {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: var(--space-3xl);
+      align-items: center;
+      position: relative;
+      z-index: 1;
+    }
+
+    /* ── Avatar wrapper & animated rings ── */
+    .profile-avatar-wrap {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .profile-avatar-ring {
+      position: relative;
+      width: 320px;
+      height: 320px;
+    }
+
+    /* Outer fast-spinning ring (green, top/right arcs) */
+    .profile-avatar-ring::before {
+      content: '';
+      position: absolute;
+      inset: -12px;
+      border-radius: 50%;
+      border: 1px solid transparent;
+      border-top-color: var(--clr-green);
+      border-right-color: var(--clr-green);
+      animation: rotate 4s linear infinite;
+    }
+
+    /* Inner slow-spinning ring (dim green, bottom/left arcs) */
+    .profile-avatar-ring::after {
+      content: '';
+      position: absolute;
+      inset: -24px;
+      border-radius: 50%;
+      border: 1px solid transparent;
+      border-bottom-color: rgba(118,185,0,0.4);
+      border-left-color: rgba(118,185,0,0.4);
+      animation: rotate 6s linear infinite reverse;
+    }
+
+    @keyframes rotate { to { transform: rotate(360deg); } }
+
+    /* Circular avatar face */
+    .profile-avatar-inner {
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #1a2a00 0%, #0a1200 50%, #000 100%);
+      border: 2px solid var(--clr-border-bright);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-display);
+      font-size: 7rem;
+      font-weight: 700;
+      color: var(--clr-green);
+      text-shadow: var(--glow-lg);
+      position: relative;
+      overflow: hidden;
+    }
+
+    /* Subtle radial spotlight inside avatar */
+    .profile-avatar-inner::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at 30% 30%, rgba(118,185,0,0.15) 0%, transparent 60%);
+    }
+
+    /* ── Profile text: name, role, badges, description ── */
+    .profile-name {
+      font-family: var(--font-display);
+      font-size: 3.5rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: -0.01em;
+      line-height: 1.05;
+      margin-bottom: var(--space-sm);
+    }
+
+    .profile-role {
+      font-family: var(--font-mono);
+      font-size: var(--fs-sm);
+      color: var(--clr-green);
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      margin-bottom: var(--space-xl);
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+
+    /* "//" prefix before role label */
+    .profile-role::before {
+      content: '//';
+      opacity: 0.5;
+    }
+
+    .profile-badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      margin-bottom: var(--space-xl);
+    }
+
+    .profile-badge {
+      padding: 0.25rem 0.75rem;
+      border: 1px solid var(--clr-border);
+      font-family: var(--font-mono);
+      font-size: var(--fs-xs);
+      color: var(--clr-text-muted);
+      letter-spacing: 0.08em;
+    }
+
+    .profile-desc {
+      font-size: var(--fs-lg);
+      color: var(--clr-text-muted);
+      line-height: 1.8;
+      margin-bottom: var(--space-xl);
+    }
+
+    /* ── Signature quote block ── */
+    .profile-quote {
+      border-left: 3px solid var(--clr-green);
+      padding-left: var(--space-xl);
+      margin-block: var(--space-2xl);
+      position: relative;
+    }
+
+    /* Large decorative opening-quote mark */
+    .profile-quote::before {
+      content: '"';
+      position: absolute;
+      top: -1rem;
+      left: var(--space-lg);
+      font-family: var(--font-display);
+      font-size: 5rem;
+      color: var(--clr-green);
+      opacity: 0.15;
+      line-height: 1;
+    }
+
+    .profile-quote blockquote {
+      font-family: var(--font-display);
+      font-size: var(--fs-2xl);
+      font-weight: 600;
+      color: var(--clr-text);
+      line-height: 1.4;
+      font-style: italic;
+      margin-bottom: var(--space-sm);
+    }
+
+    .profile-quote cite {
+      font-family: var(--font-mono);
+      font-size: var(--fs-xs);
+      color: var(--clr-text-muted);
+      letter-spacing: 0.1em;
+    }
+
+    /* ── Key facts grid ── */
+    .facts-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: var(--space-md);
+      margin-bottom: var(--space-2xl);
+    }
+
+    .fact-item {
+      padding: var(--space-lg);
+      border: 1px solid var(--clr-border);
+    }
+
+    .fact-label {
+      font-family: var(--font-mono);
+      font-size: var(--fs-xs);
+      color: var(--clr-text-muted);
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      margin-bottom: 4px;
+    }
+
+    .fact-value {
+      font-family: var(--font-display);
+      font-size: var(--fs-xl);
+      font-weight: 700;
+      color: var(--clr-green);
+    }
+
+    /* ── Career timeline (vertical line + dots) ── */
+    .career-timeline {
+      padding-left: var(--space-2xl);
+      position: relative;
+    }
+
+    /* Vertical green-to-transparent line down the left */
+    .career-timeline::before {
+      content: '';
+      position: absolute;
+      left: 0; top: 8px; bottom: 8px;
+      width: 1px;
+      background: linear-gradient(to bottom, var(--clr-green), transparent);
+    }
+
+    .career-event {
+      position: relative;
+      padding-bottom: var(--space-xl);
+    }
+
+    /* Green dot on the timeline line */
+    .career-event::before {
+      content: '';
+      position: absolute;
+      left: calc(-1 * var(--space-2xl) + 0px - 4px);
+      top: 6px;
+      width: 8px; height: 8px;
+      background: var(--clr-green);
+      border-radius: 50%;
+      box-shadow: var(--glow-sm);
+    }
+
+    .career-year {
+      font-family: var(--font-mono);
+      font-size: var(--fs-xs);
+      color: var(--clr-green);
+      letter-spacing: 0.1em;
+      margin-bottom: 4px;
+    }
+
+    .career-title {
+      font-family: var(--font-display);
+      font-size: var(--fs-xl);
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+
+    .career-org {
+      font-size: var(--fs-sm);
+      color: var(--clr-text-muted);
+    }
+
+    /* ── Back link + page breadcrumb bar ── */
+    .profile-nav-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: var(--space-2xl);
+    }
+
+    .back-link {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-sm);
+      font-family: var(--font-mono);
+      font-size: var(--fs-xs);
+      color: var(--clr-text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      transition: color var(--t-base);
+    }
+
+    .back-link:hover { color: var(--clr-green); }
+    .back-link::before { content: '←'; }
+
+    /* ── Awards list ── */
+    .awards-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+
+    .awards-list li {
+      display: flex;
+      align-items: flex-start;
+      gap: var(--space-sm);
+      font-size: var(--fs-sm);
+      color: var(--clr-text-muted);
+      padding: var(--space-md);
+      border: 1px solid var(--clr-border);
+    }
+
+    /* Green right-pointing triangle bullet */
+    .awards-list li::before {
+      content: '▸';
+      color: var(--clr-green);
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+
+    /* ── Prev/Next staff navigation ── */
+    .staff-prev-next {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: var(--space-lg);
+      margin-top: var(--space-2xl);
+    }
+
+    .staff-nav-card {
+      padding: var(--space-lg);
+      border: 1px solid var(--clr-border);
+      display: flex;
+      align-items: center;
+      gap: var(--space-md);
+      transition: all var(--t-base);
+      text-decoration: none;
+      color: inherit;
+    }
+
+    .staff-nav-card:hover {
+      border-color: var(--clr-border-bright);
+      box-shadow: var(--glow-sm);
+      color: inherit;
+    }
+
+    .staff-nav-label {
+      font-family: var(--font-mono);
+      font-size: var(--fs-xs);
+      color: var(--clr-text-muted);
+      letter-spacing: 0.1em;
+      margin-bottom: 4px;
+    }
+
+    .staff-nav-name {
+      font-family: var(--font-display);
+      font-size: var(--fs-xl);
+      font-weight: 700;
+    }
+
+    /* ── Responsive breakpoints ── */
+    @media (max-width: 768px) {
+      /* Stack hero columns on mobile */
+      .profile-split { grid-template-columns: 1fr; }
+      /* Smaller avatar on mobile */
+      .profile-avatar-ring { width: 200px; height: 200px; }
+      .profile-avatar-inner { font-size: 4.5rem; }
+      /* Smaller name on mobile */
+      .profile-name { font-size: 2.5rem; }
+      /* Single-column facts on mobile */
+      .facts-grid { grid-template-columns: 1fr; }
+      /* Stack prev/next nav on mobile */
+      .staff-prev-next { grid-template-columns: 1fr; }
+      /* Stack biography columns on mobile */
+      .bio-grid { grid-template-columns: 1fr !important; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Moving scan-line overlay (decorative, added by main.js) -->
+  <div class="scan-line" aria-hidden="true"></div>
+
+  <!-- ══ NAVIGATION ═════════════════════════════════════════════ -->
+  <!--
+    Standard NVIDIA navbar. "Staff" link is marked active.
+    All hrefs prefixed with ../ because we are inside /staff/.
+  -->
+  <nav class="navbar" id="main-nav" aria-label="Main navigation">
+    <div class="nav-inner">
+      <!-- Logo: triangle icon + wordmark -->
+      <a href="../index.html" class="nav-logo" aria-label="NVIDIA home">
+        <div class="nav-logo-eye" aria-hidden="true">
+          <svg viewBox="0 0 36 36" fill="none">
+            <polygon points="18,2 34,30 2,30" stroke="#76b900" stroke-width="1.5" fill="rgba(118,185,0,0.08)"/>
+            <circle cx="18" cy="20" r="5" fill="#76b900" opacity="0.9"/>
+          </svg>
+        </div>
+        <span class="nav-logo-text">NVI<span>DIA</span></span>
+      </a>
+
+      <!-- Primary nav links (order: Home | About | Products | Staff | Timeline | Feedback) -->
+      <ul class="nav-links" id="nav-links" role="list">
+        <li><a href="../index.html">Home</a></li>
+        <li><a href="../about.html">About</a></li>
+        <li><a href="../products.html">Products</a></li>
+        <li><a href="../staff.html" class="active">Staff</a></li>
+        <li><a href="../timeline.html">Timeline</a></li>
+        <li><a href="../feedback.html" class="nav-cta">Feedback</a></li>
+      </ul>
+
+      <!-- Hamburger toggle for mobile nav (behaviour handled by main.js) -->
+      <button class="nav-hamburger" id="nav-hamburger" aria-label="Toggle navigation" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- ══ PROFILE HERO ═══════════════════════════════════════════ -->
+  <!--
+    Full-viewport hero section.
+    Left column: animated avatar circle with rotating rings and "CK" initials.
+    Right column: role label, name, badge pills, bio paragraph, CTA buttons.
+  -->
+  <section class="profile-hero" aria-labelledby="profile-name">
+    <!-- Circuit-board decorative background -->
+    <div class="circuit-bg" aria-hidden="true"><div class="circuit-bg-fade"></div></div>
+
+    <div class="container" style="padding-top: var(--space-xl);">
+
+      <!-- Back-link row + breadcrumb badge -->
+      <div class="profile-nav-bar">
+        <a href="../staff.html" class="back-link">Back to Staff</a>
+        <span class="badge">// LEADERSHIP PROFILE</span>
+      </div>
+
+      <div class="profile-split">
+
+        <!-- ── Avatar column ── -->
+        <div class="profile-avatar-wrap reveal">
+          <div class="profile-avatar-ring">
+            <!-- "CK" initials displayed in large display font inside the circle -->
+            <div class="profile-avatar-inner" aria-hidden="true">CK</div>
+          </div>
+        </div>
+
+        <!-- ── Info column ── -->
+        <div class="reveal reveal-delay-1">
+          <!-- Role label (mono font, green) -->
+          <div class="profile-role">EXECUTIVE VP &amp; CFO</div>
+
+          <!-- Page H1: Colette Kress -->
+          <h1 class="profile-name" id="profile-name">
+            Colette<br/><span class="text-gradient">Kress</span>
+          </h1>
+
+          <!-- Key attribute badges (pill-style, muted border) -->
+          <div class="profile-badges">
+            <span class="profile-badge">Since 2013</span>
+            <span class="profile-badge">Harvard MBA</span>
+            <span class="profile-badge">CFO of the Year</span>
+            <span class="profile-badge">Fortune Most Powerful Women</span>
+          </div>
+
+          <!-- Short biography paragraph -->
+          <p class="profile-desc">
+            Colette Kress joined NVIDIA in September 2013 as Executive Vice President
+            and Chief Financial Officer, bringing a distinguished track record from Cisco
+            Systems and Microsoft. She oversees all financial operations, investor
+            relations, and strategic capital allocation — guiding NVIDIA through the most
+            explosive revenue growth in the company's history.
+          </p>
+
+          <!-- CTA buttons -->
+          <div style="display:flex; gap:var(--space-md); flex-wrap:wrap;">
+            <a href="../about.html" class="btn btn-primary">Our Company Story</a>
+            <a href="../staff.html" class="btn btn-outline">Full Leadership Team</a>
+          </div>
+        </div><!-- /info column -->
+
+      </div><!-- /profile-split -->
+    </div><!-- /container -->
+  </section>
+
+  <!-- ══ KEY FACTS ══════════════════════════════════════════════ -->
+  <!--
+    Six-cell grid of quick biographical and financial facts.
+    Fact values in green display font; labels in muted mono font.
+  -->
+  <section class="section" aria-labelledby="facts-heading">
+    <div class="container">
+      <div class="section-label" aria-hidden="true">KEY FACTS</div>
+      <h2 class="section-title reveal" id="facts-heading">
+        BY THE <span class="text-gradient">NUMBERS</span>
+      </h2>
+
+      <div class="facts-grid reveal reveal-delay-1">
+
+        <!-- Age -->
+        <div class="fact-item">
+          <div class="fact-label">Age</div>
+          <div class="fact-value">53</div>
+        </div>
+
+        <!-- Years at NVIDIA -->
+        <div class="fact-item">
+          <div class="fact-label">Years at NVIDIA</div>
+          <div class="fact-value">12+</div>
+        </div>
+
+        <!-- Education — spans two institutions, smaller font -->
+        <div class="fact-item">
+          <div class="fact-label">Education</div>
+          <div class="fact-value" style="font-size:var(--fs-base);">
+            B.B.A., University of Texas at Austin<br/>
+            M.B.A., Harvard Business School
+          </div>
+        </div>
+
+        <!-- Revenue managed annually -->
+        <div class="fact-item">
+          <div class="fact-label">Revenue Managed</div>
+          <div class="fact-value">$130B+</div>
+        </div>
+
+        <!-- Stock buybacks authorised -->
+        <div class="fact-item">
+          <div class="fact-label">Buybacks Authorised</div>
+          <div class="fact-value">$25B+</div>
+        </div>
+
+        <!-- Fiscal year note -->
+        <div class="fact-item">
+          <div class="fact-label">Known For</div>
+          <div class="fact-value" style="font-size:var(--fs-sm); color:var(--clr-text-muted);">
+            Capital allocation strategy, record earnings transparency, AI-era financial leadership
+          </div>
+        </div>
+
+      </div><!-- /facts-grid -->
+    </div>
+  </section>
+
+  <!-- ══ SIGNATURE QUOTE ═══════════════════════════════════════ -->
+  <!--
+    Full-width surface-coloured band with Colette Kress's defining quote.
+    Constrained to 800px max-width for comfortable reading.
+  -->
+  <section
+    style="background:var(--clr-surface); border-top:1px solid var(--clr-border); border-bottom:1px solid var(--clr-border); padding-block:var(--space-3xl);"
+    aria-label="Signature quote"
+  >
+    <div class="container" style="max-width:800px;">
+      <div class="profile-quote reveal">
+        <blockquote>
+          "Our financial strategy is simple: invest everything we can into the future
+          of accelerated computing, because the returns will be extraordinary."
+        </blockquote>
+        <cite>— Colette Kress, NVIDIA EVP &amp; CFO</cite>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══ BIOGRAPHY — TIMELINE + AWARDS ════════════════════════ -->
+  <!--
+    Two-column layout:
+      Left  (1.5fr) — career timeline with year dots.
+      Right (1fr)   — awards list and "Known For" badge cluster.
+    On mobile, bio-grid collapses to single column via media query.
+  -->
+  <section class="section" aria-labelledby="bio-heading">
+    <div class="container bio-grid" style="display:grid; grid-template-columns:1.5fr 1fr; gap:var(--space-3xl); align-items:start;">
+
+      <!-- ── Career Timeline ── -->
+      <div class="reveal">
+        <div class="section-label" aria-hidden="true">CAREER TIMELINE</div>
+        <h2 class="section-title" id="bio-heading">
+          THE <span class="text-gradient">JOURNEY</span>
+        </h2>
+
+        <!-- Ordered list of career milestones; each has year, title, description -->
+        <div class="career-timeline" role="list" aria-label="Career milestones">
+
+          <!-- 1994: B.B.A. -->
+          <div class="career-event" role="listitem">
+            <div class="career-year">1994</div>
+            <div class="career-title">B.B.A. — Finance &amp; Accounting</div>
+            <div class="career-org">
+              University of Texas at Austin. Graduated with honours, McCombs School of Business.
+            </div>
+          </div>
+
+          <!-- 1994–2003: Microsoft -->
+          <div class="career-event" role="listitem">
+            <div class="career-year">1994 – 2003</div>
+            <div class="career-title">Various Finance Roles</div>
+            <div class="career-org">
+              Microsoft Corporation — Progressed through finance and strategy positions during
+              the company's rapid growth era. Developed expertise in large-scale financial planning
+              and corporate reporting.
+            </div>
+          </div>
+
+          <!-- 2006: Harvard MBA -->
+          <div class="career-event" role="listitem">
+            <div class="career-year">2006</div>
+            <div class="career-title">M.B.A. — Harvard Business School</div>
+            <div class="career-org">
+              Earned her MBA from Harvard Business School while continuing to advance her
+              finance career. Focused on corporate strategy and capital markets.
+            </div>
+          </div>
+
+          <!-- 2003–2013: Cisco Systems -->
+          <div class="career-event" role="listitem">
+            <div class="career-year">2003 – 2013</div>
+            <div class="career-title">SVP Finance — Cisco Systems</div>
+            <div class="career-org">
+              Senior Vice President of Finance at Cisco Systems. Led financial operations
+              for major business segments, overseeing billions in annual revenue and
+              multi-billion-dollar capital allocation programmes.
+            </div>
+          </div>
+
+          <!-- 2013: Joined NVIDIA -->
+          <div class="career-event" role="listitem">
+            <div class="career-year">2013</div>
+            <div class="career-title">Joined NVIDIA as EVP &amp; CFO</div>
+            <div class="career-org">
+              Appointed Executive Vice President and Chief Financial Officer in September 2013.
+              Began transforming NVIDIA's financial strategy to align with its accelerated
+              computing and AI ambitions.
+            </div>
+          </div>
+
+          <!-- 2020: $10B+ buyback programme -->
+          <div class="career-event" role="listitem">
+            <div class="career-year">2020 – 2023</div>
+            <div class="career-title">$10B+ Stock Buyback Programmes</div>
+            <div class="career-org">
+              Architected successive multi-billion-dollar share repurchase programmes,
+              returning significant value to shareholders while maintaining capital discipline
+              through NVIDIA's transition to AI infrastructure leader.
+            </div>
+          </div>
+
+          <!-- 2024: Record $60B+ quarterly revenue -->
+          <div class="career-event" role="listitem">
+            <div class="career-year">2024</div>
+            <div class="career-title">Oversaw Record $60B+ Quarterly Revenue</div>
+            <div class="career-org">
+              Under her financial stewardship, NVIDIA reported quarterly revenues exceeding
+              $60B — the largest single-quarter revenue figure in the company's history —
+              driven by unprecedented AI data-centre demand.
+            </div>
+          </div>
+
+        </div><!-- /career-timeline -->
+      </div><!-- /timeline column -->
+
+      <!-- ── Awards & Recognition ── -->
+      <div class="reveal reveal-delay-1">
+        <div class="section-label" aria-hidden="true">RECOGNITION</div>
+        <h3 class="section-title" style="font-size:var(--fs-2xl);">
+          AWARDS &amp; <span class="text-gradient">HONORS</span>
+        </h3>
+
+        <!-- Bulleted awards list with green ▸ markers -->
+        <ul class="awards-list" role="list" aria-label="Awards and recognition">
+          <li>CFO of the Year — Multiple industry awards</li>
+          <li>Barron's 100 Most Influential Women in U.S. Finance</li>
+          <li>Fortune's Most Powerful Women in Business</li>
+          <li>WSJ CFO Network — Top Finance Executive</li>
+          <li>Institutional Investor: Best CFO in Semiconductors</li>
+          <li>Forbes: America's Most Powerful Executives</li>
+        </ul>
+
+        <!-- "Known For" badge cluster -->
+        <div style="margin-top:var(--space-2xl);">
+          <div class="section-label" aria-hidden="true">KNOWN FOR</div>
+          <div style="display:flex; flex-wrap:wrap; gap:var(--space-sm); margin-top:var(--space-sm);">
+            <span class="badge">Capital Allocation</span>
+            <span class="badge">$25B+ Buybacks</span>
+            <span class="badge">Earnings Transparency</span>
+            <span class="badge">Investor Relations</span>
+            <span class="badge">AI Revenue Growth</span>
+            <span class="badge">Harvard MBA</span>
+          </div>
+        </div>
+
+        <!-- Fiscal year note card -->
+        <div style="margin-top:var(--space-2xl); padding:var(--space-lg); border:1px solid var(--clr-border); border-left:3px solid var(--clr-green);">
+          <div class="fact-label" style="margin-bottom:var(--space-sm);">FISCAL YEAR NOTE</div>
+          <p style="font-size:var(--fs-sm); color:var(--clr-text-muted); line-height:1.7;">
+            NVIDIA's fiscal year closes in late January each year. Colette Kress delivers
+            the quarterly earnings call commentary, providing financial guidance and
+            segment-level analysis to investors and analysts worldwide.
+          </p>
+        </div>
+
+      </div><!-- /awards column -->
+    </div><!-- /bio-grid -->
+  </section>
+
+  <!-- ══ STAFF NAVIGATION ════════════════════════════════════════ -->
+  <!--
+    Prev / Next navigation between individual staff profile pages.
+    PREV → jensen-huang.html  |  NEXT → debora-shoquist.html
+  -->
+  <section
+    style="background:var(--clr-surface); border-top:1px solid var(--clr-border); padding-block:var(--space-2xl);"
+    aria-label="Browse other staff profiles"
+  >
+    <div class="container">
+      <div class="section-label" aria-hidden="true">BROWSE PROFILES</div>
+      <div class="staff-prev-next">
+
+        <!-- PREV: Jensen Huang -->
+        <a href="jensen-huang.html" class="staff-nav-card" aria-label="View Jensen Huang profile">
+          <div>
+            <div class="staff-nav-label">← PREV</div>
+            <div class="staff-nav-name">Jensen Huang</div>
+            <div style="font-family:var(--font-mono);font-size:var(--fs-xs);color:var(--clr-text-muted);">CEO &amp; Co-Founder</div>
+          </div>
+        </a>
+
+        <!-- NEXT: Debora Shoquist -->
+        <a href="debora-shoquist.html" class="staff-nav-card" aria-label="View Debora Shoquist profile">
+          <div>
+            <div class="staff-nav-label" style="text-align:right;">NEXT →</div>
+            <div class="staff-nav-name" style="text-align:right;">Debora Shoquist</div>
+            <div style="font-family:var(--font-mono);font-size:var(--fs-xs);color:var(--clr-text-muted);text-align:right;">EVP Operations</div>
+          </div>
+        </a>
+
+      </div><!-- /staff-prev-next -->
+    </div>
+  </section>
+
+  <!-- ══ FOOTER ═════════════════════════════════════════════════ -->
+  <!--
+    Standard site-wide footer.
+    footer-year span is populated dynamically by main.js.
+    All hrefs prefixed with ../ because we are inside /staff/.
+  -->
+  <footer class="footer" aria-label="Site footer">
+    <div class="container">
+      <div class="footer-grid">
+
+        <!-- Brand block -->
+        <div class="footer-brand">
+          <a href="../index.html" class="nav-logo" aria-label="NVIDIA home">
+            <div class="nav-logo-eye" aria-hidden="true">
+              <svg viewBox="0 0 36 36" fill="none">
+                <polygon points="18,2 34,30 2,30" stroke="#76b900" stroke-width="1.5" fill="rgba(118,185,0,0.08)"/>
+                <circle cx="18" cy="20" r="5" fill="#76b900" opacity="0.9"/>
+              </svg>
+            </div>
+            <span class="nav-logo-text">NVI<span>DIA</span></span>
+          </a>
+          <p>The world leader in accelerated computing. Powering AI, gaming, robotics, and scientific discovery since 1993.</p>
+          <div class="footer-social" aria-label="Social media links">
+            <a href="#" class="social-link" aria-label="LinkedIn">in</a>
+            <a href="#" class="social-link" aria-label="Twitter/X">𝕏</a>
+            <a href="#" class="social-link" aria-label="GitHub">⌥</a>
+            <a href="#" class="social-link" aria-label="YouTube">▶</a>
+          </div>
+        </div>
+
+        <!-- Company links column -->
+        <div class="footer-col">
+          <h4>Company</h4>
+          <ul class="footer-links">
+            <li><a href="../index.html">Home</a></li>
+            <li><a href="../about.html">About &amp; Founders</a></li>
+            <li><a href="../staff.html">Leadership</a></li>
+            <li><a href="../timeline.html">History</a></li>
+          </ul>
+        </div>
+
+        <!-- Products links column -->
+        <div class="footer-col">
+          <h4>Products</h4>
+          <ul class="footer-links">
+            <li><a href="../products.html">GeForce Gaming</a></li>
+            <li><a href="../products.html">Data Center AI</a></li>
+            <li><a href="../products.html">DRIVE Platform</a></li>
+            <li><a href="../products.html">CUDA Ecosystem</a></li>
+          </ul>
+        </div>
+
+        <!-- Contact column -->
+        <div class="footer-col">
+          <h4>Contact</h4>
+          <div class="footer-contact-item">
+            <span class="icon" aria-hidden="true">📧</span>
+            <p>developer@nvidia.com</p>
+          </div>
+          <div class="footer-contact-item">
+            <span class="icon" aria-hidden="true">📞</span>
+            <p>+1 (408) 486-2000</p>
+          </div>
+          <div class="footer-contact-item">
+            <span class="icon" aria-hidden="true">📍</span>
+            <p>2788 San Tomas Expressway<br/>Santa Clara, CA 95051</p>
+          </div>
+        </div>
+
+      </div><!-- /footer-grid -->
+
+      <!-- Footer bottom bar with dynamic year -->
+      <div class="footer-bottom">
+        <p>&copy; <span id="footer-year"></span> <span>NVIDIA Corporation</span>. All rights reserved.</p>
+        <p>// <span>ACCELERATING THE WORLD</span></p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ── Scripts ──────────────────────────────────────────────── -->
+  <!-- data.js: site-wide data constants used by main.js         -->
+  <script src="../js/data.js"></script>
+  <!-- main.js: navbar scroll, hamburger, reveal animations,
+       scan-line, footer year injection                          -->
+  <script src="../js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,133 @@
+{
+  "company": {
+    "name": "NVIDIA Corporation",
+    "tagline": "The Engine of Modern AI.",
+    "description": "NVIDIA is the world's leading designer of graphics processing units (GPUs) and system-on-chip units (SoCs). We power the AI era — from gaming to autonomous vehicles to the world's largest supercomputers.",
+    "founded": "1993",
+    "employees": "36,000+",
+    "clients": "50,000+",
+    "projects": "1M+",
+    "email": "developer@nvidia.com",
+    "phone": "+1 (408) 486-2000",
+    "address": "2788 San Tomas Expressway, Santa Clara, CA 95051",
+    "socialLinks": {
+      "linkedin": "#",
+      "twitter": "#",
+      "github": "#",
+      "youtube": "#"
+    }
+  },
+  "about": {
+    "mission": "To build the computing infrastructure that powers the intelligence age — enabling scientists, engineers, and creators to solve humanity's greatest challenges with the most powerful, efficient, and programmable computing platforms ever created.",
+    "vision": "A future where AI is the fourth industrial revolution, and NVIDIA's accelerated computing platform is the engine that runs it — from every data center, to every robot, to every vehicle, to every pocket.",
+    "values": [
+      { "icon": "⚡", "title": "One Team", "description": "We operate as one team with a shared goal. Each person contributes to wins that belong to all of us." },
+      { "icon": "🧠", "title": "Intellectual Honesty", "description": "We debate vigorously, surface hard truths early, and change course when the data demands it." },
+      { "icon": "🚀", "title": "Velocity", "description": "We work with a sense of urgency. Speed matters because the technology frontier waits for no one." },
+      { "icon": "🔬", "title": "Innovation First", "description": "We allocate most of our energy to invention. If we're not pushing the boundary, someone else will." }
+    ],
+    "milestones": [
+      { "year": "1993", "event": "NVIDIA founded by Jensen Huang, Chris Malachowsky, and Curtis Priem in Santa Clara, California." },
+      { "year": "1999", "event": "Invented the GPU. The GeForce 256 introduces hardware T&L and redefines what a graphics card can do." },
+      { "year": "2006", "event": "Launched CUDA — the parallel computing platform that would change AI and scientific computing forever." },
+      { "year": "2016", "event": "Unveiled the Pascal architecture and DGX-1, the world's first AI supercomputer in a box." },
+      { "year": "2020", "event": "Ampere architecture launches with RTX 30 series. Real-time ray tracing becomes mainstream." },
+      { "year": "2022", "event": "Hopper H100 debuts — the most powerful accelerator ever built, purpose-built for large language models." },
+      { "year": "2024", "event": "Blackwell architecture announced. NVIDIA becomes the most valuable company in history at $3.3T." }
+    ]
+  },
+  "services": [
+    {
+      "id": 1,
+      "icon": "🎮",
+      "title": "GeForce Gaming",
+      "description": "The world's most advanced gaming GPUs. RTX technology brings real-time ray tracing, DLSS AI super-resolution, and cinematic realism to every game.",
+      "features": ["RTX 50 Series", "DLSS 4 with AI Frames", "Ray Tracing & Path Tracing", "Reflex Ultra-Low Latency"]
+    },
+    {
+      "id": 2,
+      "icon": "🤖",
+      "title": "AI & Data Centers",
+      "description": "The H200 and B200 Tensor Core GPUs power the world's largest AI models — from ChatGPT to Gemini to every frontier lab on earth.",
+      "features": ["H200 & B200 GPUs", "NVLink & NVSwitch Fabric", "Tensor Core Architecture", "4 PetaFLOPS Per GPU"]
+    },
+    {
+      "id": 3,
+      "icon": "☁️",
+      "title": "NVIDIA DGX Cloud",
+      "description": "AI supercomputing as a service. Instant access to DGX H100 clusters through major cloud providers for enterprise AI training at scale.",
+      "features": ["On-Demand H100 Clusters", "Base Command Platform", "Enterprise AI Support", "Multi-Cloud Deployment"]
+    },
+    {
+      "id": 4,
+      "icon": "🚗",
+      "title": "Autonomous Vehicles",
+      "description": "The DRIVE platform brings end-to-end AI for self-driving from perception to planning. Over 500 automotive partners worldwide.",
+      "features": ["DRIVE Thor SoC", "DRIVE OS & DriveWorks", "AV Safety Standards", "HD Mapping & Simulation"]
+    },
+    {
+      "id": 5,
+      "icon": "💡",
+      "title": "Professional Visualization",
+      "description": "NVIDIA RTX professional GPUs and Omniverse power real-time 3D collaboration, simulation, and rendering for creative and engineering teams.",
+      "features": ["RTX 6000 Ada", "NVIDIA Omniverse", "USD Scene Graph", "Real-Time Collaboration"]
+    },
+    {
+      "id": 6,
+      "icon": "🔬",
+      "title": "Developer Platform (CUDA)",
+      "description": "The CUDA parallel computing platform and NVIDIA developer tools power breakthrough research across HPC, AI, and scientific computing.",
+      "features": ["CUDA 12.x Runtime", "cuDNN & TensorRT", "NVIDIA Nsight Profiler", "NCCL Multi-GPU Comms"]
+    }
+  ],
+  "team": [
+    {
+      "id": 1,
+      "name": "Jensen Huang",
+      "role": "Co-Founder & CEO",
+      "bio": "Jensen co-founded NVIDIA in 1993 and has led the company from a gaming GPU startup to the backbone of global AI infrastructure. His vision of accelerated computing reshapes every industry.",
+      "linkedin": "#",
+      "twitter": "#"
+    },
+    {
+      "id": 2,
+      "name": "Colette Kress",
+      "role": "Executive VP & CFO",
+      "bio": "Colette oversees all financial operations, investor relations, and strategic capital allocation for NVIDIA's $3+ trillion business. She joined from Cisco Systems in 2013.",
+      "linkedin": "#",
+      "twitter": "#"
+    },
+    {
+      "id": 3,
+      "name": "Debora Shoquist",
+      "role": "Executive VP, Operations",
+      "bio": "Debora leads NVIDIA's global supply chain, manufacturing, and strategic partnerships — the operational engine behind delivering millions of GPUs to customers worldwide.",
+      "linkedin": "#",
+      "twitter": "#"
+    },
+    {
+      "id": 4,
+      "name": "Bill Dally",
+      "role": "Chief Scientist & SVP Research",
+      "bio": "Former Stanford computer science chair, Bill leads NVIDIA Research. His team pioneers the fundamental breakthroughs in GPU architecture, interconnects, and AI algorithms.",
+      "linkedin": "#",
+      "twitter": "#"
+    },
+    {
+      "id": 5,
+      "name": "Vishal Dhupar",
+      "role": "Managing Director, Asia South",
+      "bio": "Vishal leads NVIDIA's rapidly growing business across South and Southeast Asia, driving data center, gaming, and AI adoption in one of the world's fastest-growing markets.",
+      "linkedin": "#",
+      "twitter": "#"
+    },
+    {
+      "id": 6,
+      "name": "Jay Puri",
+      "role": "Executive VP, Worldwide Sales",
+      "bio": "Jay oversees NVIDIA's global go-to-market strategy, channel partners, and the enterprise relationships that put NVIDIA hardware into every major cloud and data center on Earth.",
+      "linkedin": "#",
+      "twitter": "#"
+    }
+  ]
+}

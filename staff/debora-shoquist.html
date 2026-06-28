@@ -1,0 +1,873 @@
+<!DOCTYPE html>
+<!--
+  staff/debora-shoquist.html — NVIDIA Corporation
+  Individual staff profile: Debora Shoquist, Executive VP of Operations.
+  Part of the interlinked staff section (assignment requirement:
+  "staff page with interlinked pages").
+  PREV: colette-kress.html | NEXT: jensen-huang.html
+-->
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <meta name="description" content="Debora Shoquist — Executive VP of Operations at NVIDIA Corporation. The operational powerhouse scaling NVIDIA's global supply chain through the AI revolution."/>
+  <meta name="keywords" content="Debora Shoquist, NVIDIA Operations, EVP Operations, NVIDIA supply chain, TSMC, Blackwell, GPU manufacturing"/>
+  <meta property="og:title" content="Debora Shoquist — EVP Operations | NVIDIA"/>
+  <meta property="og:description" content="Leading NVIDIA's global manufacturing partnerships and supply chain operations through the fastest scale-up in tech history."/>
+  <title>Debora Shoquist — EVP Operations | NVIDIA</title>
+  <!-- Favicon: lightning bolt SVG inline -->
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⚡</text></svg>"/>
+  <!-- Shared design system -->
+  <link rel="stylesheet" href="../css/style.css"/>
+
+  <style>
+    /* ════════════════════════════════════════
+       PROFILE HERO
+    ════════════════════════════════════════ */
+    .profile-hero {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      position: relative;
+      overflow: hidden;
+      padding-top: var(--nav-height);
+    }
+
+    /* Two-column split: avatar left, info right */
+    .profile-split {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: var(--space-3xl);
+      align-items: center;
+      position: relative;
+      z-index: 1;
+    }
+
+    /* ── Avatar visual wrapper ── */
+    .profile-avatar-wrap {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .profile-avatar-ring {
+      position: relative;
+      width: 320px;
+      height: 320px;
+    }
+
+    /* Primary rotating green ring */
+    .profile-avatar-ring::before {
+      content: '';
+      position: absolute;
+      inset: -12px;
+      border-radius: 50%;
+      border: 1px solid transparent;
+      border-top-color: var(--clr-green);
+      border-right-color: var(--clr-green);
+      animation: rotate 4s linear infinite;
+    }
+
+    /* Secondary counter-rotating dim ring */
+    .profile-avatar-ring::after {
+      content: '';
+      position: absolute;
+      inset: -24px;
+      border-radius: 50%;
+      border: 1px solid transparent;
+      border-bottom-color: rgba(118,185,0,0.4);
+      border-left-color: rgba(118,185,0,0.4);
+      animation: rotate 6s linear infinite reverse;
+    }
+
+    @keyframes rotate { to { transform: rotate(360deg); } }
+
+    /* Circular avatar showing initials */
+    .profile-avatar-inner {
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #1a2a00 0%, #0a1200 50%, #000 100%);
+      border: 2px solid var(--clr-border-bright);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-display);
+      font-size: 7rem;
+      font-weight: 700;
+      color: var(--clr-green);
+      text-shadow: var(--glow-lg);
+      position: relative;
+      overflow: hidden;
+    }
+
+    /* Subtle radial light effect inside avatar */
+    .profile-avatar-inner::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at 30% 30%, rgba(118,185,0,0.15) 0%, transparent 60%);
+    }
+
+    /* ── Profile text info ── */
+    .profile-name {
+      font-family: var(--font-display);
+      font-size: 3.5rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: -0.01em;
+      line-height: 1.05;
+      margin-bottom: var(--space-sm);
+    }
+
+    /* Monospaced role label with // prefix */
+    .profile-role {
+      font-family: var(--font-mono);
+      font-size: var(--fs-sm);
+      color: var(--clr-green);
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      margin-bottom: var(--space-xl);
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+
+    .profile-role::before {
+      content: '//';
+      opacity: 0.5;
+    }
+
+    /* Tag badges row below the name */
+    .profile-badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      margin-bottom: var(--space-xl);
+    }
+
+    .profile-badge {
+      padding: 0.25rem 0.75rem;
+      border: 1px solid var(--clr-border);
+      font-family: var(--font-mono);
+      font-size: var(--fs-xs);
+      color: var(--clr-text-muted);
+      letter-spacing: 0.08em;
+    }
+
+    /* Short descriptive paragraph */
+    .profile-desc {
+      font-size: var(--fs-lg);
+      color: var(--clr-text-muted);
+      line-height: 1.8;
+      margin-bottom: var(--space-xl);
+    }
+
+    /* ════════════════════════════════════════
+       SIGNATURE QUOTE BLOCK
+    ════════════════════════════════════════ */
+    .profile-quote {
+      border-left: 3px solid var(--clr-green);
+      padding-left: var(--space-xl);
+      margin-block: var(--space-2xl);
+      position: relative;
+    }
+
+    /* Decorative oversized quotation mark */
+    .profile-quote::before {
+      content: '"';
+      position: absolute;
+      top: -1rem;
+      left: var(--space-lg);
+      font-family: var(--font-display);
+      font-size: 5rem;
+      color: var(--clr-green);
+      opacity: 0.15;
+      line-height: 1;
+    }
+
+    .profile-quote blockquote {
+      font-family: var(--font-display);
+      font-size: var(--fs-2xl);
+      font-weight: 600;
+      color: var(--clr-text);
+      line-height: 1.4;
+      font-style: italic;
+      margin-bottom: var(--space-sm);
+    }
+
+    .profile-quote cite {
+      font-family: var(--font-mono);
+      font-size: var(--fs-xs);
+      color: var(--clr-text-muted);
+      letter-spacing: 0.1em;
+    }
+
+    /* ════════════════════════════════════════
+       KEY FACTS GRID
+    ════════════════════════════════════════ */
+    .facts-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: var(--space-md);
+      margin-bottom: var(--space-2xl);
+    }
+
+    .fact-item {
+      padding: var(--space-lg);
+      border: 1px solid var(--clr-border);
+    }
+
+    .fact-label {
+      font-family: var(--font-mono);
+      font-size: var(--fs-xs);
+      color: var(--clr-text-muted);
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      margin-bottom: 4px;
+    }
+
+    .fact-value {
+      font-family: var(--font-display);
+      font-size: var(--fs-xl);
+      font-weight: 700;
+      color: var(--clr-green);
+    }
+
+    /* ════════════════════════════════════════
+       CAREER TIMELINE
+    ════════════════════════════════════════ */
+    .career-timeline {
+      padding-left: var(--space-2xl);
+      position: relative;
+    }
+
+    /* Vertical green gradient line on the left */
+    .career-timeline::before {
+      content: '';
+      position: absolute;
+      left: 0; top: 8px; bottom: 8px;
+      width: 1px;
+      background: linear-gradient(to bottom, var(--clr-green), transparent);
+    }
+
+    .career-event {
+      position: relative;
+      padding-bottom: var(--space-xl);
+    }
+
+    /* Glowing green dot for each event */
+    .career-event::before {
+      content: '';
+      position: absolute;
+      left: calc(-1 * var(--space-2xl) + 0px - 4px);
+      top: 6px;
+      width: 8px; height: 8px;
+      background: var(--clr-green);
+      border-radius: 50%;
+      box-shadow: var(--glow-sm);
+    }
+
+    .career-year {
+      font-family: var(--font-mono);
+      font-size: var(--fs-xs);
+      color: var(--clr-green);
+      letter-spacing: 0.1em;
+      margin-bottom: 4px;
+    }
+
+    .career-title {
+      font-family: var(--font-display);
+      font-size: var(--fs-xl);
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+
+    .career-org {
+      font-size: var(--fs-sm);
+      color: var(--clr-text-muted);
+    }
+
+    /* ════════════════════════════════════════
+       BACK LINK / PROFILE NAV BAR
+    ════════════════════════════════════════ */
+    .profile-nav-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: var(--space-2xl);
+    }
+
+    .back-link {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-sm);
+      font-family: var(--font-mono);
+      font-size: var(--fs-xs);
+      color: var(--clr-text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      transition: color var(--t-base);
+    }
+
+    .back-link:hover { color: var(--clr-green); }
+    .back-link::before { content: '←'; }
+
+    /* ════════════════════════════════════════
+       AWARDS LIST
+    ════════════════════════════════════════ */
+    .awards-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+
+    .awards-list li {
+      display: flex;
+      align-items: flex-start;
+      gap: var(--space-sm);
+      font-size: var(--fs-sm);
+      color: var(--clr-text-muted);
+      padding: var(--space-md);
+      border: 1px solid var(--clr-border);
+    }
+
+    /* Green arrow bullet */
+    .awards-list li::before {
+      content: '▸';
+      color: var(--clr-green);
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+
+    /* ════════════════════════════════════════
+       PREV / NEXT STAFF NAVIGATION
+    ════════════════════════════════════════ */
+    .staff-prev-next {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: var(--space-lg);
+      margin-top: var(--space-2xl);
+    }
+
+    .staff-nav-card {
+      padding: var(--space-lg);
+      border: 1px solid var(--clr-border);
+      display: flex;
+      align-items: center;
+      gap: var(--space-md);
+      transition: all var(--t-base);
+      text-decoration: none;
+      color: inherit;
+    }
+
+    .staff-nav-card:hover {
+      border-color: var(--clr-border-bright);
+      box-shadow: var(--glow-sm);
+      color: inherit;
+    }
+
+    .staff-nav-label {
+      font-family: var(--font-mono);
+      font-size: var(--fs-xs);
+      color: var(--clr-text-muted);
+      letter-spacing: 0.1em;
+      margin-bottom: 4px;
+    }
+
+    .staff-nav-name {
+      font-family: var(--font-display);
+      font-size: var(--fs-xl);
+      font-weight: 700;
+    }
+
+    /* ════════════════════════════════════════
+       RESPONSIVE BREAKPOINTS
+    ════════════════════════════════════════ */
+    @media (max-width: 768px) {
+      /* Stack hero columns vertically on mobile */
+      .profile-split { grid-template-columns: 1fr; }
+      .profile-avatar-ring { width: 200px; height: 200px; }
+      .profile-avatar-inner { font-size: 4.5rem; }
+      .profile-name { font-size: 2.5rem; }
+      /* Stack facts and staff nav too */
+      .facts-grid { grid-template-columns: 1fr; }
+      .staff-prev-next { grid-template-columns: 1fr; }
+      /* Stack bio columns */
+      .bio-grid { grid-template-columns: 1fr !important; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Moving scan-line overlay for the CRT/tech aesthetic -->
+  <div class="scan-line" aria-hidden="true"></div>
+
+  <!-- ══ NAVIGATION ═════════════════════════════════════════════════ -->
+  <!--
+    Standard site-wide navbar. "Staff" link is marked active since
+    this page lives under the staff section.
+  -->
+  <nav class="navbar" id="main-nav" aria-label="Main navigation">
+    <div class="nav-inner">
+      <!-- Logo: NVIDIA eye/triangle icon + wordmark -->
+      <a href="../index.html" class="nav-logo" aria-label="NVIDIA home">
+        <div class="nav-logo-eye" aria-hidden="true">
+          <svg viewBox="0 0 36 36" fill="none">
+            <polygon points="18,2 34,30 2,30" stroke="#76b900" stroke-width="1.5" fill="rgba(118,185,0,0.08)"/>
+            <circle cx="18" cy="20" r="5" fill="#76b900" opacity="0.9"/>
+          </svg>
+        </div>
+        <span class="nav-logo-text">NVI<span>DIA</span></span>
+      </a>
+
+      <!-- Nav links — order: Home | About | Products | Staff | Timeline | Feedback -->
+      <ul class="nav-links" id="nav-links" role="list">
+        <li><a href="../index.html">Home</a></li>
+        <li><a href="../about.html">About</a></li>
+        <li><a href="../products.html">Products</a></li>
+        <li><a href="../staff.html" class="active">Staff</a></li>
+        <li><a href="../timeline.html">Timeline</a></li>
+        <li><a href="../feedback.html" class="nav-cta">Feedback</a></li>
+      </ul>
+
+      <!-- Hamburger button for mobile menu (controlled by main.js) -->
+      <button class="nav-hamburger" id="nav-hamburger" aria-label="Toggle navigation" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- ══ PROFILE HERO ════════════════════════════════════════════════ -->
+  <!--
+    Full-viewport hero with circuit-board background, rotating avatar
+    rings, name, role, badges, description, and CTA buttons.
+  -->
+  <section class="profile-hero" aria-labelledby="profile-name-ds">
+    <!-- Animated circuit-board SVG background -->
+    <div class="circuit-bg" aria-hidden="true">
+      <div class="circuit-bg-fade"></div>
+    </div>
+
+    <div class="container" style="padding-top: var(--space-xl);">
+
+      <!-- Top bar: back-to-staff link + section label badge -->
+      <div class="profile-nav-bar">
+        <a href="../staff.html" class="back-link">Back to Staff</a>
+        <span class="badge">// OPERATIONS LEADERSHIP</span>
+      </div>
+
+      <!-- Two-column split: avatar (left) | info (right) -->
+      <div class="profile-split">
+
+        <!-- ── Avatar: initials DS inside animated green rings ── -->
+        <div class="profile-avatar-wrap reveal">
+          <div class="profile-avatar-ring">
+            <div class="profile-avatar-inner" aria-hidden="true">DS</div>
+          </div>
+        </div>
+
+        <!-- ── Profile information ── -->
+        <div class="reveal reveal-delay-1">
+          <!-- Monospaced role label -->
+          <div class="profile-role">EXECUTIVE VP, OPERATIONS</div>
+
+          <!-- Full name with gradient highlight on surname -->
+          <h1 class="profile-name" id="profile-name-ds">
+            Debora<br/><span class="text-gradient">Shoquist</span>
+          </h1>
+
+          <!-- Quick-glance tag badges -->
+          <div class="profile-badges">
+            <span class="profile-badge">Since 2007</span>
+            <span class="profile-badge">EVP Operations</span>
+            <span class="profile-badge">TSMC Partner</span>
+            <span class="profile-badge">Supply Chain</span>
+            <span class="profile-badge">San Jose State</span>
+          </div>
+
+          <!-- Brief intro paragraph -->
+          <p class="profile-desc">
+            Debora Shoquist is one of NVIDIA's longest-serving and most consequential
+            executives. As Executive VP of Operations, she commands the global supply
+            chain infrastructure that made NVIDIA's AI compute dominance possible —
+            overseeing manufacturing relationships with TSMC, Samsung, SK Hynix, and
+            more than 50 strategic partners worldwide.
+          </p>
+
+          <!-- CTA buttons -->
+          <div style="display:flex; gap:var(--space-md); flex-wrap:wrap;">
+            <a href="../staff.html" class="btn btn-primary">Meet the Team</a>
+            <a href="../products.html" class="btn btn-outline">View NVIDIA Products</a>
+          </div>
+        </div><!-- /info column -->
+      </div><!-- /profile-split -->
+    </div><!-- /container -->
+  </section><!-- /profile-hero -->
+
+  <!-- ══ KEY FACTS ══════════════════════════════════════════════════ -->
+  <!--
+    At-a-glance numerical facts in a 2×3 grid of bordered fact cards.
+  -->
+  <section class="section" aria-labelledby="facts-heading-ds">
+    <div class="container">
+      <div class="section-label" aria-hidden="true">KEY FACTS</div>
+      <h2 class="section-title reveal" id="facts-heading-ds">
+        BY THE <span class="text-gradient">NUMBERS</span>
+      </h2>
+
+      <div class="facts-grid reveal reveal-delay-1">
+
+        <!-- Fact 1: Age -->
+        <div class="fact-item">
+          <div class="fact-label">Age</div>
+          <div class="fact-value">61</div>
+        </div>
+
+        <!-- Fact 2: Tenure at NVIDIA -->
+        <div class="fact-item">
+          <div class="fact-label">Years at NVIDIA</div>
+          <div class="fact-value">17+</div>
+        </div>
+
+        <!-- Fact 3: Education — uses smaller font so it wraps cleanly -->
+        <div class="fact-item">
+          <div class="fact-label">Education</div>
+          <div class="fact-value" style="font-size:var(--fs-base);">
+            B.S. Electrical Engineering<br/>San Jose State University
+          </div>
+        </div>
+
+        <!-- Fact 4: Manufacturing partners managed -->
+        <div class="fact-item">
+          <div class="fact-label">Manufacturing Partners</div>
+          <div class="fact-value">50+</div>
+        </div>
+
+        <!-- Fact 5: Joined NVIDIA -->
+        <div class="fact-item">
+          <div class="fact-label">Joined NVIDIA</div>
+          <div class="fact-value" style="font-size:var(--fs-base);">2007</div>
+        </div>
+
+        <!-- Fact 6: Scale of ops — uses muted text since it's descriptive -->
+        <div class="fact-item">
+          <div class="fact-label">Known For</div>
+          <div class="fact-value" style="font-size:var(--fs-sm); color:var(--clr-text-muted);">
+            GPU Shortage Navigation, Blackwell TSMC Capacity, Global Supply Chain Scale-Up
+          </div>
+        </div>
+
+      </div><!-- /facts-grid -->
+    </div><!-- /container -->
+  </section>
+
+  <!-- ══ SIGNATURE QUOTE ════════════════════════════════════════════ -->
+  <!--
+    Full-width surface-tinted band with Debora's signature quote
+    in a bordered blockquote panel.
+  -->
+  <section
+    style="background:var(--clr-surface); border-top:1px solid var(--clr-border); border-bottom:1px solid var(--clr-border); padding-block:var(--space-3xl);"
+    aria-label="Signature quote from Debora Shoquist"
+  >
+    <div class="container" style="max-width:800px;">
+      <div class="profile-quote reveal">
+        <blockquote>
+          "When AI demand exploded, we had to scale operations faster than any tech
+          company in history. That's what our team does — the impossible, reliably."
+        </blockquote>
+        <cite>— Debora Shoquist, Executive VP Operations, NVIDIA</cite>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══ BIOGRAPHY — CAREER TIMELINE + AWARDS ══════════════════════ -->
+  <!--
+    Two-column layout: career timeline (wider, left) and awards &
+    recognitions panel (narrower, right).
+    On mobile this collapses to a single stacked column.
+  -->
+  <section class="section" aria-labelledby="bio-heading-ds">
+    <div
+      class="container bio-grid"
+      style="display:grid; grid-template-columns:1.5fr 1fr; gap:var(--space-3xl); align-items:start;"
+    >
+
+      <!-- ── LEFT: Career Timeline ── -->
+      <div class="reveal">
+        <div class="section-label" aria-hidden="true">CAREER TIMELINE</div>
+        <h2 class="section-title" id="bio-heading-ds">
+          THE <span class="text-gradient">JOURNEY</span>
+        </h2>
+
+        <!-- Ordered list of career milestones with glowing green dots -->
+        <div class="career-timeline" role="list" aria-label="Career milestones">
+
+          <!-- Milestone 1: Education -->
+          <div class="career-event" role="listitem">
+            <div class="career-year">1985</div>
+            <div class="career-title">B.S. Electrical Engineering</div>
+            <div class="career-org">
+              San Jose State University — Graduated with a bachelor's degree in
+              Electrical Engineering, laying the technical foundation for a career
+              spanning chip design, operations, and global supply chain leadership.
+            </div>
+          </div>
+
+          <!-- Milestone 2: Cypress Semiconductor -->
+          <div class="career-event" role="listitem">
+            <div class="career-year">1985 – 1998</div>
+            <div class="career-title">Engineering Roles</div>
+            <div class="career-org">
+              Cypress Semiconductor — Spent 13 years in progressively senior engineering
+              and operations roles. Developed deep expertise in semiconductor fabrication,
+              process technology, and supply chain management.
+            </div>
+          </div>
+
+          <!-- Milestone 3: LSI Logic -->
+          <div class="career-event" role="listitem">
+            <div class="career-year">1998 – 2002</div>
+            <div class="career-title">Director of Operations</div>
+            <div class="career-org">
+              LSI Logic — Led operational functions across a major ASIC and storage
+              solutions business. Oversaw manufacturing partner relationships and
+              expanded her expertise in high-volume chip procurement.
+            </div>
+          </div>
+
+          <!-- Milestone 4: Vitesse Semiconductor -->
+          <div class="career-event" role="listitem">
+            <div class="career-year">2002 – 2007</div>
+            <div class="career-title">Vice President, Operations</div>
+            <div class="career-org">
+              Vitesse Semiconductor — Directed global operations strategy for a
+              networking semiconductor company, managing foundry partnerships and
+              refining the supply chain discipline she would later bring to NVIDIA.
+            </div>
+          </div>
+
+          <!-- Milestone 5: Joins NVIDIA -->
+          <div class="career-event" role="listitem">
+            <div class="career-year">2007</div>
+            <div class="career-title">Joined NVIDIA as VP Operations</div>
+            <div class="career-org">
+              NVIDIA Corporation — Hired to build out NVIDIA's operational
+              infrastructure. Immediately began strengthening relationships with
+              foundry partners including TSMC and Samsung, positioning NVIDIA for
+              the GPU era ahead.
+            </div>
+          </div>
+
+          <!-- Milestone 6: SVP promotion -->
+          <div class="career-event" role="listitem">
+            <div class="career-year">2015</div>
+            <div class="career-title">Promoted to SVP Operations</div>
+            <div class="career-org">
+              NVIDIA Corporation — Elevated to Senior Vice President as NVIDIA's
+              data center and deep learning businesses entered explosive growth.
+              Scaled wafer procurement and logistics to support Pascal and Volta GPU
+              generations.
+            </div>
+          </div>
+
+          <!-- Milestone 7: EVP promotion -->
+          <div class="career-event" role="listitem">
+            <div class="career-year">2020</div>
+            <div class="career-title">Promoted to Executive VP Operations</div>
+            <div class="career-org">
+              NVIDIA Corporation — Appointed Executive Vice President of Operations.
+              Led NVIDIA's response to the global semiconductor shortage while
+              simultaneously scaling capacity to meet record AI data center demand
+              fueled by Ampere and Hopper architectures.
+            </div>
+          </div>
+
+          <!-- Milestone 8: Blackwell era -->
+          <div class="career-event" role="listitem">
+            <div class="career-year">2023 – Present</div>
+            <div class="career-title">Blackwell Era — Historic Supply Chain Expansion</div>
+            <div class="career-org">
+              NVIDIA Corporation — Secured multi-billion dollar TSMC wafer capacity
+              agreements for the Blackwell GB200 platform. Overseeing the most
+              ambitious supply chain ramp in tech industry history to meet surging
+              AI infrastructure demand from hyperscalers and enterprises worldwide.
+            </div>
+          </div>
+
+        </div><!-- /career-timeline -->
+      </div><!-- /left column -->
+
+      <!-- ── RIGHT: Awards & Recognition ── -->
+      <div class="reveal reveal-delay-1">
+        <div class="section-label" aria-hidden="true">RECOGNITION</div>
+        <h3 class="section-title" style="font-size:var(--fs-2xl);">
+          AWARDS &amp; <span class="text-gradient">HONORS</span>
+        </h3>
+
+        <!-- Bulleted list of accolades -->
+        <ul class="awards-list" role="list" aria-label="Awards and recognition for Debora Shoquist">
+          <li>Silicon Valley Engineering Hall of Fame Nominee</li>
+          <li>Fortune Most Powerful Women in Business</li>
+          <li>Named among Top Operations Executives in Semiconductor Industry</li>
+          <li>Led NVIDIA through the COVID-era GPU shortage with zero product line shutdown</li>
+          <li>Orchestrated largest TSMC capacity agreements in NVIDIA history for Blackwell</li>
+          <li>Recognized for diversity leadership and mentorship in engineering</li>
+        </ul>
+
+        <!-- Known-for badge cloud -->
+        <div style="margin-top:var(--space-2xl);">
+          <div class="section-label" aria-hidden="true">KNOWN FOR</div>
+          <div style="display:flex; flex-wrap:wrap; gap:var(--space-sm); margin-top:var(--space-sm);">
+            <span class="badge">TSMC Partnerships</span>
+            <span class="badge">Supply Chain Scale</span>
+            <span class="badge">GPU Shortage Response</span>
+            <span class="badge">Blackwell Ramp</span>
+            <span class="badge">SK Hynix HBM</span>
+            <span class="badge">Global Manufacturing</span>
+          </div>
+        </div>
+
+        <!-- Operational highlights card — extra detail block -->
+        <div class="card" style="margin-top:var(--space-2xl);">
+          <div class="card-corner card-corner-tl"></div>
+          <div class="card-corner card-corner-br"></div>
+          <div class="section-label" aria-hidden="true">OPERATIONAL SCALE</div>
+          <p style="font-size:var(--fs-sm); color:var(--clr-text-muted); line-height:1.8; margin-top:var(--space-sm);">
+            Under Debora's leadership, NVIDIA's supply chain has grown to encompass
+            <span class="text-green">millions of wafers</span> procured annually,
+            partnerships with over <span class="text-green">50 manufacturing and
+            logistics companies</span>, and a multi-continent operations footprint
+            spanning Taiwan, South Korea, the United States, and beyond. Her team
+            coordinates every step — from wafer starts at TSMC fabs through final
+            system integration and delivery to the world's largest data center operators.
+          </p>
+        </div><!-- /card -->
+
+      </div><!-- /right column -->
+    </div><!-- /container bio-grid -->
+  </section>
+
+  <!-- ══ STAFF NAVIGATION ════════════════════════════════════════════ -->
+  <!--
+    Prev/Next navigation to cycle through staff profiles.
+    PREV = colette-kress.html | NEXT = jensen-huang.html
+  -->
+  <section
+    style="background:var(--clr-surface); border-top:1px solid var(--clr-border); padding-block:var(--space-2xl);"
+    aria-label="Browse other staff profiles"
+  >
+    <div class="container">
+      <div class="section-label" aria-hidden="true">BROWSE PROFILES</div>
+      <div class="staff-prev-next">
+
+        <!-- Previous: Colette Kress -->
+        <a href="colette-kress.html" class="staff-nav-card" aria-label="View Colette Kress profile">
+          <div>
+            <div class="staff-nav-label">← PREV</div>
+            <div class="staff-nav-name">Colette Kress</div>
+            <div style="font-family:var(--font-mono);font-size:var(--fs-xs);color:var(--clr-text-muted);">EVP &amp; CFO</div>
+          </div>
+        </a>
+
+        <!-- Next: Jensen Huang -->
+        <a href="jensen-huang.html" class="staff-nav-card" aria-label="View Jensen Huang profile">
+          <div style="width:100%;">
+            <div class="staff-nav-label" style="text-align:right;">NEXT →</div>
+            <div class="staff-nav-name" style="text-align:right;">Jensen Huang</div>
+            <div style="font-family:var(--font-mono);font-size:var(--fs-xs);color:var(--clr-text-muted);text-align:right;">CEO &amp; Co-Founder</div>
+          </div>
+        </a>
+
+      </div><!-- /staff-prev-next -->
+    </div><!-- /container -->
+  </section>
+
+  <!-- ══ FOOTER ═════════════════════════════════════════════════════ -->
+  <!--
+    Standard site-wide footer with brand, nav columns, contact info,
+    and dynamic copyright year (set by main.js via id="footer-year").
+  -->
+  <footer class="footer" aria-label="Site footer">
+    <div class="container">
+      <div class="footer-grid">
+
+        <!-- Brand column: logo, tagline, social icons -->
+        <div class="footer-brand">
+          <a href="../index.html" class="nav-logo" aria-label="NVIDIA home">
+            <div class="nav-logo-eye" aria-hidden="true">
+              <svg viewBox="0 0 36 36" fill="none">
+                <polygon points="18,2 34,30 2,30" stroke="#76b900" stroke-width="1.5" fill="rgba(118,185,0,0.08)"/>
+                <circle cx="18" cy="20" r="5" fill="#76b900" opacity="0.9"/>
+              </svg>
+            </div>
+            <span class="nav-logo-text">NVI<span>DIA</span></span>
+          </a>
+          <p>The world leader in accelerated computing. Powering AI, gaming, robotics, and scientific discovery since 1993.</p>
+          <div class="footer-social" aria-label="Social media links">
+            <a href="#" class="social-link" aria-label="LinkedIn">in</a>
+            <a href="#" class="social-link" aria-label="Twitter/X">𝕏</a>
+            <a href="#" class="social-link" aria-label="GitHub">⌥</a>
+            <a href="#" class="social-link" aria-label="YouTube">▶</a>
+          </div>
+        </div>
+
+        <!-- Company nav column -->
+        <div class="footer-col">
+          <h4>Company</h4>
+          <ul class="footer-links">
+            <li><a href="../index.html">Home</a></li>
+            <li><a href="../about.html">About &amp; Founders</a></li>
+            <li><a href="../staff.html">Leadership</a></li>
+            <li><a href="../timeline.html">History</a></li>
+          </ul>
+        </div>
+
+        <!-- Products nav column -->
+        <div class="footer-col">
+          <h4>Products</h4>
+          <ul class="footer-links">
+            <li><a href="../products.html">GeForce Gaming</a></li>
+            <li><a href="../products.html">Data Center AI</a></li>
+            <li><a href="../products.html">DRIVE Platform</a></li>
+            <li><a href="../products.html">CUDA Ecosystem</a></li>
+          </ul>
+        </div>
+
+        <!-- Contact column -->
+        <div class="footer-col">
+          <h4>Contact</h4>
+          <div class="footer-contact-item">
+            <span class="icon" aria-hidden="true">📧</span>
+            <p>developer@nvidia.com</p>
+          </div>
+          <div class="footer-contact-item">
+            <span class="icon" aria-hidden="true">📞</span>
+            <p>+1 (408) 486-2000</p>
+          </div>
+          <div class="footer-contact-item">
+            <span class="icon" aria-hidden="true">📍</span>
+            <p>2788 San Tomas Expressway<br/>Santa Clara, CA 95051</p>
+          </div>
+        </div>
+
+      </div><!-- /footer-grid -->
+
+      <!-- Footer bottom bar: dynamic year + tagline -->
+      <div class="footer-bottom">
+        <p>&copy; <span id="footer-year"></span> <span>NVIDIA Corporation</span>. All rights reserved.</p>
+        <p>// <span>ACCELERATING THE WORLD</span></p>
+      </div>
+    </div><!-- /container -->
+  </footer>
+
+  <!-- ── Scripts ──
+    data.js: populates any data-driven elements (stats, etc.)
+    main.js: navbar scroll/hamburger, reveal animations, footer year
+  -->
+  <script src="../js/data.js"></script>
+  <script src="../js/main.js"></script>
+</body>
+</html>

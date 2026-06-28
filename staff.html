@@ -1,0 +1,1308 @@
+<!DOCTYPE html>
+<!--
+  staff.html — NVIDIA Corporation Company Profile
+  Staff Listing Page: Leadership grid, department filter, culture section, and open roles CTA.
+  Loads team data dynamically from company.json via CompanyData.getTeam().
+
+  Design System:
+    - Colors: Black #000000, NVIDIA Green #76b900
+    - Fonts: Rajdhani (display), Inter (body), Share Tech Mono (labels/mono)
+    - All interactive elements have unique IDs
+    - Staff cards link to ./staff/[slug].html individual profile pages
+-->
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <!-- ── SEO Meta Tags ─────────────────────────────────────────── -->
+  <meta name="description" content="Meet the NVIDIA leadership team — the people driving the AI revolution. 36,000+ employees across 35+ countries worldwide." />
+  <meta name="keywords" content="NVIDIA leadership, NVIDIA team, Jensen Huang, NVIDIA executives, NVIDIA staff, GPU company leadership" />
+  <meta name="author" content="NVIDIA Corporation" />
+  <meta name="robots" content="index, follow" />
+
+  <!-- ── Open Graph ────────────────────────────────────────────── -->
+  <meta property="og:title" content="Our Team — NVIDIA Corporation" />
+  <meta property="og:description" content="Meet the leadership team behind the world's AI computing platform. 36,000+ employees. One NVIDIA." />
+  <meta property="og:type" content="website" />
+  <meta property="og:image" content="assets/images/og-staff.jpg" />
+
+  <!-- ── Twitter Card ───────────────────────────────────────────── -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Our Team — NVIDIA Corporation" />
+  <meta name="twitter:description" content="36,000+ employees worldwide. Meet our leadership." />
+
+  <title>Leadership &amp; Team — NVIDIA Corporation</title>
+
+  <!-- ── NVIDIA Eye Favicon (SVG) ──────────────────────────────── -->
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🟢</text></svg>" />
+
+  <!-- ── Main Design-System Stylesheet ─────────────────────────── -->
+  <link rel="stylesheet" href="css/style.css" />
+
+  <!-- ══════════════════════════════════════════════════════════════
+       PAGE-SPECIFIC STYLES
+       All styles scoped to staff.html layout needs.
+  ══════════════════════════════════════════════════════════════ -->
+  <style>
+    /* ────────────────────────────────────────────────────────────
+       DEPARTMENT FILTER TABS
+       Chip-style buttons with green mono font.
+       Active chip gets solid green fill.
+    ──────────────────────────────────────────────────────────── */
+    .dept-filter-bar {
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+      flex-wrap: wrap;
+      margin-bottom: var(--space-2xl);
+    }
+
+    .dept-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 0.45rem 1.1rem;
+      border: 1px solid var(--clr-green);
+      background: transparent;
+      color: var(--clr-green);
+      font-family: var(--font-mono);
+      font-size: var(--fs-xs);
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      cursor: pointer;
+      border-radius: 2px;
+      transition: all var(--t-base);
+      position: relative;
+      overflow: hidden;
+    }
+
+    /* Dot indicator beside label */
+    .dept-chip::before {
+      content: '';
+      display: inline-block;
+      width: 5px;
+      height: 5px;
+      background: var(--clr-green);
+      border-radius: 50%;
+      opacity: 0.5;
+      transition: opacity var(--t-base);
+      flex-shrink: 0;
+    }
+
+    .dept-chip:hover {
+      background: rgba(118, 185, 0, 0.08);
+      box-shadow: var(--glow-sm);
+    }
+
+    /* Active state: filled solid green */
+    .dept-chip.active {
+      background: var(--clr-green);
+      color: var(--clr-bg);
+      box-shadow: var(--glow-md);
+    }
+
+    .dept-chip.active::before {
+      background: var(--clr-bg);
+      opacity: 1;
+    }
+
+    /* Staff count badge beside filter label */
+    .dept-chip .chip-count {
+      background: rgba(118, 185, 0, 0.2);
+      border-radius: 9999px;
+      padding: 1px 6px;
+      font-size: 0.65rem;
+    }
+
+    .dept-chip.active .chip-count {
+      background: rgba(0, 0, 0, 0.25);
+    }
+
+    /* ────────────────────────────────────────────────────────────
+       STAFF GRID
+       Responsive auto-fill grid, min 280px per card.
+    ──────────────────────────────────────────────────────────── */
+    .staff-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: var(--space-xl);
+    }
+
+    /* ────────────────────────────────────────────────────────────
+       STAFF CARD LINK WRAPPER
+       The entire card is an anchor — no text-decoration on it.
+       Provides the hover effects via the inner .card classes.
+    ──────────────────────────────────────────────────────────── */
+    .staff-card-link {
+      display: block;
+      text-decoration: none;
+      color: inherit;
+      transition: transform var(--t-base);
+    }
+
+    /* Extra lift beyond the base .card hover */
+    .staff-card-link:hover {
+      transform: translateY(-6px);
+    }
+
+    /* Override .card hover transform since link handles it */
+    .staff-card-link:hover .staff-card {
+      border-color: var(--clr-green);
+      box-shadow:
+        0 0 0 1px var(--clr-green),
+        var(--glow-md),
+        var(--shadow-card);
+      transform: none; /* link wrapper does the movement */
+    }
+
+    .staff-card-link:hover .staff-card::before {
+      opacity: 1;
+    }
+
+    .staff-card-link:hover .staff-card .card-corner {
+      opacity: 1;
+    }
+
+    /* Staff card inner padding */
+    .staff-card {
+      padding: var(--space-xl) var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: var(--space-md);
+      height: 100%;
+      cursor: pointer;
+      /* Inherit .card transitions */
+    }
+
+    /* ────────────────────────────────────────────────────────────
+       AVATAR — 96px gradient green circle, white initials
+    ──────────────────────────────────────────────────────────── */
+    .staff-avatar {
+      width: 96px;
+      height: 96px;
+      border-radius: 50%;
+      background: var(--grad-green);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      box-shadow: var(--glow-md);
+      position: relative;
+      transition: box-shadow var(--t-base), transform var(--t-base);
+    }
+
+    /* Rotating border ring on hover */
+    .staff-avatar::after {
+      content: '';
+      position: absolute;
+      inset: -4px;
+      border-radius: 50%;
+      border: 1px solid transparent;
+      border-top-color: var(--clr-green-bright);
+      border-right-color: var(--clr-green-bright);
+      opacity: 0;
+      transition: opacity var(--t-base);
+      animation: avatarRing 2s linear infinite;
+    }
+
+    .staff-card-link:hover .staff-avatar::after {
+      opacity: 1;
+    }
+
+    .staff-card-link:hover .staff-avatar {
+      box-shadow: var(--glow-lg);
+      transform: scale(1.05);
+    }
+
+    @keyframes avatarRing {
+      0%   { transform: rotate(0deg); }
+      100% { transform: rotate(360deg); }
+    }
+
+    /* Initials text inside avatar */
+    .staff-avatar-initials {
+      font-family: var(--font-display);
+      font-size: 1.9rem;
+      font-weight: 700;
+      color: var(--clr-bg);
+      letter-spacing: 0.02em;
+      line-height: 1;
+      user-select: none;
+    }
+
+    /* ────────────────────────────────────────────────────────────
+       STAFF CARD TYPOGRAPHY
+    ──────────────────────────────────────────────────────────── */
+    .staff-name {
+      font-family: var(--font-display);
+      font-size: var(--fs-xl);
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      text-transform: uppercase;
+      color: var(--clr-white);
+      line-height: 1.2;
+      margin: 0;
+    }
+
+    .staff-role {
+      font-family: var(--font-mono);
+      font-size: var(--fs-xs);
+      color: var(--clr-green);
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      line-height: 1.4;
+    }
+
+    /* Thin green separator line between role and bio */
+    .staff-divider {
+      width: 40px;
+      height: 1px;
+      background: var(--grad-green);
+      box-shadow: var(--glow-sm);
+      flex-shrink: 0;
+    }
+
+    .staff-bio-preview {
+      font-size: var(--fs-sm);
+      color: var(--clr-text-muted);
+      line-height: 1.65;
+      flex: 1; /* push view-profile to bottom */
+    }
+
+    /* Department badge on the card */
+    .staff-dept-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 0.2rem 0.65rem;
+      border: 1px solid rgba(118, 185, 0, 0.25);
+      font-family: var(--font-mono);
+      font-size: 0.6rem;
+      color: var(--clr-text-muted);
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      border-radius: 2px;
+    }
+
+    /* "VIEW PROFILE →" CTA at card bottom */
+    .staff-view-profile {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-family: var(--font-mono);
+      font-size: var(--fs-xs);
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--clr-green);
+      transition: gap var(--t-base), text-shadow var(--t-base);
+      margin-top: auto;
+    }
+
+    .staff-card-link:hover .staff-view-profile {
+      gap: 10px;
+      text-shadow: var(--glow-text);
+    }
+
+    .staff-view-profile .arrow {
+      transition: transform var(--t-base);
+    }
+
+    .staff-card-link:hover .staff-view-profile .arrow {
+      transform: translateX(4px);
+    }
+
+    /* Hidden state for department filtering */
+    .staff-card-link.hidden {
+      display: none;
+    }
+
+    /* ────────────────────────────────────────────────────────────
+       STATS ROW
+       The same .stat-item/.stat-number from style.css, with
+       a subtle top border gradient animation and counter JS.
+    ──────────────────────────────────────────────────────────── */
+    .stats-section {
+      background: var(--clr-surface);
+      border-top: 1px solid var(--clr-border);
+      border-bottom: 1px solid var(--clr-border);
+    }
+
+    /* ────────────────────────────────────────────────────────────
+       CULTURE SECTION
+       "ONE NVIDIA CULTURE" — four horizontal value pillar cards.
+    ──────────────────────────────────────────────────────────── */
+    .culture-grid {
+      display: grid;
+      /* 4 equal columns on desktop, wraps on mobile */
+      grid-template-columns: repeat(4, 1fr);
+      gap: var(--space-lg);
+      margin-top: var(--space-2xl);
+    }
+
+    .culture-card {
+      padding: var(--space-xl) var(--space-lg);
+      /* Uses .card base styles — corner accents, border, hover glow */
+    }
+
+    .culture-icon {
+      font-size: 2.2rem;
+      display: block;
+      margin-bottom: var(--space-md);
+      /* Emoji glow */
+      filter: drop-shadow(0 0 10px rgba(118, 185, 0, 0.45));
+      transition: filter var(--t-base), transform var(--t-base);
+    }
+
+    .culture-card:hover .culture-icon {
+      filter: drop-shadow(0 0 18px rgba(118, 185, 0, 0.8));
+      transform: scale(1.1);
+    }
+
+    .culture-title {
+      font-family: var(--font-display);
+      font-size: var(--fs-lg);
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--clr-white);
+      margin-bottom: var(--space-sm);
+    }
+
+    .culture-desc {
+      font-size: var(--fs-sm);
+      color: var(--clr-text-muted);
+      line-height: 1.7;
+    }
+
+    /* Accent line at top of culture card */
+    .culture-card::after {
+      content: '';
+      position: absolute;
+      left: 0; top: 0;
+      width: 3px;
+      height: 100%;
+      background: var(--grad-green);
+      opacity: 0;
+      transition: opacity var(--t-base);
+      border-radius: var(--radius-md) 0 0 var(--radius-md);
+    }
+
+    .culture-card:hover::after {
+      opacity: 1;
+    }
+
+    /* ────────────────────────────────────────────────────────────
+       OPEN ROLES CTA SECTION
+       Green-bordered box with NVIDIA careers text + button.
+    ──────────────────────────────────────────────────────────── */
+    .careers-section {
+      position: relative;
+      overflow: hidden;
+    }
+
+    /* Radial green glow behind the CTA box */
+    .careers-section::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(
+        ellipse 60% 70% at 50% 50%,
+        rgba(118, 185, 0, 0.08) 0%,
+        transparent 70%
+      );
+      pointer-events: none;
+    }
+
+    .careers-box {
+      position: relative;
+      z-index: 1;
+      max-width: 820px;
+      margin-inline: auto;
+      padding: var(--space-3xl) var(--space-2xl);
+      border: 1px solid var(--clr-green);
+      box-shadow:
+        var(--glow-sm),
+        inset 0 0 60px rgba(118, 185, 0, 0.04);
+      text-align: center;
+      background: var(--clr-surface);
+    }
+
+    /* Corner accents mimicking .card corners but larger */
+    .careers-box-corner {
+      position: absolute;
+      width: 30px;
+      height: 30px;
+      border-color: var(--clr-green);
+      border-style: solid;
+    }
+    .careers-box-corner-tl { top: -1px; left: -1px; border-width: 2px 0 0 2px; }
+    .careers-box-corner-tr { top: -1px; right: -1px; border-width: 2px 2px 0 0; }
+    .careers-box-corner-bl { bottom: -1px; left: -1px; border-width: 0 0 2px 2px; }
+    .careers-box-corner-br { bottom: -1px; right: -1px; border-width: 0 2px 2px 0; }
+
+    .careers-box-label {
+      font-family: var(--font-mono);
+      font-size: var(--fs-xs);
+      color: var(--clr-green);
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      margin-bottom: var(--space-lg);
+    }
+
+    .careers-box h2 {
+      font-family: var(--font-display);
+      font-size: var(--fs-4xl);
+      font-weight: 700;
+      text-transform: uppercase;
+      line-height: 1.1;
+      margin-bottom: var(--space-lg);
+    }
+
+    .careers-box p {
+      font-size: var(--fs-lg);
+      color: var(--clr-text-muted);
+      line-height: 1.75;
+      max-width: 580px;
+      margin-inline: auto;
+      margin-bottom: var(--space-2xl);
+    }
+
+    /* Perks row inside CTA */
+    .careers-perks {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-xl);
+      flex-wrap: wrap;
+      margin-bottom: var(--space-2xl);
+    }
+
+    .careers-perk {
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+      font-family: var(--font-mono);
+      font-size: var(--fs-xs);
+      color: var(--clr-text-muted);
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .careers-perk::before {
+      content: '▸';
+      color: var(--clr-green);
+      font-size: 0.7rem;
+    }
+
+    .careers-actions {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-lg);
+      flex-wrap: wrap;
+    }
+
+    /* ────────────────────────────────────────────────────────────
+       SECTION HEADER — centered variant used on this page
+    ──────────────────────────────────────────────────────────── */
+    .section-header-centered {
+      text-align: center;
+      margin-bottom: var(--space-2xl);
+    }
+
+    .section-header-centered .section-label {
+      justify-content: center;
+    }
+
+    .section-header-centered .section-label::before,
+    .section-header-centered .section-label::after {
+      /* Keep only the dot on centered labels */
+    }
+
+    /* ────────────────────────────────────────────────────────────
+       "NO RESULTS" state when filter matches nothing
+    ──────────────────────────────────────────────────────────── */
+    .staff-empty {
+      display: none;
+      text-align: center;
+      padding: var(--space-3xl);
+      color: var(--clr-text-muted);
+      font-family: var(--font-mono);
+      font-size: var(--fs-sm);
+      letter-spacing: 0.1em;
+      grid-column: 1 / -1;
+    }
+
+    .staff-empty.visible {
+      display: block;
+    }
+
+    /* ────────────────────────────────────────────────────────────
+       HERO — decorative number tag bottom-right
+    ──────────────────────────────────────────────────────────── */
+    .hero-employee-tag {
+      position: absolute;
+      bottom: var(--space-2xl);
+      right: var(--space-2xl);
+      font-family: var(--font-mono);
+      font-size: var(--fs-xs);
+      color: var(--clr-text-dim);
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      z-index: 1;
+    }
+
+    .hero-employee-tag strong {
+      color: var(--clr-green);
+      font-size: var(--fs-sm);
+    }
+
+    /* ────────────────────────────────────────────────────────────
+       RESPONSIVE BREAKPOINTS
+    ──────────────────────────────────────────────────────────── */
+    @media (max-width: 1024px) {
+      .culture-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 768px) {
+      .dept-filter-bar {
+        gap: var(--space-xs);
+      }
+
+      .dept-chip {
+        padding: 0.35rem 0.8rem;
+        font-size: 0.6rem;
+      }
+
+      .staff-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .culture-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .careers-box {
+        padding: var(--space-2xl) var(--space-lg);
+      }
+
+      .careers-box h2 {
+        font-size: var(--fs-3xl);
+      }
+
+      .careers-perks {
+        flex-direction: column;
+        gap: var(--space-sm);
+        align-items: flex-start;
+        text-align: left;
+      }
+
+      .careers-actions {
+        flex-direction: column;
+      }
+
+      .hero-employee-tag {
+        display: none;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .staff-avatar {
+        width: 80px;
+        height: 80px;
+      }
+
+      .staff-avatar-initials {
+        font-size: 1.5rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ══ SCAN LINE (ambient moving effect) ═════════════════════════ -->
+  <div class="scan-line" aria-hidden="true"></div>
+
+  <!-- ══════════════════════════════════════════════════════════════
+       NAVIGATION
+       Standard navbar. "Staff" link is marked active via JS.
+  ══════════════════════════════════════════════════════════════ -->
+  <nav class="navbar" id="main-nav" aria-label="Main navigation">
+    <div class="nav-inner">
+
+      <!-- Logo -->
+      <a href="index.html" class="nav-logo" aria-label="NVIDIA home">
+        <div class="nav-logo-eye" aria-hidden="true">
+          <!-- NVIDIA-style geometric eye SVG -->
+          <svg viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <polygon points="18,4 32,28 4,28" fill="#76b900" opacity="0.9"/>
+            <polygon points="18,10 27,26 9,26" fill="#000" opacity="0.7"/>
+            <circle cx="18" cy="22" r="3" fill="#76b900"/>
+          </svg>
+        </div>
+        <span class="nav-logo-text">NVI<span>DIA</span></span>
+      </a>
+
+      <!-- Nav Links (order: Home | About & Founders | Products | Staff | Timeline | Feedback) -->
+      <ul class="nav-links" id="nav-links" role="list">
+        <li><a href="index.html"    id="nav-home">Home</a></li>
+        <li><a href="about.html"   id="nav-about">About &amp; Founders</a></li>
+        <li><a href="products.html" id="nav-products">Products</a></li>
+        <li><a href="staff.html"   id="nav-staff">Staff</a></li>
+        <li><a href="timeline.html" id="nav-timeline">Timeline</a></li>
+        <li><a href="feedback.html" id="nav-feedback" class="nav-cta">Feedback</a></li>
+      </ul>
+
+      <!-- Hamburger (mobile) -->
+      <button class="nav-hamburger" id="nav-hamburger"
+              aria-label="Toggle navigation menu" aria-expanded="false">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+
+    </div>
+  </nav>
+
+  <!-- ══════════════════════════════════════════════════════════════
+       PAGE HERO
+       Circuit-bg grid, badge, H1 title, subtitle copy.
+  ══════════════════════════════════════════════════════════════ -->
+  <header class="page-hero" id="hero" aria-labelledby="staff-hero-heading">
+
+    <!-- Circuit grid background -->
+    <div class="circuit-bg" aria-hidden="true">
+      <div class="circuit-bg-fade"></div>
+    </div>
+
+    <!-- Decorative employee count tag, bottom-right -->
+    <div class="hero-employee-tag" aria-hidden="true">
+      EMP_COUNT // <strong>36,000+</strong>
+    </div>
+
+    <div class="container" style="position: relative; z-index: 1;">
+
+      <!-- Badge -->
+      <div class="page-hero-badge" aria-label="Page section: Leadership and Team">
+        // LEADERSHIP &amp; TEAM
+      </div>
+
+      <!-- H1 Heading -->
+      <h1 id="staff-hero-heading">
+        THE PEOPLE BEHIND<br>
+        <span class="text-gradient">THE PLATFORM</span>
+      </h1>
+
+      <!-- Subtitle -->
+      <p>
+        36,000+ employees worldwide. Meet our leadership.
+      </p>
+
+    </div>
+  </header>
+
+  <!-- ══════════════════════════════════════════════════════════════
+       STAFF SECTION
+       Department filter tabs + staff grid (loaded from JSON).
+  ══════════════════════════════════════════════════════════════ -->
+  <section class="section" id="staff-section" aria-labelledby="staff-section-heading">
+    <div class="container">
+
+      <!-- Section label -->
+      <div class="section-label" aria-hidden="true">// Executive Leadership</div>
+      <h2 class="section-title reveal" id="staff-section-heading">
+        LEADERSHIP<br>
+        <span class="text-gradient">TEAM</span>
+      </h2>
+      <p class="section-desc reveal reveal-delay-1" style="margin-bottom: var(--space-2xl);">
+        The executives and researchers who architect NVIDIA's strategy, culture,
+        and the technologies reshaping every industry on earth.
+      </p>
+
+      <!-- ── Department Filter Tabs ───────────────────────────────
+           Filter chips: ALL | LEADERSHIP | ENGINEERING | RESEARCH | SALES
+           JS handles show/hide logic via data-dept attribute on cards.
+      ──────────────────────────────────────────────────────────── -->
+      <div class="dept-filter-bar" id="dept-filter-bar"
+           role="toolbar" aria-label="Filter staff by department">
+
+        <button class="dept-chip active"
+                id="filter-all"
+                data-filter="all"
+                aria-pressed="true">
+          ALL <span class="chip-count" id="count-all">6</span>
+        </button>
+
+        <button class="dept-chip"
+                id="filter-leadership"
+                data-filter="leadership"
+                aria-pressed="false">
+          LEADERSHIP <span class="chip-count" id="count-leadership">4</span>
+        </button>
+
+        <button class="dept-chip"
+                id="filter-engineering"
+                data-filter="engineering"
+                aria-pressed="false">
+          ENGINEERING <span class="chip-count" id="count-engineering">0</span>
+        </button>
+
+        <button class="dept-chip"
+                id="filter-research"
+                data-filter="research"
+                aria-pressed="false">
+          RESEARCH <span class="chip-count" id="count-research">1</span>
+        </button>
+
+        <button class="dept-chip"
+                id="filter-sales"
+                data-filter="sales"
+                aria-pressed="false">
+          SALES <span class="chip-count" id="count-sales">1</span>
+        </button>
+
+      </div>
+
+      <!-- ── Staff Grid ───────────────────────────────────────────
+           id="staff-grid" — cards are injected by JavaScript below.
+           aria-live="polite" announces content changes to screen readers.
+      ──────────────────────────────────────────────────────────── -->
+      <div class="staff-grid" id="staff-grid" aria-live="polite" aria-label="Staff listing">
+        <!-- JS renders staff cards here -->
+        <!-- Loading spinner shown initially -->
+        <div class="loader" id="staff-loader" aria-label="Loading staff data">
+          <div class="loader-ring"></div>
+        </div>
+      </div>
+
+      <!-- No results state (shown by JS when filter matches nothing) -->
+      <p class="staff-empty" id="staff-empty" role="status">
+        ⚠️ &nbsp; No team members found for this department.
+      </p>
+
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════════════════════════════════
+       STATS ROW
+       36,000+ Employees | 35+ Countries | 4 Business Segments | 50% STEM
+       Animated counters fire when scrolled into view (via main.js).
+  ══════════════════════════════════════════════════════════════ -->
+  <section class="stats-section section" id="staff-stats" aria-label="NVIDIA workforce statistics">
+    <div class="container">
+      <div class="stats-grid">
+
+        <!-- Stat 1: Employees -->
+        <div class="stat-item reveal">
+          <span class="stat-number" data-target="36,000+"
+                aria-label="36,000 plus employees">36,000+</span>
+          <span class="stat-label">Employees Worldwide</span>
+        </div>
+
+        <!-- Stat 2: Countries -->
+        <div class="stat-item reveal reveal-delay-1">
+          <span class="stat-number" data-target="35+"
+                aria-label="35 plus countries">35+</span>
+          <span class="stat-label">Countries</span>
+        </div>
+
+        <!-- Stat 3: Business Segments -->
+        <div class="stat-item reveal reveal-delay-2">
+          <span class="stat-number" data-target="4"
+                aria-label="4 business segments">4</span>
+          <span class="stat-label">Business Segments</span>
+        </div>
+
+        <!-- Stat 4: STEM Graduates -->
+        <div class="stat-item reveal reveal-delay-3">
+          <span class="stat-number" data-target="50%"
+                aria-label="50 percent STEM graduates">50%</span>
+          <span class="stat-label">STEM Graduates</span>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════════════════════════════════
+       ONE NVIDIA CULTURE
+       Four value pillar cards in a horizontal row.
+       Values pulled from company.json values array (rendered statically here
+       since they exactly match the data — avoids an extra async call).
+  ══════════════════════════════════════════════════════════════ -->
+  <section class="section" id="culture-section" aria-labelledby="culture-heading">
+    <div class="container">
+
+      <div class="section-header-centered">
+        <div class="section-label" aria-hidden="true">// Values</div>
+        <h2 class="section-title reveal" id="culture-heading">
+          ONE NVIDIA <span class="text-gradient">CULTURE</span>
+        </h2>
+        <p class="section-desc reveal reveal-delay-1" style="margin-inline: auto; max-width: 540px;">
+          Four principles that unite 36,000 people across every time zone,
+          role, and discipline.
+        </p>
+      </div>
+
+      <!-- Culture card row (4 equal-width cards) -->
+      <div class="culture-grid" id="culture-grid" aria-label="NVIDIA culture values">
+
+        <!-- Pillar 1: Intellectual Honesty -->
+        <article class="card culture-card reveal" aria-label="Intellectual Honesty value pillar">
+          <div class="card-corner card-corner-tl" aria-hidden="true"></div>
+          <div class="card-corner card-corner-br" aria-hidden="true"></div>
+          <span class="culture-icon" aria-hidden="true">🧠</span>
+          <h3 class="culture-title">Intellectual Honesty</h3>
+          <p class="culture-desc">
+            We debate vigorously, surface hard truths early, and change
+            course when the data demands it. No ego. Just truth.
+          </p>
+        </article>
+
+        <!-- Pillar 2: Velocity -->
+        <article class="card culture-card reveal reveal-delay-1" aria-label="Velocity value pillar">
+          <div class="card-corner card-corner-tl" aria-hidden="true"></div>
+          <div class="card-corner card-corner-br" aria-hidden="true"></div>
+          <span class="culture-icon" aria-hidden="true">🚀</span>
+          <h3 class="culture-title">Velocity</h3>
+          <p class="culture-desc">
+            We work with relentless urgency. Speed matters because the
+            technology frontier waits for no one. Every day counts.
+          </p>
+        </article>
+
+        <!-- Pillar 3: One Team -->
+        <article class="card culture-card reveal reveal-delay-2" aria-label="One Team value pillar">
+          <div class="card-corner card-corner-tl" aria-hidden="true"></div>
+          <div class="card-corner card-corner-br" aria-hidden="true"></div>
+          <span class="culture-icon" aria-hidden="true">⚡</span>
+          <h3 class="culture-title">One Team</h3>
+          <p class="culture-desc">
+            We operate as a single unified team with one shared goal.
+            Each person contributes to wins that belong to all of us.
+          </p>
+        </article>
+
+        <!-- Pillar 4: Innovation First -->
+        <article class="card culture-card reveal reveal-delay-3" aria-label="Innovation First value pillar">
+          <div class="card-corner card-corner-tl" aria-hidden="true"></div>
+          <div class="card-corner card-corner-br" aria-hidden="true"></div>
+          <span class="culture-icon" aria-hidden="true">🔬</span>
+          <h3 class="culture-title">Innovation First</h3>
+          <p class="culture-desc">
+            We allocate the majority of our energy to invention. If we're
+            not pushing the boundary, someone else will. We push first.
+          </p>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════════════════════════════════
+       OPEN ROLES CTA — "JOIN OUR TEAM"
+       Green-bordered box with perks list and button to feedback.html.
+  ══════════════════════════════════════════════════════════════ -->
+  <section class="section careers-section" id="careers-section" aria-labelledby="careers-heading">
+
+    <!-- Circuit background (subtle) -->
+    <div class="circuit-bg" aria-hidden="true" style="opacity: 0.4;">
+      <div class="circuit-bg-fade"></div>
+    </div>
+
+    <div class="container" style="position: relative; z-index: 1;">
+      <div class="careers-box reveal" id="careers-box">
+
+        <!-- Corner accents for the CTA box -->
+        <div class="careers-box-corner careers-box-corner-tl" aria-hidden="true"></div>
+        <div class="careers-box-corner careers-box-corner-tr" aria-hidden="true"></div>
+        <div class="careers-box-corner careers-box-corner-bl" aria-hidden="true"></div>
+        <div class="careers-box-corner careers-box-corner-br" aria-hidden="true"></div>
+
+        <!-- Label -->
+        <div class="careers-box-label">// Open Opportunities</div>
+
+        <!-- Heading -->
+        <h2 id="careers-heading">
+          JOIN OUR<br>
+          <span class="text-gradient">TEAM</span>
+        </h2>
+
+        <!-- Body copy -->
+        <p>
+          NVIDIA is where the world's best engineers, researchers, and
+          business leaders come to solve problems that matter. We're
+          building the computing infrastructure of the intelligence age —
+          and we're always looking for exceptional people to join us.
+        </p>
+
+        <!-- Perks list -->
+        <div class="careers-perks" aria-label="Reasons to join NVIDIA">
+          <span class="careers-perk">Competitive Compensation</span>
+          <span class="careers-perk">Flexible Hybrid Work</span>
+          <span class="careers-perk">World-Class Research Access</span>
+          <span class="careers-perk">Global Teams</span>
+          <span class="careers-perk">GPU-Accelerated Everything</span>
+        </div>
+
+        <!-- Actions -->
+        <div class="careers-actions">
+          <a href="feedback.html" class="btn btn-primary" id="careers-contact-btn"
+             aria-label="Contact us about career opportunities at NVIDIA">
+            Contact Us
+            <span aria-hidden="true">→</span>
+          </a>
+          <a href="about.html" class="btn btn-outline" id="careers-about-btn"
+             aria-label="Learn more about NVIDIA's culture">
+            Our Culture
+          </a>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════════════════════════════════
+       FOOTER
+       Standard NVIDIA site footer with nav links, contact info,
+       social links, and auto-updated copyright year.
+  ══════════════════════════════════════════════════════════════ -->
+  <footer class="footer" aria-label="Site footer">
+    <div class="container">
+      <div class="footer-grid">
+
+        <!-- Brand column -->
+        <div class="footer-brand">
+          <a href="index.html" class="nav-logo" aria-label="NVIDIA home">
+            <div class="nav-logo-eye" aria-hidden="true">
+              <svg viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                <polygon points="18,4 32,28 4,28" fill="#76b900" opacity="0.9"/>
+                <polygon points="18,10 27,26 9,26" fill="#000" opacity="0.7"/>
+                <circle cx="18" cy="22" r="3" fill="#76b900"/>
+              </svg>
+            </div>
+            <span class="nav-logo-text">NVI<span>DIA</span></span>
+          </a>
+          <p>
+            NVIDIA Corporation. The engine of modern AI — accelerating
+            breakthroughs in science, industry, and human creativity since 1993.
+          </p>
+          <div class="footer-social" aria-label="NVIDIA social media links">
+            <a href="#" class="social-link" aria-label="NVIDIA on LinkedIn">in</a>
+            <a href="#" class="social-link" aria-label="NVIDIA on X / Twitter">𝕏</a>
+            <a href="#" class="social-link" aria-label="NVIDIA on GitHub">⌥</a>
+            <a href="#" class="social-link" aria-label="NVIDIA on YouTube">▶</a>
+          </div>
+        </div>
+
+        <!-- Company pages column -->
+        <div class="footer-col">
+          <h4>Company</h4>
+          <ul class="footer-links" role="list">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="about.html">About &amp; Founders</a></li>
+            <li><a href="products.html">Products</a></li>
+            <li><a href="staff.html">Staff</a></li>
+            <li><a href="timeline.html">Timeline</a></li>
+          </ul>
+        </div>
+
+        <!-- Resources column -->
+        <div class="footer-col">
+          <h4>Explore</h4>
+          <ul class="footer-links" role="list">
+            <li><a href="products.html">GeForce Gaming</a></li>
+            <li><a href="products.html">AI &amp; Data Centers</a></li>
+            <li><a href="products.html">Autonomous Vehicles</a></li>
+            <li><a href="products.html">CUDA Platform</a></li>
+            <li><a href="feedback.html">Contact Us</a></li>
+          </ul>
+        </div>
+
+        <!-- Contact column -->
+        <div class="footer-col">
+          <h4>Get In Touch</h4>
+          <div class="footer-contact-item">
+            <span class="icon" aria-hidden="true">📧</span>
+            <p>developer@nvidia.com</p>
+          </div>
+          <div class="footer-contact-item">
+            <span class="icon" aria-hidden="true">📞</span>
+            <p>+1 (408) 486-2000</p>
+          </div>
+          <div class="footer-contact-item">
+            <span class="icon" aria-hidden="true">📍</span>
+            <p>2788 San Tomas Expressway,<br>Santa Clara, CA 95051</p>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Footer bottom bar -->
+      <div class="footer-bottom">
+        <p>
+          &copy; <span id="footer-year"></span>
+          <span>NVIDIA Corporation</span>. All rights reserved.
+        </p>
+        <p>Built with <span>♥</span> and accelerated computing.</p>
+      </div>
+
+    </div>
+  </footer>
+
+  <!-- ══════════════════════════════════════════════════════════════
+       SCRIPTS
+       Load order: data.js → main.js → page-specific inline script.
+  ══════════════════════════════════════════════════════════════ -->
+  <script src="js/data.js"></script>
+  <script src="js/main.js"></script>
+
+  <script>
+    /**
+     * staff.html — Page Script
+     * ─────────────────────────────────────────────────────────────
+     * 1. Fetches team data from CompanyData.getTeam() (company.json)
+     * 2. Generates URL slugs for each staff member
+     * 3. Builds staff card HTML and injects into #staff-grid
+     * 4. Initialises department tab filter (show/hide by data-dept)
+     * 5. Re-runs IntersectionObserver reveal on newly inserted cards
+     */
+
+    /* ── CONFIGURATION ───────────────────────────────────────────
+       Department assignment for each team member.
+       Key = exact name from JSON, Value = dept slug (lowercase).
+       Mapped separately to keep the JSON data clean.
+    ─────────────────────────────────────────────────────────────*/
+    const DEPT_MAP = {
+      'Jensen Huang':     'leadership',
+      'Colette Kress':    'leadership',
+      'Debora Shoquist':  'leadership',
+      'Jay Puri':         'leadership',
+      'Bill Dally':       'research',
+      'Vishal Dhupar':    'sales',
+    };
+
+    /* Dept display labels for the badge on each card */
+    const DEPT_LABELS = {
+      leadership:  'Leadership',
+      engineering: 'Engineering',
+      research:    'Research',
+      sales:       'Sales',
+    };
+
+    /* ── SLUG HELPER ─────────────────────────────────────────────
+       Converts a full name to a URL-safe slug.
+       e.g. "Jensen Huang" → "jensen-huang"
+    ─────────────────────────────────────────────────────────────*/
+    function buildSlug(name) {
+      return name
+        .toLowerCase()
+        .trim()
+        .replace(/\s+/g, '-')
+        .replace(/[^a-z0-9\-]/g, ''); // strip any special chars
+    }
+
+    /* ── INITIALS HELPER ─────────────────────────────────────────
+       Returns up to 2 initials from a full name.
+       e.g. "Jensen Huang" → "JH"
+    ─────────────────────────────────────────────────────────────*/
+    function getInitials(name) {
+      return name
+        .split(' ')
+        .filter(Boolean)
+        .slice(0, 2)
+        .map(word => word[0].toUpperCase())
+        .join('');
+    }
+
+    /* ── BIO PREVIEW HELPER ──────────────────────────────────────
+       Truncates bio to first 80 chars + ellipsis.
+    ─────────────────────────────────────────────────────────────*/
+    function truncateBio(bio, maxLen = 80) {
+      if (!bio || bio.length <= maxLen) return bio;
+      return bio.slice(0, maxLen).trimEnd() + '…';
+    }
+
+    /* ── RENDER STAFF CARD ───────────────────────────────────────
+       Builds the HTML string for one staff card link.
+       The full <a> wraps the .card so the entire card is clickable.
+    ─────────────────────────────────────────────────────────────*/
+    function renderStaffCard(member, index) {
+      const slug     = buildSlug(member.name);
+      const initials = getInitials(member.name);
+      const dept     = DEPT_MAP[member.name] || 'leadership';
+      const deptLabel = DEPT_LABELS[dept] || dept;
+      const bioPreview = truncateBio(member.bio);
+      const profileUrl = `./staff/${slug}.html`;
+
+      /* Stagger reveal delay classes: 0-3 cycling */
+      const delayClass = index % 4 > 0 ? ` reveal-delay-${index % 4}` : '';
+
+      return `
+        <a href="${profileUrl}"
+           class="staff-card-link reveal${delayClass}"
+           data-dept="${dept}"
+           id="staff-card-link-${slug}"
+           aria-label="View profile: ${member.name}, ${member.role}">
+
+          <!-- .card wraps with corner accents and hover border glow -->
+          <div class="card staff-card">
+            <div class="card-corner card-corner-tl" aria-hidden="true"></div>
+            <div class="card-corner card-corner-br" aria-hidden="true"></div>
+
+            <!-- Avatar: gradient circle with initials -->
+            <div class="staff-avatar" aria-hidden="true">
+              <span class="staff-avatar-initials">${initials}</span>
+            </div>
+
+            <!-- Name (Rajdhani bold, uppercase) -->
+            <h3 class="staff-name">${member.name}</h3>
+
+            <!-- Role (green mono) -->
+            <p class="staff-role">${member.role}</p>
+
+            <!-- Separator -->
+            <div class="staff-divider" aria-hidden="true"></div>
+
+            <!-- Bio preview (first 80 chars) -->
+            <p class="staff-bio-preview">${bioPreview}</p>
+
+            <!-- Department badge -->
+            <span class="staff-dept-badge" aria-label="Department: ${deptLabel}">
+              ${deptLabel}
+            </span>
+
+            <!-- View Profile CTA -->
+            <span class="staff-view-profile" aria-hidden="true">
+              VIEW PROFILE
+              <span class="arrow">→</span>
+            </span>
+
+          </div><!-- /.card -->
+        </a><!-- /.staff-card-link -->
+      `;
+    }
+
+    /* ── RENDER STAFF GRID ───────────────────────────────────────
+       Fetches all team members and injects cards into #staff-grid.
+       Also updates chip counts in the filter bar.
+    ─────────────────────────────────────────────────────────────*/
+    async function renderStaffGrid() {
+      const grid   = document.getElementById('staff-grid');
+      const loader = document.getElementById('staff-loader');
+
+      try {
+        /* Fetch team data (cached after first call) */
+        const team = await CompanyData.getTeam();
+
+        /* Build all card HTML strings */
+        const cardsHTML = team.map((member, i) => renderStaffCard(member, i)).join('');
+
+        /* Inject into DOM (replaces loader) */
+        grid.innerHTML = cardsHTML;
+
+        /* ── Update dept chip counts ───────────────────────────── */
+        updateChipCounts(team);
+
+        /* ── Re-run scroll reveal for newly inserted cards ─────── */
+        reInitReveal();
+
+      } catch (err) {
+        console.error('[Staff Page] Failed to render staff grid:', err);
+        grid.innerHTML = '';
+        CompanyData.showError(grid, 'Failed to load team data. Please refresh the page.');
+      }
+    }
+
+    /* ── UPDATE CHIP COUNTS ──────────────────────────────────────
+       Counts members per department and updates the badge numbers.
+    ─────────────────────────────────────────────────────────────*/
+    function updateChipCounts(team) {
+      const counts = { all: team.length, leadership: 0, engineering: 0, research: 0, sales: 0 };
+
+      team.forEach(member => {
+        const dept = DEPT_MAP[member.name] || 'leadership';
+        if (counts[dept] !== undefined) counts[dept]++;
+        else counts[dept] = 1;
+      });
+
+      /* Update badge text for each chip */
+      Object.entries(counts).forEach(([dept, count]) => {
+        const el = document.getElementById(`count-${dept}`);
+        if (el) el.textContent = count;
+      });
+    }
+
+    /* ── DEPARTMENT FILTER ───────────────────────────────────────
+       Shows/hides cards by matching data-dept attribute.
+       Also toggles aria-pressed on chips for accessibility.
+    ─────────────────────────────────────────────────────────────*/
+    function initDeptFilter() {
+      const filterBar = document.getElementById('dept-filter-bar');
+      if (!filterBar) return;
+
+      filterBar.addEventListener('click', (e) => {
+        const chip = e.target.closest('.dept-chip');
+        if (!chip) return;
+
+        const filter = chip.dataset.filter;
+
+        /* Update chip active states */
+        filterBar.querySelectorAll('.dept-chip').forEach(c => {
+          const isActive = c === chip;
+          c.classList.toggle('active', isActive);
+          c.setAttribute('aria-pressed', isActive ? 'true' : 'false');
+        });
+
+        /* Show/hide staff card links */
+        const cards  = document.querySelectorAll('.staff-card-link');
+        let visible  = 0;
+
+        cards.forEach(card => {
+          const dept = card.dataset.dept;
+          const show = filter === 'all' || dept === filter;
+          card.classList.toggle('hidden', !show);
+          if (show) visible++;
+        });
+
+        /* Show "no results" message if nothing matches */
+        const empty = document.getElementById('staff-empty');
+        if (empty) empty.classList.toggle('visible', visible === 0);
+      });
+    }
+
+    /* ── RE-INIT REVEAL ──────────────────────────────────────────
+       Observes any .reveal elements that don't yet have .visible,
+       e.g. cards injected by renderStaffGrid() after page load.
+    ─────────────────────────────────────────────────────────────*/
+    function reInitReveal() {
+      const io = new IntersectionObserver((entries) => {
+        entries.forEach(e => {
+          if (e.isIntersecting) {
+            e.target.classList.add('visible');
+            io.unobserve(e.target); // fire once per element
+          }
+        });
+      }, { threshold: 0.06, rootMargin: '0px 0px -20px 0px' });
+
+      document.querySelectorAll('.reveal:not(.visible)').forEach(el => io.observe(el));
+    }
+
+    /* ── INIT ────────────────────────────────────────────────────
+       DOMContentLoaded: render grid, then init filter tabs.
+    ─────────────────────────────────────────────────────────────*/
+    document.addEventListener('DOMContentLoaded', () => {
+      /* Render staff cards from JSON, then set up filter */
+      renderStaffGrid().then(() => {
+        initDeptFilter();
+      });
+    });
+  </script>
+
+</body>
+</html>

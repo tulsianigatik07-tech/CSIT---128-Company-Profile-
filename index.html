@@ -1,0 +1,1001 @@
+<!DOCTYPE html>
+<!--
+  index.html — NVIDIA Corporation Company Profile
+  Home / Introduction page.
+  Features: hero with particle canvas, world image map with
+  office hotspots (assignment requirement), stats section,
+  featured products preview, CTA section.
+-->
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <meta name="description" content="NVIDIA Corporation — The world's leading AI computing company. GPUs powering gaming, data centers, autonomous vehicles, and the intelligence age."/>
+  <meta name="keywords" content="NVIDIA, GPU, AI, deep learning, gaming, GeForce, data center, CUDA"/>
+  <meta name="author" content="NVIDIA Corporation"/>
+  <meta property="og:title" content="NVIDIA Corporation — The Engine of Modern AI"/>
+  <meta property="og:description" content="Accelerating the world with NVIDIA GPU technology."/>
+  <meta property="og:type" content="website"/>
+  <title>NVIDIA Corporation — The Engine of Modern AI</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⚡</text></svg>"/>
+  <link rel="stylesheet" href="css/style.css"/>
+
+  <style>
+    /* ══════════════════════════════════════════════════════════
+       HOME PAGE STYLES
+    ══════════════════════════════════════════════════════════ */
+
+    /* ── Hero ── */
+    .hero {
+      position: relative;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      overflow: hidden;
+      background: var(--clr-bg);
+    }
+
+    /* Full-bleed particle canvas */
+    #hero-canvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 0;
+    }
+
+    /* Green radial glow at center */
+    .hero-glow {
+      position: absolute;
+      width: 800px;
+      height: 800px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(118,185,0,0.08) 0%, transparent 70%);
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      z-index: 0;
+      animation: glowPulse 4s ease-in-out infinite;
+    }
+
+    @keyframes glowPulse {
+      0%, 100% { transform: translate(-50%, -50%) scale(1); opacity: 0.5; }
+      50%       { transform: translate(-50%, -50%) scale(1.15); opacity: 1; }
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 1;
+      padding-top: calc(var(--nav-height) + var(--space-xl));
+      width: 100%;
+    }
+
+    /* ── Chip spec badges row ── */
+    .hero-specs {
+      display: flex;
+      gap: var(--space-sm);
+      flex-wrap: wrap;
+      margin-bottom: var(--space-2xl);
+    }
+
+    .spec-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 0.3rem 0.9rem;
+      border: 1px solid rgba(118,185,0,0.3);
+      font-family: var(--font-mono);
+      font-size: var(--fs-xs);
+      color: var(--clr-text-muted);
+      letter-spacing: 0.08em;
+      background: rgba(118,185,0,0.04);
+      transition: all var(--t-base);
+    }
+
+    .spec-badge::before {
+      content: '';
+      width: 5px;
+      height: 5px;
+      background: var(--clr-green);
+      border-radius: 50%;
+      box-shadow: var(--glow-sm);
+      flex-shrink: 0;
+    }
+
+    .spec-badge:hover {
+      border-color: var(--clr-green);
+      color: var(--clr-green);
+      background: rgba(118,185,0,0.08);
+    }
+
+    /* ── Hero heading ── */
+    .hero-pretitle {
+      font-family: var(--font-mono);
+      font-size: var(--fs-xs);
+      color: var(--clr-green);
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      margin-bottom: var(--space-md);
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+
+    .hero-pretitle::before {
+      content: '';
+      display: inline-block;
+      width: 30px;
+      height: 1px;
+      background: var(--clr-green);
+      box-shadow: var(--glow-sm);
+    }
+
+    .hero h1 {
+      font-family: var(--font-display);
+      font-size: var(--fs-hero);
+      font-weight: 700;
+      text-transform: uppercase;
+      line-height: 1.05;
+      letter-spacing: -0.02em;
+      margin-bottom: var(--space-xl);
+    }
+
+    /* Typing tagline */
+    .hero-tagline-wrap {
+      font-family: var(--font-mono);
+      font-size: var(--fs-lg);
+      color: var(--clr-text-muted);
+      margin-bottom: var(--space-2xl);
+      min-height: 1.8rem;
+      display: flex;
+      align-items: center;
+      gap: 2px;
+    }
+
+    #hero-tagline {
+      color: var(--clr-green);
+    }
+
+    /* Blinking cursor after typing */
+    .cursor {
+      display: inline-block;
+      width: 2px;
+      height: 1.1em;
+      background: var(--clr-green);
+      animation: blink 1s step-end infinite;
+      margin-left: 2px;
+      vertical-align: text-bottom;
+      box-shadow: var(--glow-sm);
+    }
+
+    @keyframes blink { 0%, 100% { opacity: 1; } 50% { opacity: 0; } }
+
+    .hero-actions {
+      display: flex;
+      gap: var(--space-md);
+      flex-wrap: wrap;
+    }
+
+    /* Scroll indicator */
+    .hero-scroll {
+      position: absolute;
+      bottom: var(--space-xl);
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+      animation: fadeIn 1s ease 2s both;
+    }
+
+    @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+
+    .scroll-label {
+      font-family: var(--font-mono);
+      font-size: var(--fs-xs);
+      color: var(--clr-text-dim);
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+    }
+
+    .scroll-arrow {
+      width: 20px;
+      height: 20px;
+      border-right: 1px solid var(--clr-green);
+      border-bottom: 1px solid var(--clr-green);
+      transform: rotate(45deg);
+      animation: bounce 1.5s ease-in-out infinite;
+      box-shadow: 3px 3px 8px rgba(118,185,0,0.3);
+    }
+
+    @keyframes bounce {
+      0%, 100% { transform: rotate(45deg) translateY(0); }
+      50%       { transform: rotate(45deg) translateY(5px); }
+    }
+
+    /* ── Stats strip ── */
+    .stats-strip {
+      background: var(--clr-surface);
+      border-top: 1px solid var(--clr-border);
+      border-bottom: 1px solid var(--clr-border);
+    }
+
+    /* ── World Map Section ── */
+    .world-map-section {
+      background: var(--clr-surface);
+      border-bottom: 1px solid var(--clr-border);
+    }
+
+    .world-map-container {
+      position: relative;
+      width: 100%;
+      height: 460px;
+      border: 1px solid var(--clr-border);
+      overflow: hidden;
+      background: var(--clr-bg);
+      margin-top: var(--space-2xl);
+      margin-bottom: var(--space-2xl);
+    }
+
+    /* SVG world map background */
+    .world-map-svg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      opacity: 0.2;
+    }
+
+    /* Circuit grid inside map */
+    .world-map-grid {
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(118,185,0,0.06) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(118,185,0,0.06) 1px, transparent 1px);
+      background-size: 30px 30px;
+      pointer-events: none;
+    }
+
+    /* Map label */
+    .map-label-text {
+      position: absolute;
+      top: var(--space-md);
+      left: var(--space-lg);
+      font-family: var(--font-mono);
+      font-size: var(--fs-xs);
+      color: var(--clr-green);
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      opacity: 0.6;
+    }
+
+    /* Hotspot dot */
+    .map-hotspot {
+      position: absolute;
+      width: 14px;
+      height: 14px;
+      background: var(--clr-green);
+      border-radius: 50%;
+      cursor: pointer;
+      transform: translate(-50%, -50%);
+      box-shadow: var(--glow-md);
+      transition: transform var(--t-base), box-shadow var(--t-base);
+      z-index: 5;
+      text-decoration: none;
+    }
+
+    /* Pulsing ring around hotspot */
+    .map-hotspot::before,
+    .map-hotspot::after {
+      content: '';
+      position: absolute;
+      border-radius: 50%;
+      border: 1px solid rgba(118,185,0,0.6);
+      inset: -6px;
+      animation: hotspotPulse 2s ease-out infinite;
+    }
+
+    .map-hotspot::after {
+      inset: -12px;
+      border-color: rgba(118,185,0,0.3);
+      animation-delay: 0.5s;
+    }
+
+    @keyframes hotspotPulse {
+      0%   { transform: scale(0.8); opacity: 1; }
+      100% { transform: scale(1.8); opacity: 0; }
+    }
+
+    .map-hotspot:hover {
+      transform: translate(-50%, -50%) scale(1.4);
+      box-shadow: var(--glow-lg);
+    }
+
+    /* City label next to hotspot */
+    .hotspot-city-label {
+      position: absolute;
+      top: -22px;
+      left: 50%;
+      transform: translateX(-50%);
+      font-family: var(--font-mono);
+      font-size: 0.6rem;
+      color: var(--clr-green);
+      white-space: nowrap;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity var(--t-base);
+    }
+
+    .map-hotspot:hover .hotspot-city-label { opacity: 1; }
+
+    /* Tooltip */
+    #map-tooltip {
+      position: absolute;
+      background: rgba(0,0,0,0.95);
+      border: 1px solid var(--clr-green);
+      padding: 0.4rem 0.85rem;
+      font-family: var(--font-mono);
+      font-size: var(--fs-xs);
+      color: var(--clr-green);
+      letter-spacing: 0.08em;
+      pointer-events: none;
+      z-index: 100;
+      opacity: 0;
+      transform: translateY(4px);
+      transition: opacity var(--t-base), transform var(--t-base);
+      white-space: nowrap;
+      box-shadow: var(--glow-sm);
+    }
+
+    /* ── Office cards below map ── */
+    .office-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: var(--space-md);
+    }
+
+    .office-card {
+      padding: var(--space-lg);
+      scroll-margin-top: calc(var(--nav-height) + var(--space-xl));
+    }
+
+    .office-flag {
+      font-size: 1.5rem;
+      margin-bottom: var(--space-sm);
+    }
+
+    .office-city {
+      font-family: var(--font-display);
+      font-size: var(--fs-xl);
+      font-weight: 700;
+      margin-bottom: 2px;
+    }
+
+    .office-type {
+      font-family: var(--font-mono);
+      font-size: var(--fs-xs);
+      color: var(--clr-green);
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      margin-bottom: var(--space-sm);
+    }
+
+    .office-detail {
+      font-size: var(--fs-sm);
+      color: var(--clr-text-muted);
+      line-height: 1.6;
+    }
+
+    /* ── Featured products ── */
+    .featured-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+      gap: var(--space-lg);
+      margin-top: var(--space-2xl);
+    }
+
+    .featured-card {
+      padding: var(--space-xl);
+    }
+
+    .featured-card .icon {
+      font-size: 2.2rem;
+      display: block;
+      margin-bottom: var(--space-lg);
+      filter: drop-shadow(0 0 8px rgba(118,185,0,0.4));
+    }
+
+    .featured-card h3 {
+      font-family: var(--font-display);
+      font-size: var(--fs-xl);
+      font-weight: 700;
+      text-transform: uppercase;
+      margin-bottom: var(--space-sm);
+    }
+
+    .featured-card p {
+      font-size: var(--fs-sm);
+      color: var(--clr-text-muted);
+      line-height: 1.75;
+    }
+
+    /* ── CTA section ── */
+    .cta-section {
+      background: var(--clr-surface);
+      border-top: 1px solid var(--clr-border);
+    }
+
+    .cta-box {
+      border: 1px solid rgba(118,185,0,0.25);
+      padding: var(--space-3xl) var(--space-2xl);
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .cta-box::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(ellipse 60% 60% at 50% 50%, rgba(118,185,0,0.06) 0%, transparent 70%);
+      pointer-events: none;
+    }
+
+    /* Corner brackets on CTA box */
+    .cta-box::after {
+      content: '';
+      position: absolute;
+      top: 0; left: 0;
+      width: 40px; height: 40px;
+      border-top: 2px solid var(--clr-green);
+      border-left: 2px solid var(--clr-green);
+    }
+
+    .cta-corner-br {
+      position: absolute;
+      bottom: 0; right: 0;
+      width: 40px; height: 40px;
+      border-bottom: 2px solid var(--clr-green);
+      border-right: 2px solid var(--clr-green);
+    }
+
+    .cta-box h2 {
+      font-family: var(--font-display);
+      font-size: var(--fs-4xl);
+      font-weight: 700;
+      text-transform: uppercase;
+      line-height: 1.1;
+      margin-bottom: var(--space-lg);
+    }
+
+    .cta-box p {
+      color: var(--clr-text-muted);
+      font-size: var(--fs-lg);
+      max-width: 600px;
+      margin: 0 auto var(--space-2xl);
+      line-height: 1.75;
+    }
+
+    /* ── Trusted by bar ── */
+    .trusted-strip {
+      border-top: 1px solid var(--clr-border);
+      border-bottom: 1px solid var(--clr-border);
+      padding-block: var(--space-xl);
+    }
+
+    .trusted-label {
+      text-align: center;
+      font-family: var(--font-mono);
+      font-size: var(--fs-xs);
+      color: var(--clr-text-dim);
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      margin-bottom: var(--space-xl);
+    }
+
+    .trusted-logos {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-3xl);
+      flex-wrap: wrap;
+    }
+
+    .trusted-logo {
+      font-family: var(--font-display);
+      font-size: var(--fs-xl);
+      font-weight: 700;
+      color: var(--clr-text-dim);
+      letter-spacing: 0.05em;
+      transition: color var(--t-base);
+      text-transform: uppercase;
+    }
+
+    .trusted-logo:hover { color: var(--clr-green); }
+
+    @media (max-width: 768px) {
+      .hero h1 { font-size: 2.6rem; }
+      .hero-specs { gap: 6px; }
+      .world-map-container { height: 280px; }
+      .hero-actions { flex-direction: column; align-items: flex-start; }
+      .trusted-logos { gap: var(--space-xl); }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Moving scan line effect -->
+  <div class="scan-line" aria-hidden="true"></div>
+
+  <!-- ══ NAVIGATION ═════════════════════════════════════════════ -->
+  <nav class="navbar" id="main-nav" aria-label="Main navigation">
+    <div class="nav-inner">
+      <!-- Logo with NVIDIA geometric eye icon -->
+      <a href="index.html" class="nav-logo" aria-label="NVIDIA Corporation home">
+        <div class="nav-logo-eye" aria-hidden="true">
+          <svg viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <polygon points="18,2 34,30 2,30" stroke="#76b900" stroke-width="1.5" fill="rgba(118,185,0,0.08)"/>
+            <circle cx="18" cy="20" r="5" fill="#76b900" opacity="0.9"/>
+          </svg>
+        </div>
+        <span class="nav-logo-text">NVI<span>DIA</span></span>
+      </a>
+
+      <!-- Nav links -->
+      <ul class="nav-links" id="nav-links" role="list">
+        <li><a href="index.html" id="nav-home">Home</a></li>
+        <li><a href="about.html" id="nav-about">About</a></li>
+        <li><a href="products.html" id="nav-products">Products</a></li>
+        <li><a href="staff.html" id="nav-staff">Staff</a></li>
+        <li><a href="timeline.html" id="nav-timeline">Timeline</a></li>
+        <li><a href="feedback.html" id="nav-feedback" class="nav-cta">Feedback</a></li>
+      </ul>
+
+      <!-- Mobile hamburger -->
+      <button class="nav-hamburger" id="nav-hamburger" aria-label="Toggle navigation menu" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- ══ HERO SECTION ════════════════════════════════════════════ -->
+  <section class="hero" id="hero" aria-labelledby="hero-heading">
+    <!-- Particle canvas (renders in JS via initParticleCanvas) -->
+    <canvas id="hero-canvas" aria-hidden="true"></canvas>
+
+    <!-- Circuit grid + radial glow -->
+    <div class="circuit-bg" aria-hidden="true"><div class="circuit-bg-fade"></div></div>
+    <div class="hero-glow" aria-hidden="true"></div>
+
+    <div class="container hero-content">
+      <!-- Spec badges: quick GPU/company highlights -->
+      <div class="hero-specs" aria-label="Key highlights">
+        <span class="spec-badge">$3.3T Market Cap</span>
+        <span class="spec-badge">B200 Blackwell GPU</span>
+        <span class="spec-badge">#1 AI Platform</span>
+        <span class="spec-badge">4 PetaFLOPS / GPU</span>
+        <span class="spec-badge">CUDA Ecosystem</span>
+      </div>
+
+      <!-- Pre-title label -->
+      <div class="hero-pretitle" aria-hidden="true">// NVIDIA CORPORATION</div>
+
+      <!-- Main heading -->
+      <h1 id="hero-heading">
+        THE ENGINE OF<br/>
+        <span class="text-gradient">MODERN AI.</span>
+      </h1>
+
+      <!-- Typing tagline -->
+      <div class="hero-tagline-wrap" aria-live="polite">
+        <span id="hero-tagline"></span><span class="cursor" aria-hidden="true"></span>
+      </div>
+
+      <!-- CTA buttons -->
+      <div class="hero-actions">
+        <a href="products.html" class="btn btn-primary" id="hero-btn-products">
+          EXPLORE PRODUCTS
+        </a>
+        <a href="about.html" class="btn btn-outline" id="hero-btn-about">
+          OUR STORY →
+        </a>
+      </div>
+    </div>
+
+    <!-- Scroll indicator -->
+    <div class="hero-scroll" aria-hidden="true">
+      <span class="scroll-label">Scroll</span>
+      <div class="scroll-arrow"></div>
+    </div>
+  </section>
+
+  <!-- ══ TRUSTED BY STRIP ════════════════════════════════════════ -->
+  <div class="trusted-strip" aria-label="Trusted by global companies">
+    <div class="container">
+      <p class="trusted-label">Powering the world's leading AI organizations</p>
+      <div class="trusted-logos" role="list">
+        <span class="trusted-logo" role="listitem">Google</span>
+        <span class="trusted-logo" role="listitem">Microsoft</span>
+        <span class="trusted-logo" role="listitem">Meta</span>
+        <span class="trusted-logo" role="listitem">Amazon</span>
+        <span class="trusted-logo" role="listitem">OpenAI</span>
+        <span class="trusted-logo" role="listitem">Tesla</span>
+        <span class="trusted-logo" role="listitem">Anthropic</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══ STATS SECTION ══════════════════════════════════════════ -->
+  <section class="section stats-strip" aria-label="Company statistics">
+    <div class="container">
+      <div class="stats-grid">
+        <div class="stat-item reveal">
+          <span class="stat-number" data-target="36000+">0</span>
+          <span class="stat-label">Global Employees</span>
+        </div>
+        <div class="stat-item reveal reveal-delay-1">
+          <span class="stat-number" data-target="1993">0</span>
+          <span class="stat-label">Year Founded</span>
+        </div>
+        <div class="stat-item reveal reveal-delay-2">
+          <span class="stat-number" data-target="50000+">0</span>
+          <span class="stat-label">Enterprise Clients</span>
+        </div>
+        <div class="stat-item reveal reveal-delay-3">
+          <span class="stat-number" data-target="4">0</span>
+          <span class="stat-label">PetaFLOPS per GPU</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══ WORLD IMAGE MAP ════════════════════════════════════════
+       Assignment requirement: "Some use of an image map — a map of
+       the world with a few hot spots that are intra-page links."
+       Hotspots link to #office-* anchor sections below.
+  ═══════════════════════════════════════════════════════════════ -->
+  <section class="section world-map-section" id="global-presence" aria-labelledby="map-heading">
+    <div class="container">
+      <div class="section-label" aria-hidden="true">GLOBAL PRESENCE</div>
+      <h2 class="section-title reveal" id="map-heading">
+        NVIDIA OFFICES <span class="text-gradient">WORLDWIDE</span>
+      </h2>
+      <p class="section-desc reveal reveal-delay-1">
+        With headquarters in Santa Clara and regional offices spanning three continents,
+        NVIDIA's global footprint powers the AI revolution everywhere.
+      </p>
+
+      <!-- ── WORLD IMAGE MAP ── -->
+      <div class="world-map-container reveal reveal-delay-2" role="img" aria-label="World map showing NVIDIA office locations">
+
+        <!-- Grid background -->
+        <div class="world-map-grid" aria-hidden="true"></div>
+
+        <!-- Map label -->
+        <div class="map-label-text" aria-hidden="true">// NVIDIA GLOBAL OFFICES</div>
+
+        <!-- SVG world map outline (simplified continents) -->
+        <svg class="world-map-svg" viewBox="0 0 1000 500" preserveAspectRatio="xMidYMid meet" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+          <!-- North America -->
+          <path d="M 80 80 L 180 70 L 220 90 L 240 130 L 230 170 L 200 200 L 180 230 L 160 250 L 140 240 L 110 220 L 90 190 L 70 150 L 75 110 Z" fill="rgba(118,185,0,0.08)" stroke="rgba(118,185,0,0.2)" stroke-width="1"/>
+          <!-- Greenland -->
+          <path d="M 200 30 L 270 20 L 280 50 L 250 70 L 210 60 Z" fill="rgba(118,185,0,0.05)" stroke="rgba(118,185,0,0.15)" stroke-width="1"/>
+          <!-- South America -->
+          <path d="M 185 260 L 230 255 L 250 290 L 240 350 L 220 400 L 195 410 L 175 380 L 170 330 L 175 290 Z" fill="rgba(118,185,0,0.06)" stroke="rgba(118,185,0,0.15)" stroke-width="1"/>
+          <!-- Europe -->
+          <path d="M 430 60 L 500 50 L 520 80 L 510 110 L 480 120 L 450 115 L 425 95 Z" fill="rgba(118,185,0,0.08)" stroke="rgba(118,185,0,0.2)" stroke-width="1"/>
+          <!-- Africa -->
+          <path d="M 440 140 L 510 130 L 540 170 L 540 250 L 520 310 L 490 340 L 460 320 L 440 270 L 430 200 L 430 160 Z" fill="rgba(118,185,0,0.06)" stroke="rgba(118,185,0,0.15)" stroke-width="1"/>
+          <!-- Asia -->
+          <path d="M 520 50 L 750 40 L 800 80 L 820 120 L 790 160 L 750 180 L 700 170 L 650 190 L 600 180 L 560 150 L 530 110 L 515 75 Z" fill="rgba(118,185,0,0.07)" stroke="rgba(118,185,0,0.2)" stroke-width="1"/>
+          <!-- Southeast Asia -->
+          <path d="M 730 190 L 790 200 L 800 230 L 770 240 L 740 220 Z" fill="rgba(118,185,0,0.06)" stroke="rgba(118,185,0,0.15)" stroke-width="1"/>
+          <!-- Australia -->
+          <path d="M 760 290 L 840 270 L 880 300 L 880 360 L 840 380 L 790 370 L 760 340 L 750 310 Z" fill="rgba(118,185,0,0.05)" stroke="rgba(118,185,0,0.15)" stroke-width="1"/>
+        </svg>
+
+        <!-- ── HOTSPOTS ── (intra-page links to #office-* sections) -->
+
+        <!-- Santa Clara, CA — HQ -->
+        <a href="#office-santa-clara"
+           class="map-hotspot"
+           id="hotspot-santa-clara"
+           style="left:12%; top:42%;"
+           data-label="Santa Clara, CA — World Headquarters"
+           aria-label="NVIDIA Santa Clara Headquarters (click to scroll to details)">
+          <span class="hotspot-city-label">SANTA CLARA</span>
+        </a>
+
+        <!-- Austin, TX — Americas Regional -->
+        <a href="#office-austin"
+           class="map-hotspot"
+           id="hotspot-austin"
+           style="left:17%; top:48%;"
+           data-label="Austin, TX — Americas Regional Office"
+           aria-label="NVIDIA Austin office (click to scroll to details)">
+          <span class="hotspot-city-label">AUSTIN</span>
+        </a>
+
+        <!-- London, UK — EMEA HQ -->
+        <a href="#office-london"
+           class="map-hotspot"
+           id="hotspot-london"
+           style="left:47%; top:30%;"
+           data-label="London, UK — EMEA Regional HQ"
+           aria-label="NVIDIA London office (click to scroll to details)">
+          <span class="hotspot-city-label">LONDON</span>
+        </a>
+
+        <!-- Taipei, Taiwan — Asia Pacific -->
+        <a href="#office-taipei"
+           class="map-hotspot"
+           id="hotspot-taipei"
+           style="left:79%; top:44%;"
+           data-label="Taipei, Taiwan — Asia Pacific & Manufacturing Hub"
+           aria-label="NVIDIA Taipei office (click to scroll to details)">
+          <span class="hotspot-city-label">TAIPEI</span>
+        </a>
+
+        <!-- Tokyo, Japan — Japan & Korea -->
+        <a href="#office-tokyo"
+           class="map-hotspot"
+           id="hotspot-tokyo"
+           style="left:83%; top:38%;"
+           data-label="Tokyo, Japan — Japan & Korea Regional Office"
+           aria-label="NVIDIA Tokyo office (click to scroll to details)">
+          <span class="hotspot-city-label">TOKYO</span>
+        </a>
+
+        <!-- Tooltip (populated by main.js initMapTooltips) -->
+        <div id="map-tooltip" role="tooltip" aria-hidden="true"></div>
+      </div><!-- /world-map-container -->
+
+      <!-- ── OFFICE INFO CARDS (anchor targets for hotspots) ── -->
+      <div class="office-grid" aria-label="NVIDIA global office details">
+
+        <div class="card office-card reveal" id="office-santa-clara">
+          <div class="card-corner card-corner-tl"></div>
+          <div class="card-corner card-corner-br"></div>
+          <div class="office-flag" aria-hidden="true">🇺🇸</div>
+          <div class="office-city">Santa Clara</div>
+          <div class="office-type">World Headquarters</div>
+          <div class="office-detail">
+            2788 San Tomas Expressway, Santa Clara, CA 95051.
+            Home to Jensen Huang's office and NVIDIA's core R&amp;D.
+          </div>
+        </div>
+
+        <div class="card office-card reveal reveal-delay-1" id="office-austin">
+          <div class="card-corner card-corner-tl"></div>
+          <div class="card-corner card-corner-br"></div>
+          <div class="office-flag" aria-hidden="true">🇺🇸</div>
+          <div class="office-city">Austin</div>
+          <div class="office-type">Americas Regional</div>
+          <div class="office-detail">
+            Major engineering hub with 2,000+ employees. Key site for
+            GPU hardware design and enterprise customer support.
+          </div>
+        </div>
+
+        <div class="card office-card reveal reveal-delay-2" id="office-london">
+          <div class="card-corner card-corner-tl"></div>
+          <div class="card-corner card-corner-br"></div>
+          <div class="office-flag" aria-hidden="true">🇬🇧</div>
+          <div class="office-city">London</div>
+          <div class="office-type">EMEA Regional HQ</div>
+          <div class="office-detail">
+            European headquarters overseeing operations across
+            50+ EMEA countries and major AI research partnerships.
+          </div>
+        </div>
+
+        <div class="card office-card reveal reveal-delay-3" id="office-taipei">
+          <div class="card-corner card-corner-tl"></div>
+          <div class="card-corner card-corner-br"></div>
+          <div class="office-flag" aria-hidden="true">🇹🇼</div>
+          <div class="office-city">Taipei</div>
+          <div class="office-type">Asia Pacific Hub</div>
+          <div class="office-detail">
+            Jensen Huang's hometown. Critical hub for TSMC supply chain
+            coordination and Asia-Pacific market leadership.
+          </div>
+        </div>
+
+        <div class="card office-card reveal reveal-delay-4" id="office-tokyo">
+          <div class="card-corner card-corner-tl"></div>
+          <div class="card-corner card-corner-br"></div>
+          <div class="office-flag" aria-hidden="true">🇯🇵</div>
+          <div class="office-city">Tokyo</div>
+          <div class="office-type">Japan &amp; Korea</div>
+          <div class="office-detail">
+            Supporting Japan's booming AI and robotics sector.
+            NVIDIA Japan powers Toyota, SoftBank, and NEC AI programs.
+          </div>
+        </div>
+
+      </div><!-- /office-grid -->
+    </div>
+  </section>
+
+  <!-- ══ FEATURED PRODUCTS ══════════════════════════════════════ -->
+  <section class="section" aria-labelledby="featured-heading">
+    <div class="container">
+      <div class="section-label" aria-hidden="true">CORE PLATFORMS</div>
+      <h2 class="section-title reveal" id="featured-heading">
+        WHAT WE <span class="text-gradient">BUILD</span>
+      </h2>
+      <p class="section-desc reveal reveal-delay-1">
+        Six product lines. One mission: to accelerate human progress
+        through extraordinary computing.
+      </p>
+
+      <!-- Populated by JS from company.json (first 3 services) -->
+      <div class="featured-grid" id="featured-products" aria-live="polite">
+        <div class="loader"><div class="loader-ring"></div></div>
+      </div>
+
+      <div style="text-align:center; margin-top: var(--space-2xl);">
+        <a href="products.html" class="btn btn-outline reveal" id="view-all-products-btn">
+          VIEW ALL PRODUCTS →
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══ CTA SECTION ════════════════════════════════════════════ -->
+  <section class="section cta-section" aria-labelledby="cta-heading">
+    <div class="container">
+      <div class="cta-box reveal">
+        <div class="cta-corner-br" aria-hidden="true"></div>
+        <div class="badge" style="margin-bottom: var(--space-lg);">// JOIN THE PLATFORM</div>
+        <h2 id="cta-heading">
+          READY TO BUILD WITH<br/>
+          <span class="text-gradient">NVIDIA?</span>
+        </h2>
+        <p>
+          Join millions of developers in the NVIDIA developer program.
+          Get access to SDKs, documentation, GPU credits, and the most
+          powerful AI computing platform ever built.
+        </p>
+        <div style="display:flex; gap:var(--space-md); justify-content:center; flex-wrap:wrap;">
+          <a href="feedback.html" class="btn btn-primary" id="cta-feedback-btn">
+            LEAVE FEEDBACK
+          </a>
+          <a href="staff.html" class="btn btn-outline" id="cta-team-btn">
+            MEET THE TEAM
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══ FOOTER ═════════════════════════════════════════════════ -->
+  <footer class="footer" aria-label="Site footer">
+    <div class="container">
+      <div class="footer-grid">
+        <!-- Brand column -->
+        <div class="footer-brand">
+          <a href="index.html" class="nav-logo" aria-label="NVIDIA Corporation home">
+            <div class="nav-logo-eye" aria-hidden="true">
+              <svg viewBox="0 0 36 36" fill="none">
+                <polygon points="18,2 34,30 2,30" stroke="#76b900" stroke-width="1.5" fill="rgba(118,185,0,0.08)"/>
+                <circle cx="18" cy="20" r="5" fill="#76b900" opacity="0.9"/>
+              </svg>
+            </div>
+            <span class="nav-logo-text">NVI<span>DIA</span></span>
+          </a>
+          <p>The world leader in accelerated computing. Powering AI, gaming, robotics, and scientific discovery since 1993.</p>
+          <div class="footer-social" aria-label="Social media links">
+            <a href="#" class="social-link" aria-label="LinkedIn">in</a>
+            <a href="#" class="social-link" aria-label="Twitter / X">𝕏</a>
+            <a href="#" class="social-link" aria-label="GitHub">⌥</a>
+            <a href="#" class="social-link" aria-label="YouTube">▶</a>
+          </div>
+        </div>
+
+        <!-- Company links -->
+        <div class="footer-col">
+          <h4>Company</h4>
+          <ul class="footer-links" role="list">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="about.html">About &amp; Founders</a></li>
+            <li><a href="staff.html">Leadership</a></li>
+            <li><a href="timeline.html">History</a></li>
+          </ul>
+        </div>
+
+        <!-- Products links -->
+        <div class="footer-col">
+          <h4>Products</h4>
+          <ul class="footer-links" role="list">
+            <li><a href="products.html">GeForce Gaming</a></li>
+            <li><a href="products.html">Data Center AI</a></li>
+            <li><a href="products.html">DRIVE Platform</a></li>
+            <li><a href="products.html">CUDA Ecosystem</a></li>
+          </ul>
+        </div>
+
+        <!-- Contact -->
+        <div class="footer-col">
+          <h4>Contact</h4>
+          <div class="footer-contact-item">
+            <span class="icon" aria-hidden="true">📧</span>
+            <p>developer@nvidia.com</p>
+          </div>
+          <div class="footer-contact-item">
+            <span class="icon" aria-hidden="true">📞</span>
+            <p>+1 (408) 486-2000</p>
+          </div>
+          <div class="footer-contact-item">
+            <span class="icon" aria-hidden="true">📍</span>
+            <p>2788 San Tomas Expressway<br/>Santa Clara, CA 95051</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p>&copy; <span id="footer-year"></span> <span>NVIDIA Corporation</span>. All rights reserved.</p>
+        <p>// <span>ACCELERATING THE WORLD</span></p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ══ SCRIPTS ════════════════════════════════════════════════ -->
+  <script src="js/data.js"></script>
+  <script src="js/main.js"></script>
+  <script>
+    /**
+     * Home page specific JS:
+     * 1. Typing effect on hero tagline
+     * 2. Load & render featured products (first 3 from JSON)
+     */
+
+    // ── Typing effect ──
+    document.addEventListener('DOMContentLoaded', () => {
+      typeWriter(
+        document.getElementById('hero-tagline'),
+        'POWERING THE INTELLIGENCE AGE.',
+        55,
+        900
+      );
+    });
+
+    // ── Featured products ──
+    async function renderFeatured() {
+      const container = document.getElementById('featured-products');
+      try {
+        const services = await CompanyData.getServices();
+        const featured = services.slice(0, 3); // First 3
+
+        container.innerHTML = featured.map((svc, i) => `
+          <article class="card featured-card reveal reveal-delay-${i}"
+                   aria-label="${svc.title} — NVIDIA product">
+            <div class="card-corner card-corner-tl"></div>
+            <div class="card-corner card-corner-br"></div>
+            <span class="icon" aria-hidden="true">${svc.icon}</span>
+            <h3>${svc.title}</h3>
+            <p>${svc.description.substring(0, 120)}…</p>
+          </article>
+        `).join('');
+
+        // Re-observe new reveal elements
+        document.querySelectorAll('.reveal:not(.visible)').forEach(el => {
+          const io = new IntersectionObserver(entries => {
+            entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+          }, { threshold: 0.08 });
+          io.observe(el);
+        });
+      } catch (err) {
+        CompanyData.showError(container, 'Could not load product data.');
+      }
+    }
+
+    renderFeatured();
+  </script>
+</body>
+</html>

@@ -1,0 +1,754 @@
+<!DOCTYPE html>
+<!--
+  staff/bill-dally.html — NVIDIA Corporation
+  Individual staff profile: Bill Dally, Chief Scientist & SVP of Research.
+  Part of the interlinked staff section (assignment requirement:
+  "staff page with interlinked pages").
+  Mirrors the structure of jensen-huang.html exactly.
+-->
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <meta name="description" content="Bill Dally — Chief Scientist & SVP of Research at NVIDIA. Pioneer in parallel computing, GPU architecture, and high-speed interconnects. ACM Turing Award laureate."/>
+  <title>Bill Dally — Chief Scientist & SVP Research | NVIDIA</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⚡</text></svg>"/>
+  <link rel="stylesheet" href="../css/style.css"/>
+  <style>
+    /* ── Profile hero ── */
+    .profile-hero {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      position: relative;
+      overflow: hidden;
+      padding-top: var(--nav-height);
+    }
+
+    .profile-split {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: var(--space-3xl);
+      align-items: center;
+      position: relative;
+      z-index: 1;
+    }
+
+    /* ── Avatar + visual ── */
+    .profile-avatar-wrap {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .profile-avatar-ring {
+      position: relative;
+      width: 320px;
+      height: 320px;
+    }
+
+    /* Rotating ring — outer fast arc */
+    .profile-avatar-ring::before {
+      content: '';
+      position: absolute;
+      inset: -12px;
+      border-radius: 50%;
+      border: 1px solid transparent;
+      border-top-color: var(--clr-green);
+      border-right-color: var(--clr-green);
+      animation: rotate 4s linear infinite;
+    }
+
+    /* Rotating ring — inner slow arc (reverse) */
+    .profile-avatar-ring::after {
+      content: '';
+      position: absolute;
+      inset: -24px;
+      border-radius: 50%;
+      border: 1px solid transparent;
+      border-bottom-color: rgba(118,185,0,0.4);
+      border-left-color: rgba(118,185,0,0.4);
+      animation: rotate 6s linear infinite reverse;
+    }
+
+    @keyframes rotate { to { transform: rotate(360deg); } }
+
+    /* Avatar circle with initials */
+    .profile-avatar-inner {
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #1a2a00 0%, #0a1200 50%, #000 100%);
+      border: 2px solid var(--clr-border-bright);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-display);
+      font-size: 7rem;
+      font-weight: 700;
+      color: var(--clr-green);
+      text-shadow: var(--glow-lg);
+      position: relative;
+      overflow: hidden;
+    }
+
+    /* Subtle radial highlight inside avatar */
+    .profile-avatar-inner::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at 30% 30%, rgba(118,185,0,0.15) 0%, transparent 60%);
+    }
+
+    /* ── Profile info text ── */
+    .profile-name {
+      font-family: var(--font-display);
+      font-size: 3.5rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: -0.01em;
+      line-height: 1.05;
+      margin-bottom: var(--space-sm);
+    }
+
+    .profile-role {
+      font-family: var(--font-mono);
+      font-size: var(--fs-sm);
+      color: var(--clr-green);
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      margin-bottom: var(--space-xl);
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+
+    /* // prefix decoration before role label */
+    .profile-role::before {
+      content: '//';
+      opacity: 0.5;
+    }
+
+    .profile-badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      margin-bottom: var(--space-xl);
+    }
+
+    .profile-badge {
+      padding: 0.25rem 0.75rem;
+      border: 1px solid var(--clr-border);
+      font-family: var(--font-mono);
+      font-size: var(--fs-xs);
+      color: var(--clr-text-muted);
+      letter-spacing: 0.08em;
+    }
+
+    .profile-desc {
+      font-size: var(--fs-lg);
+      color: var(--clr-text-muted);
+      line-height: 1.8;
+      margin-bottom: var(--space-xl);
+    }
+
+    /* ── Quote block — green left border with oversized decorative quote mark ── */
+    .profile-quote {
+      border-left: 3px solid var(--clr-green);
+      padding-left: var(--space-xl);
+      margin-block: var(--space-2xl);
+      position: relative;
+    }
+
+    .profile-quote::before {
+      content: '"';
+      position: absolute;
+      top: -1rem;
+      left: var(--space-lg);
+      font-family: var(--font-display);
+      font-size: 5rem;
+      color: var(--clr-green);
+      opacity: 0.15;
+      line-height: 1;
+    }
+
+    .profile-quote blockquote {
+      font-family: var(--font-display);
+      font-size: var(--fs-2xl);
+      font-weight: 600;
+      color: var(--clr-text);
+      line-height: 1.4;
+      font-style: italic;
+      margin-bottom: var(--space-sm);
+    }
+
+    .profile-quote cite {
+      font-family: var(--font-mono);
+      font-size: var(--fs-xs);
+      color: var(--clr-text-muted);
+      letter-spacing: 0.1em;
+    }
+
+    /* ── Facts grid — 2-column key-value cards ── */
+    .facts-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: var(--space-md);
+      margin-bottom: var(--space-2xl);
+    }
+
+    .fact-item {
+      padding: var(--space-lg);
+      border: 1px solid var(--clr-border);
+    }
+
+    .fact-label {
+      font-family: var(--font-mono);
+      font-size: var(--fs-xs);
+      color: var(--clr-text-muted);
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      margin-bottom: 4px;
+    }
+
+    .fact-value {
+      font-family: var(--font-display);
+      font-size: var(--fs-xl);
+      font-weight: 700;
+      color: var(--clr-green);
+    }
+
+    /* ── Career timeline — vertical line with dot markers ── */
+    .career-timeline {
+      padding-left: var(--space-2xl);
+      position: relative;
+    }
+
+    /* The vertical green line running down the timeline */
+    .career-timeline::before {
+      content: '';
+      position: absolute;
+      left: 0; top: 8px; bottom: 8px;
+      width: 1px;
+      background: linear-gradient(to bottom, var(--clr-green), transparent);
+    }
+
+    .career-event {
+      position: relative;
+      padding-bottom: var(--space-xl);
+    }
+
+    /* Green dot marker aligned to the left timeline line */
+    .career-event::before {
+      content: '';
+      position: absolute;
+      left: calc(-1 * var(--space-2xl) + 0px - 4px);
+      top: 6px;
+      width: 8px; height: 8px;
+      background: var(--clr-green);
+      border-radius: 50%;
+      box-shadow: var(--glow-sm);
+    }
+
+    .career-year {
+      font-family: var(--font-mono);
+      font-size: var(--fs-xs);
+      color: var(--clr-green);
+      letter-spacing: 0.1em;
+      margin-bottom: 4px;
+    }
+
+    .career-title {
+      font-family: var(--font-display);
+      font-size: var(--fs-xl);
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+
+    .career-org {
+      font-size: var(--fs-sm);
+      color: var(--clr-text-muted);
+    }
+
+    /* ── Back / profile nav bar ── */
+    .profile-nav-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: var(--space-2xl);
+    }
+
+    .back-link {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-sm);
+      font-family: var(--font-mono);
+      font-size: var(--fs-xs);
+      color: var(--clr-text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      transition: color var(--t-base);
+    }
+
+    .back-link:hover { color: var(--clr-green); }
+    .back-link::before { content: '←'; }
+
+    /* ── Awards list — bordered rows with green triangle bullets ── */
+    .awards-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+
+    .awards-list li {
+      display: flex;
+      align-items: flex-start;
+      gap: var(--space-sm);
+      font-size: var(--fs-sm);
+      color: var(--clr-text-muted);
+      padding: var(--space-md);
+      border: 1px solid var(--clr-border);
+    }
+
+    .awards-list li::before {
+      content: '▸';
+      color: var(--clr-green);
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+
+    /* ── Staff prev / next navigation ── */
+    .staff-prev-next {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: var(--space-lg);
+      margin-top: var(--space-2xl);
+    }
+
+    .staff-nav-card {
+      padding: var(--space-lg);
+      border: 1px solid var(--clr-border);
+      display: flex;
+      align-items: center;
+      gap: var(--space-md);
+      transition: all var(--t-base);
+      text-decoration: none;
+      color: inherit;
+    }
+
+    .staff-nav-card:hover {
+      border-color: var(--clr-border-bright);
+      box-shadow: var(--glow-sm);
+      color: inherit;
+    }
+
+    .staff-nav-label {
+      font-family: var(--font-mono);
+      font-size: var(--fs-xs);
+      color: var(--clr-text-muted);
+      letter-spacing: 0.1em;
+      margin-bottom: 4px;
+    }
+
+    .staff-nav-name {
+      font-family: var(--font-display);
+      font-size: var(--fs-xl);
+      font-weight: 700;
+    }
+
+    /* ── Responsive breakpoints ── */
+    @media (max-width: 768px) {
+      .profile-split { grid-template-columns: 1fr; }
+      .profile-avatar-ring { width: 200px; height: 200px; }
+      .profile-avatar-inner { font-size: 4.5rem; }
+      .profile-name { font-size: 2.5rem; }
+      .facts-grid { grid-template-columns: 1fr; }
+      .staff-prev-next { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Moving scan line (cosmetic, decorative) -->
+  <div class="scan-line" aria-hidden="true"></div>
+
+  <!-- ══ NAVIGATION ═════════════════════════════════════════════ -->
+  <!--
+    Standard site navbar — identical across all pages.
+    Staff link is marked active since this page is within the staff section.
+    All hrefs use ../ prefix because this file lives in the staff/ subdirectory.
+  -->
+  <nav class="navbar" id="main-nav" aria-label="Main navigation">
+    <div class="nav-inner">
+      <!-- Logo: NVIDIA triangle eye SVG + wordmark -->
+      <a href="../index.html" class="nav-logo" aria-label="NVIDIA home">
+        <div class="nav-logo-eye" aria-hidden="true">
+          <svg viewBox="0 0 36 36" fill="none">
+            <polygon points="18,2 34,30 2,30" stroke="#76b900" stroke-width="1.5" fill="rgba(118,185,0,0.08)"/>
+            <circle cx="18" cy="20" r="5" fill="#76b900" opacity="0.9"/>
+          </svg>
+        </div>
+        <span class="nav-logo-text">NVI<span>DIA</span></span>
+      </a>
+
+      <!-- Primary navigation links -->
+      <ul class="nav-links" id="nav-links" role="list">
+        <li><a href="../index.html">Home</a></li>
+        <li><a href="../about.html">About</a></li>
+        <li><a href="../products.html">Products</a></li>
+        <li><a href="../staff.html" class="active">Staff</a></li>
+        <li><a href="../timeline.html">Timeline</a></li>
+        <li><a href="../feedback.html" class="nav-cta">Feedback</a></li>
+      </ul>
+
+      <!-- Hamburger button — toggled by main.js for mobile menu -->
+      <button class="nav-hamburger" id="nav-hamburger" aria-label="Toggle navigation" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- ══ PROFILE HERO ═══════════════════════════════════════════ -->
+  <!--
+    Full-viewport hero split into two columns:
+    left = rotating ring avatar with 'BD' initials,
+    right = name, role, badge pills, description and CTA buttons.
+  -->
+  <section class="profile-hero" aria-labelledby="profile-name">
+    <!-- Decorative animated circuit background -->
+    <div class="circuit-bg" aria-hidden="true"><div class="circuit-bg-fade"></div></div>
+
+    <div class="container" style="padding-top: var(--space-xl);">
+      <!-- Back link + badge row -->
+      <div class="profile-nav-bar">
+        <a href="../staff.html" class="back-link">Back to Staff</a>
+        <span class="badge">// RESEARCH LEADERSHIP</span>
+      </div>
+
+      <div class="profile-split">
+        <!-- LEFT: Animated avatar with 'BD' initials -->
+        <div class="profile-avatar-wrap reveal">
+          <div class="profile-avatar-ring">
+            <!-- Aria-hidden: purely decorative initials, name is in the heading -->
+            <div class="profile-avatar-inner" aria-hidden="true">BD</div>
+          </div>
+        </div>
+
+        <!-- RIGHT: Text content — role, name, badges, description, CTAs -->
+        <div class="reveal reveal-delay-1">
+          <div class="profile-role">Chief Scientist &amp; SVP Research</div>
+          <h1 class="profile-name" id="profile-name">
+            Bill<br/><span class="text-gradient">Dally</span>
+          </h1>
+
+          <!-- Keyword badge pills summarising key identity markers -->
+          <div class="profile-badges">
+            <span class="profile-badge">Joined 2009</span>
+            <span class="profile-badge">Stanford CS Chair</span>
+            <span class="profile-badge">ACM Turing Award</span>
+            <span class="profile-badge">NAE Member</span>
+          </div>
+
+          <!-- Brief bio paragraph -->
+          <p class="profile-desc">
+            Bill Dally is NVIDIA's Chief Scientist and SVP of Research, directing
+            the company's long-range research agenda. A former chair of Stanford's
+            Computer Science department, he joined NVIDIA in 2009 and has since
+            pioneered breakthrough work in parallel computing architectures,
+            GPU design, and high-speed interconnects including NVLink.
+          </p>
+
+          <!-- Primary CTAs -->
+          <div style="display:flex; gap:var(--space-md); flex-wrap:wrap;">
+            <a href="../about.html" class="btn btn-primary">Our Research Vision</a>
+            <a href="../products.html" class="btn btn-outline">View NVIDIA Products</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══ KEY FACTS ══════════════════════════════════════════════ -->
+  <!--
+    A 2-column grid of key biographical and professional facts.
+    fact-value uses green display font; long values drop font size via inline style.
+  -->
+  <section class="section" aria-labelledby="facts-heading">
+    <div class="container">
+      <div class="section-label" aria-hidden="true">KEY FACTS</div>
+      <h2 class="section-title reveal" id="facts-heading">
+        BY THE <span class="text-gradient">NUMBERS</span>
+      </h2>
+
+      <div class="facts-grid reveal reveal-delay-1">
+        <!-- Age -->
+        <div class="fact-item">
+          <div class="fact-label">Age</div>
+          <div class="fact-value">67</div>
+        </div>
+        <!-- Years at NVIDIA (since 2009) -->
+        <div class="fact-item">
+          <div class="fact-label">Years at NVIDIA</div>
+          <div class="fact-value">16+</div>
+        </div>
+        <!-- Education — three degrees listed, font reduced for readability -->
+        <div class="fact-item">
+          <div class="fact-label">Education</div>
+          <div class="fact-value" style="font-size:var(--fs-base);">
+            B.S. Virginia Tech (1980)<br/>
+            M.S. Stanford (1981)<br/>
+            Ph.D. Caltech (1986)
+          </div>
+        </div>
+        <!-- Known For -->
+        <div class="fact-item">
+          <div class="fact-label">Known For</div>
+          <div class="fact-value" style="font-size:var(--fs-sm); color:var(--clr-text-muted);">
+            Stream Processors, NVLink, NVIDIA Research Direction
+          </div>
+        </div>
+        <!-- Publication count -->
+        <div class="fact-item">
+          <div class="fact-label">Publications</div>
+          <div class="fact-value">200+</div>
+        </div>
+        <!-- Patent count -->
+        <div class="fact-item">
+          <div class="fact-label">Patents</div>
+          <div class="fact-value">120+</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══ SIGNATURE QUOTE ═══════════════════════════════════════ -->
+  <!--
+    Full-width surface-colour band containing Bill Dally's hallmark quote.
+    Uses .profile-quote with its left border and decorative oversized quotation mark.
+  -->
+  <section style="background:var(--clr-surface); border-top:1px solid var(--clr-border); border-bottom:1px solid var(--clr-border); padding-block:var(--space-3xl);" aria-label="Signature quote">
+    <div class="container" style="max-width:800px;">
+      <div class="profile-quote reveal">
+        <blockquote>
+          "The GPU is the most flexible parallel processor ever built.
+          But we are still in the early innings of what it can do for science."
+        </blockquote>
+        <cite>— Bill Dally, Chief Scientist, NVIDIA</cite>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══ BIOGRAPHY / CAREER TIMELINE + AWARDS ══════════════════ -->
+  <!--
+    Two-column layout:
+    LEFT  (1.5fr) — chronological career timeline with dot-and-line motif.
+    RIGHT (1fr)   — awards/recognition list and "known for" badge cloud.
+  -->
+  <section class="section" aria-labelledby="bio-heading">
+    <div class="container" style="display:grid; grid-template-columns:1.5fr 1fr; gap:var(--space-3xl); align-items:start;">
+
+      <!-- ── LEFT: Career Timeline ── -->
+      <div class="reveal">
+        <div class="section-label" aria-hidden="true">CAREER TIMELINE</div>
+        <h2 class="section-title" id="bio-heading">
+          THE <span class="text-gradient">JOURNEY</span>
+        </h2>
+
+        <div class="career-timeline" role="list" aria-label="Career milestones">
+
+          <!-- 1986: Ph.D. Caltech -->
+          <div class="career-event" role="listitem">
+            <div class="career-year">1986</div>
+            <div class="career-title">Ph.D. Computer Science</div>
+            <div class="career-org">California Institute of Technology (Caltech) — Doctoral research in concurrent computing and VLSI design.</div>
+          </div>
+
+          <!-- 1986–1997: MIT EECS Professor -->
+          <div class="career-event" role="listitem">
+            <div class="career-year">1986–1997</div>
+            <div class="career-title">Professor, MIT EECS</div>
+            <div class="career-org">Massachusetts Institute of Technology — Faculty in Electrical Engineering and Computer Science; pioneered work on concurrent and parallel computing architectures.</div>
+          </div>
+
+          <!-- 1997–2009: Stanford CS Professor & Chair -->
+          <div class="career-event" role="listitem">
+            <div class="career-year">1997–2009</div>
+            <div class="career-title">Professor &amp; Department Chair, Stanford CS</div>
+            <div class="career-org">Stanford University — Led the Computer Science department as chair, advancing research in high-performance interconnects and stream processing architectures.</div>
+          </div>
+
+          <!-- 2005: Co-founded Velio Communications -->
+          <div class="career-event" role="listitem">
+            <div class="career-year">2005</div>
+            <div class="career-title">Co-Founded Velio Communications</div>
+            <div class="career-org">High-speed interconnect startup spun out of Stanford research — commercialising multi-gigabit serial link technology.</div>
+          </div>
+
+          <!-- 2009: Joined NVIDIA -->
+          <div class="career-event" role="listitem">
+            <div class="career-year">2009</div>
+            <div class="career-title">Joined NVIDIA as Chief Scientist</div>
+            <div class="career-org">Appointed Chief Scientist and SVP of Research, directing NVIDIA's long-horizon research organisation spanning AI, graphics, robotics, and chip architecture.</div>
+          </div>
+
+          <!-- 2023: ACM Turing Award -->
+          <div class="career-event" role="listitem">
+            <div class="career-year">2023</div>
+            <div class="career-title">ACM A.M. Turing Award (shared)</div>
+            <div class="career-org">Awarded the "Nobel Prize of Computing" — shared recognition for fundamental contributions to the theory, design, and implementation of high-performance and parallel computing systems.</div>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- ── RIGHT: Awards & Recognition ── -->
+      <div class="reveal reveal-delay-1">
+        <div class="section-label" aria-hidden="true">RECOGNITION</div>
+        <h3 class="section-title" style="font-size:var(--fs-2xl);">
+          AWARDS &amp; <span class="text-gradient">HONORS</span>
+        </h3>
+
+        <!-- Bordered list with green triangle bullets -->
+        <ul class="awards-list" role="list" aria-label="Awards and recognition">
+          <li>ACM A.M. Turing Award (2023, shared) — Computing's highest honour</li>
+          <li>IEEE Computer Society Eckert-Mauchly Award — For contributions to parallel computing</li>
+          <li>Member, National Academy of Engineering (NAE)</li>
+          <li>Member, National Academy of Sciences (NAS)</li>
+          <li>IEEE Fellow</li>
+          <li>ACM Fellow</li>
+          <li>ACM Gordon Bell Prize (multiple years)</li>
+          <li>ISCA Hall of Fame — Inductee for sustained contributions to computer architecture</li>
+        </ul>
+
+        <!-- Badge cloud of domain expertise -->
+        <div style="margin-top:var(--space-2xl);">
+          <div class="section-label" aria-hidden="true">KNOWN FOR</div>
+          <div style="display:flex; flex-wrap:wrap; gap:var(--space-sm); margin-top:var(--space-sm);">
+            <span class="badge">Stream Processors</span>
+            <span class="badge">NVLink</span>
+            <span class="badge">Parallel Computing</span>
+            <span class="badge">GPU Architecture</span>
+            <span class="badge">Interconnects</span>
+            <span class="badge">NVIDIA Research</span>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ══ STAFF NAVIGATION ════════════════════════════════════════ -->
+  <!--
+    Prev / Next staff cards so visitors can browse between profiles without
+    returning to the staff index page.
+    PREV = Jensen Huang (CEO)    |    NEXT = Colette Kress (CFO)
+  -->
+  <section style="background:var(--clr-surface); border-top:1px solid var(--clr-border); padding-block:var(--space-2xl);" aria-label="Browse other staff profiles">
+    <div class="container">
+      <div class="section-label" aria-hidden="true">BROWSE PROFILES</div>
+      <div class="staff-prev-next">
+
+        <!-- PREV: Jensen Huang -->
+        <a href="jensen-huang.html" class="staff-nav-card" aria-label="View Jensen Huang profile">
+          <div>
+            <div class="staff-nav-label">← PREV</div>
+            <div class="staff-nav-name">Jensen Huang</div>
+            <div style="font-family:var(--font-mono);font-size:var(--fs-xs);color:var(--clr-text-muted);">CEO &amp; Co-Founder</div>
+          </div>
+        </a>
+
+        <!-- NEXT: Colette Kress -->
+        <a href="colette-kress.html" class="staff-nav-card" aria-label="View Colette Kress profile">
+          <div>
+            <div class="staff-nav-label" style="text-align:right;">NEXT →</div>
+            <div class="staff-nav-name" style="text-align:right;">Colette Kress</div>
+            <div style="font-family:var(--font-mono);font-size:var(--fs-xs);color:var(--clr-text-muted);text-align:right;">EVP &amp; CFO</div>
+          </div>
+        </a>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ══ FOOTER ═════════════════════════════════════════════════ -->
+  <!--
+    Standard site footer — identical across all pages.
+    footer-year span is populated dynamically by main.js.
+    All hrefs use ../ prefix for the staff/ subdirectory.
+  -->
+  <footer class="footer" aria-label="Site footer">
+    <div class="container">
+      <div class="footer-grid">
+
+        <!-- Brand column: logo, tagline, social links -->
+        <div class="footer-brand">
+          <a href="../index.html" class="nav-logo" aria-label="NVIDIA home">
+            <div class="nav-logo-eye" aria-hidden="true">
+              <svg viewBox="0 0 36 36" fill="none"><polygon points="18,2 34,30 2,30" stroke="#76b900" stroke-width="1.5" fill="rgba(118,185,0,0.08)"/><circle cx="18" cy="20" r="5" fill="#76b900" opacity="0.9"/></svg>
+            </div>
+            <span class="nav-logo-text">NVI<span>DIA</span></span>
+          </a>
+          <p>The world leader in accelerated computing. Powering AI, gaming, robotics, and scientific discovery since 1993.</p>
+          <div class="footer-social" aria-label="Social media links">
+            <a href="#" class="social-link" aria-label="LinkedIn">in</a>
+            <a href="#" class="social-link" aria-label="Twitter/X">𝕏</a>
+            <a href="#" class="social-link" aria-label="GitHub">⌥</a>
+            <a href="#" class="social-link" aria-label="YouTube">▶</a>
+          </div>
+        </div>
+
+        <!-- Company links column -->
+        <div class="footer-col">
+          <h4>Company</h4>
+          <ul class="footer-links">
+            <li><a href="../index.html">Home</a></li>
+            <li><a href="../about.html">About &amp; Founders</a></li>
+            <li><a href="../staff.html">Leadership</a></li>
+            <li><a href="../timeline.html">History</a></li>
+          </ul>
+        </div>
+
+        <!-- Products links column -->
+        <div class="footer-col">
+          <h4>Products</h4>
+          <ul class="footer-links">
+            <li><a href="../products.html">GeForce Gaming</a></li>
+            <li><a href="../products.html">Data Center AI</a></li>
+            <li><a href="../products.html">DRIVE Platform</a></li>
+            <li><a href="../products.html">CUDA Ecosystem</a></li>
+          </ul>
+        </div>
+
+        <!-- Contact details column -->
+        <div class="footer-col">
+          <h4>Contact</h4>
+          <div class="footer-contact-item">
+            <span class="icon" aria-hidden="true">📧</span>
+            <p>developer@nvidia.com</p>
+          </div>
+          <div class="footer-contact-item">
+            <span class="icon" aria-hidden="true">📞</span>
+            <p>+1 (408) 486-2000</p>
+          </div>
+          <div class="footer-contact-item">
+            <span class="icon" aria-hidden="true">📍</span>
+            <p>2788 San Tomas Expressway<br/>Santa Clara, CA 95051</p>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Footer bottom bar: dynamic year + tagline -->
+      <div class="footer-bottom">
+        <p>&copy; <span id="footer-year"></span> <span>NVIDIA Corporation</span>. All rights reserved.</p>
+        <p>// <span>ACCELERATING THE WORLD</span></p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Scripts: data layer first, then main site logic (handles nav, footer year, reveal animations) -->
+  <script src="../js/data.js"></script>
+  <script src="../js/main.js"></script>
+</body>
+</html>

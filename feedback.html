@@ -1,0 +1,1795 @@
+<!DOCTYPE html>
+<!--
+  feedback.html — NVIDIA Corporation
+  Customer Feedback & Comments Page.
+  Allows visitors to submit reviews for NVIDIA products and read
+  community reviews filtered by product category.
+
+  Layout:
+    · Page Hero  — circuit-bg, badge, h1, sub-heading, hero stats row
+    · Main Body  — two-column feedback layout
+        Left  (60%) — Comment submission form + Filter bar + Comments list
+        Right (40%) — Sticky stats / ratings breakdown side panel
+    · Standard Footer
+
+  Scripts:
+    · js/comments.js  — all comment CRUD, form validation, star rating,
+                        filter chips, renderComments(), initStarRating(),
+                        initFilters(), initCommentForm()
+    · js/main.js      — shared nav, reveal, counters, footer year, etc.
+    · js/data.js      — company data helpers (loaded first)
+
+  NOTE: comments.js must load before main.js so its DOMContentLoaded
+  listener registers before main.js fires its own DOMContentLoaded block.
+-->
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <!-- ── SEO Meta Tags ── -->
+  <meta name="description" content="Read real reviews from NVIDIA developers, data scientists, and gamers worldwide. Leave your own feedback on GeForce, Data Center, and other NVIDIA products." />
+  <meta name="keywords" content="NVIDIA reviews, GPU feedback, GeForce RTX, H100, DGX, developer comments, CUDA, Tensor Core" />
+  <meta name="author" content="NVIDIA Corporation" />
+  <meta name="robots" content="index, follow" />
+
+  <!-- ── Open Graph ── -->
+  <meta property="og:title" content="Customer Feedback — NVIDIA Corporation" />
+  <meta property="og:description" content="Real reviews from 50,000+ NVIDIA developers, data scientists, and gamers worldwide." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://www.nvidia.com/feedback" />
+
+  <title>Customer Feedback — NVIDIA Corporation</title>
+
+  <!-- NVIDIA green favicon (SVG emoji fallback) -->
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' fill='%2376b900'/><text y='.9em' font-size='60' x='20'>N</text></svg>" />
+
+  <!-- Shared design-system stylesheet -->
+  <link rel="stylesheet" href="css/style.css" />
+
+  <!-- Google Fonts: Rajdhani + Inter + Share Tech Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@400;500;600;700&family=Inter:wght@300;400;500;600&family=Share+Tech+Mono&display=swap" rel="stylesheet" />
+
+  <!-- ══════════════════════════════════════════════════════════
+       PAGE-SPECIFIC STYLES
+  ══════════════════════════════════════════════════════════ -->
+  <style>
+    /* ────────────────────────────────────────────────────────
+       CSS CUSTOM PROPERTIES (supplement shared style.css)
+    ──────────────────────────────────────────────────────── */
+    :root {
+      --nv-green:        #76b900;
+      --nv-green-dim:    rgba(118, 185, 0, 0.15);
+      --nv-green-border: rgba(118, 185, 0, 0.25);
+      --nv-green-glow:   0 0 8px rgba(118, 185, 0, 0.6), 0 0 20px rgba(118, 185, 0, 0.25);
+      --surface-dark:    #0a0a0a;
+      --surface-card:    #111111;
+      --border-subtle:   rgba(255, 255, 255, 0.07);
+      --text-muted:      rgba(255, 255, 255, 0.55);
+      --text-dim:        rgba(255, 255, 255, 0.35);
+      --nav-h:           64px; /* match style.css navbar height */
+    }
+
+    /* ────────────────────────────────────────────────────────
+       GLOBAL RESETS (page-scoped)
+    ──────────────────────────────────────────────────────── */
+    *,
+    *::before,
+    *::after { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      background: #000;
+      color: #e6e6e6;
+      font-family: 'Inter', system-ui, sans-serif;
+      line-height: 1.6;
+    }
+
+    a { color: inherit; text-decoration: none; }
+
+    /* ────────────────────────────────────────────────────────
+       NAVBAR  (matches shared style.css .navbar structure)
+    ──────────────────────────────────────────────────────── */
+    .navbar {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 1000;
+      height: var(--nav-h);
+      background: rgba(0, 0, 0, 0.85);
+      border-bottom: 1px solid var(--border-subtle);
+      backdrop-filter: blur(16px);
+      transition: background 0.3s, border-color 0.3s;
+    }
+
+    .navbar.scrolled {
+      background: rgba(0, 0, 0, 0.97);
+      border-color: var(--nv-green-border);
+    }
+
+    .nav-inner {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 0 2rem;
+      height: 100%;
+      display: flex;
+      align-items: center;
+      gap: 2rem;
+    }
+
+    /* Logo */
+    .nav-logo {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-family: 'Rajdhani', sans-serif;
+      font-weight: 700;
+      font-size: 1.4rem;
+      color: #fff;
+      letter-spacing: -0.02em;
+      flex-shrink: 0;
+    }
+
+    .logo-nvidia-text {
+      color: var(--nv-green);
+      letter-spacing: 0.05em;
+    }
+
+    /* Nav links list */
+    .nav-links {
+      display: flex;
+      list-style: none;
+      margin: 0 0 0 auto;
+      padding: 0;
+      gap: 0.25rem;
+    }
+
+    .nav-links a {
+      font-family: 'Rajdhani', sans-serif;
+      font-size: 0.9rem;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      padding: 0.4rem 0.8rem;
+      border-radius: 4px;
+      transition: color 0.2s, background 0.2s;
+    }
+
+    .nav-links a:hover,
+    .nav-links a.active {
+      color: var(--nv-green);
+      background: var(--nv-green-dim);
+    }
+
+    /* Hamburger (mobile) */
+    .nav-hamburger {
+      display: none;
+      flex-direction: column;
+      justify-content: center;
+      gap: 5px;
+      background: none;
+      border: none;
+      cursor: pointer;
+      padding: 0.4rem;
+      margin-left: auto;
+    }
+
+    .nav-hamburger span {
+      display: block;
+      width: 22px;
+      height: 2px;
+      background: #fff;
+      border-radius: 2px;
+      transition: transform 0.25s, opacity 0.25s;
+    }
+
+    @media (max-width: 768px) {
+      .nav-hamburger { display: flex; }
+
+      .nav-links {
+        position: fixed;
+        top: var(--nav-h);
+        left: 0; right: 0;
+        background: rgba(0, 0, 0, 0.97);
+        border-bottom: 1px solid var(--nv-green-border);
+        flex-direction: column;
+        padding: 1rem 2rem 2rem;
+        gap: 0;
+        transform: translateY(-120%);
+        opacity: 0;
+        transition: transform 0.3s ease, opacity 0.3s ease;
+        pointer-events: none;
+      }
+
+      .nav-links.open {
+        transform: translateY(0);
+        opacity: 1;
+        pointer-events: auto;
+      }
+
+      .nav-links a {
+        display: block;
+        padding: 0.75rem 0;
+        border-bottom: 1px solid var(--border-subtle);
+      }
+    }
+
+    /* ────────────────────────────────────────────────────────
+       PAGE HERO SECTION
+    ──────────────────────────────────────────────────────── */
+    .page-hero {
+      position: relative;
+      padding-top: calc(var(--nav-h) + 5rem);
+      padding-bottom: 5rem;
+      overflow: hidden;
+      background: #000;
+    }
+
+    /* Container utility */
+    .container {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 0 2rem;
+    }
+
+    /* Circuit background decoration */
+    .circuit-bg {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      /* SVG-based circuit board pattern */
+      background-image:
+        linear-gradient(rgba(118, 185, 0, 0.04) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(118, 185, 0, 0.04) 1px, transparent 1px);
+      background-size: 48px 48px;
+      /* Radial glow at center-top */
+      mask-image: radial-gradient(ellipse 80% 80% at 50% 0%, black 40%, transparent 100%);
+      -webkit-mask-image: radial-gradient(ellipse 80% 80% at 50% 0%, black 40%, transparent 100%);
+    }
+
+    .circuit-bg::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(ellipse 70% 60% at 20% 30%, rgba(118, 185, 0, 0.08) 0%, transparent 60%),
+        radial-gradient(ellipse 50% 40% at 80% 50%, rgba(118, 185, 0, 0.05) 0%, transparent 55%);
+    }
+
+    .circuit-bg-fade {
+      position: absolute;
+      bottom: 0; left: 0; right: 0;
+      height: 50%;
+      background: linear-gradient(to bottom, transparent, #000);
+    }
+
+    /* Hero content sits above circuit-bg (z-index: 1) */
+    .hero-content {
+      position: relative;
+      z-index: 1;
+      text-align: center;
+    }
+
+    /* Badge / label above h1 */
+    .badge {
+      display: inline-block;
+      font-family: 'Share Tech Mono', monospace;
+      font-size: 0.72rem;
+      letter-spacing: 0.12em;
+      color: var(--nv-green);
+      background: rgba(118, 185, 0, 0.08);
+      border: 1px solid var(--nv-green-border);
+      padding: 0.35rem 1rem;
+      border-radius: 2px;
+      margin-bottom: 1.5rem;
+      text-transform: uppercase;
+    }
+
+    /* Hero heading */
+    .page-hero h1 {
+      font-family: 'Rajdhani', sans-serif;
+      font-size: clamp(2.4rem, 6vw, 4.2rem);
+      font-weight: 700;
+      line-height: 1.1;
+      letter-spacing: -0.01em;
+      color: #fff;
+      margin: 0 0 1.25rem;
+    }
+
+    /* Gradient text utility */
+    .text-gradient {
+      background: linear-gradient(135deg, #76b900 0%, #a8e030 60%, #76b900 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    /* Hero sub-heading */
+    .hero-sub {
+      font-size: 1.1rem;
+      color: var(--text-muted);
+      max-width: 580px;
+      margin: 0 auto 2.5rem;
+      line-height: 1.75;
+    }
+
+    /* ── Hero stats row ── */
+    .hero-stats {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0;
+      flex-wrap: wrap;
+      max-width: 640px;
+      margin: 0 auto;
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid var(--nv-green-border);
+      border-radius: 6px;
+      overflow: hidden;
+    }
+
+    .hero-stat {
+      flex: 1;
+      min-width: 160px;
+      padding: 1.25rem 1.5rem;
+      text-align: center;
+      position: relative;
+    }
+
+    .hero-stat + .hero-stat::before {
+      content: '';
+      position: absolute;
+      left: 0; top: 20%; bottom: 20%;
+      width: 1px;
+      background: var(--nv-green-border);
+    }
+
+    .hero-stat-value {
+      display: block;
+      font-family: 'Rajdhani', sans-serif;
+      font-size: 1.9rem;
+      font-weight: 700;
+      color: var(--nv-green);
+      line-height: 1;
+      margin-bottom: 0.25rem;
+      text-shadow: var(--nv-green-glow);
+    }
+
+    .hero-stat-label {
+      font-family: 'Share Tech Mono', monospace;
+      font-size: 0.65rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--text-dim);
+    }
+
+    /* ────────────────────────────────────────────────────────
+       MAIN SECTION (below hero)
+    ──────────────────────────────────────────────────────── */
+    .main-section {
+      padding: 4rem 0 6rem;
+    }
+
+    /* ── Two-column feedback layout ── */
+    .feedback-layout {
+      display: grid;
+      grid-template-columns: 1fr 300px;
+      gap: 2rem;
+      align-items: start;
+    }
+
+    /* Left column: form + filter + comments */
+    .feedback-left { min-width: 0; }
+
+    /* Right column: side stats panel */
+    .feedback-right {
+      position: sticky;
+      top: calc(var(--nav-h) + 1rem);
+    }
+
+    @media (max-width: 768px) {
+      .feedback-layout {
+        grid-template-columns: 1fr;
+      }
+
+      .feedback-right {
+        position: static;
+      }
+    }
+
+    /* ────────────────────────────────────────────────────────
+       FORM SECTION
+    ──────────────────────────────────────────────────────── */
+    .form-section-heading {
+      font-family: 'Rajdhani', sans-serif;
+      font-size: 1.4rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: #fff;
+      margin: 0 0 1.5rem;
+      padding-bottom: 0.75rem;
+      border-bottom: 1px solid var(--nv-green-border);
+    }
+
+    .form-section-heading::before {
+      content: '// ';
+      color: var(--nv-green);
+      font-family: 'Share Tech Mono', monospace;
+      font-size: 1rem;
+    }
+
+    /* Card wrapper */
+    .card {
+      position: relative;
+      background: var(--surface-card);
+      border: 1px solid rgba(255, 255, 255, 0.07);
+      border-radius: 8px;
+      padding: 2rem;
+      margin-bottom: 2rem;
+      overflow: hidden;
+    }
+
+    /* Card corner accents (NVIDIA design system) */
+    .card-corner {
+      position: absolute;
+      width: 14px;
+      height: 14px;
+      border-color: var(--nv-green);
+      border-style: solid;
+    }
+
+    .card-corner-tl {
+      top: 10px; left: 10px;
+      border-width: 2px 0 0 2px;
+    }
+
+    .card-corner-br {
+      bottom: 10px; right: 10px;
+      border-width: 0 2px 2px 0;
+    }
+
+    /* Form fields */
+    .form-group {
+      margin-bottom: 1.25rem;
+    }
+
+    .form-label {
+      display: block;
+      font-family: 'Share Tech Mono', monospace;
+      font-size: 0.7rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--nv-green);
+      margin-bottom: 0.45rem;
+    }
+
+    .form-input,
+    .form-select,
+    .form-textarea {
+      width: 100%;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 4px;
+      color: #e6e6e6;
+      font-family: 'Inter', sans-serif;
+      font-size: 0.92rem;
+      padding: 0.65rem 0.9rem;
+      outline: none;
+      transition: border-color 0.2s, background 0.2s;
+      appearance: none;
+      -webkit-appearance: none;
+    }
+
+    .form-select {
+      /* Custom arrow */
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath fill='%2376b900' d='M0 0l6 8 6-8z'/%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: right 0.9rem center;
+      padding-right: 2rem;
+      cursor: pointer;
+    }
+
+    /* Select option styling (limited browser support) */
+    .form-select option {
+      background: #111;
+      color: #e6e6e6;
+    }
+
+    .form-textarea {
+      min-height: 130px;
+      resize: vertical;
+      line-height: 1.7;
+    }
+
+    /* Focus state */
+    .form-input:focus,
+    .form-select:focus,
+    .form-textarea:focus {
+      border-color: var(--nv-green);
+      background: rgba(118, 185, 0, 0.04);
+    }
+
+    /* Error state */
+    .form-input.error,
+    .form-select.error,
+    .form-textarea.error {
+      border-color: #e53e3e;
+    }
+
+    /* Inline error message */
+    .form-error {
+      display: none;
+      font-family: 'Share Tech Mono', monospace;
+      font-size: 0.7rem;
+      color: #fc8181;
+      margin-top: 0.3rem;
+      letter-spacing: 0.04em;
+    }
+
+    .form-error.visible {
+      display: block;
+    }
+
+    /* ── Star rating input widget ── */
+    .star-rating-group { margin-bottom: 1.25rem; }
+
+    #star-rating-input {
+      display: flex;
+      gap: 0.25rem;
+      margin-top: 0.45rem;
+    }
+
+    .star-btn {
+      font-size: 1.6rem;
+      color: rgba(255, 255, 255, 0.18);
+      cursor: pointer;
+      background: none;
+      border: none;
+      padding: 0 0.1rem;
+      line-height: 1;
+      transition: color 0.15s, text-shadow 0.15s, transform 0.1s;
+    }
+
+    .star-btn:hover,
+    .star-btn.active {
+      color: var(--nv-green);
+      text-shadow: var(--nv-green-glow);
+    }
+
+    .star-btn:active {
+      transform: scale(1.2);
+    }
+
+    /* ── Submit button ── */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      font-family: 'Rajdhani', sans-serif;
+      font-weight: 700;
+      font-size: 0.95rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 0.8rem 1.75rem;
+      border-radius: 4px;
+      border: none;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .btn-primary {
+      background: var(--nv-green);
+      color: #000;
+    }
+
+    .btn-primary:hover:not(:disabled) {
+      background: #8fd400;
+      box-shadow: 0 4px 20px rgba(118, 185, 0, 0.4);
+    }
+
+    .btn-primary:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+    }
+
+    .btn-full { width: 100%; }
+
+    /* ── Success message ── */
+    .form-success {
+      display: none;
+      margin-top: 1rem;
+      padding: 0.9rem 1.1rem;
+      background: rgba(118, 185, 0, 0.08);
+      border: 1px solid var(--nv-green-border);
+      border-radius: 4px;
+      font-family: 'Share Tech Mono', monospace;
+      font-size: 0.78rem;
+      letter-spacing: 0.06em;
+      color: var(--nv-green);
+      text-align: center;
+    }
+
+    .form-success.visible {
+      display: block;
+      animation: fadeIn 0.4s ease both;
+    }
+
+    /* ────────────────────────────────────────────────────────
+       FILTER BAR (above comments list)
+    ──────────────────────────────────────────────────────── */
+    .filter-bar {
+      margin-bottom: 1.5rem;
+    }
+
+    .filter-bar-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      margin-bottom: 1rem;
+    }
+
+    .filter-bar-title {
+      font-family: 'Rajdhani', sans-serif;
+      font-size: 1.2rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: #fff;
+    }
+
+    .filter-bar-title::before {
+      content: '// ';
+      color: var(--nv-green);
+      font-family: 'Share Tech Mono', monospace;
+      font-size: 0.9rem;
+    }
+
+    .review-count {
+      font-family: 'Share Tech Mono', monospace;
+      font-size: 0.7rem;
+      letter-spacing: 0.08em;
+      color: var(--text-dim);
+    }
+
+    /* Review count number highlight */
+    #comment-count {
+      color: var(--nv-green);
+      font-weight: 700;
+    }
+
+    /* Filter chips row */
+    .filter-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+
+    .filter-chip {
+      font-family: 'Share Tech Mono', monospace;
+      font-size: 0.65rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      background: transparent;
+      color: var(--text-muted);
+      padding: 0.3rem 0.9rem;
+      border-radius: 3px;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .filter-chip:hover {
+      border-color: var(--nv-green);
+      color: var(--nv-green);
+    }
+
+    .filter-chip.active {
+      background: var(--nv-green);
+      color: #000;
+      border-color: var(--nv-green);
+    }
+
+    /* ────────────────────────────────────────────────────────
+       COMMENT CARDS (rendered by comments.js into #comments-list)
+    ──────────────────────────────────────────────────────── */
+    #comments-list {
+      display: flex;
+      flex-direction: column;
+      gap: 0;
+    }
+
+    /* Individual comment card */
+    .comment-card {
+      padding: 1.5rem;
+      margin-bottom: 1rem;
+      /* Inherits .card base styles set above */
+      background: var(--surface-card);
+      border: 1px solid rgba(255, 255, 255, 0.07);
+      border-radius: 8px;
+      position: relative;
+      overflow: hidden;
+      transition: border-color 0.25s;
+    }
+
+    .comment-card:hover {
+      border-color: var(--nv-green-border);
+    }
+
+    /* Header row: avatar + meta + rating */
+    .comment-header {
+      display: flex;
+      align-items: flex-start;
+      gap: 1rem;
+      margin-bottom: 1rem;
+    }
+
+    /* Avatar circle */
+    .comment-avatar {
+      width: 48px;
+      height: 48px;
+      min-width: 48px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #76b900 0%, #4a7a00 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Share Tech Mono', monospace;
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: #000;
+      flex-shrink: 0;
+      letter-spacing: 0.02em;
+    }
+
+    /* Meta: name + role + product badge */
+    .comment-meta {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .comment-name {
+      font-family: 'Rajdhani', sans-serif;
+      font-size: 1.1rem;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      color: #fff;
+      margin: 0 0 2px;
+      line-height: 1.3;
+    }
+
+    .comment-role {
+      font-family: 'Share Tech Mono', monospace;
+      font-size: 0.68rem;
+      letter-spacing: 0.06em;
+      color: var(--nv-green);
+      margin: 0 0 0.4rem;
+    }
+
+    .comment-product-badge {
+      display: inline-block;
+      border: 1px solid var(--nv-green-border);
+      font-family: 'Share Tech Mono', monospace;
+      font-size: 0.62rem;
+      letter-spacing: 0.08em;
+      padding: 2px 8px;
+      border-radius: 2px;
+      color: var(--nv-green);
+      text-transform: uppercase;
+      margin-top: 2px;
+    }
+
+    /* Star display (in comments) */
+    .comment-rating {
+      flex-shrink: 0;
+    }
+
+    .comment-rating .star {
+      font-size: 1.1rem;
+      color: rgba(255, 255, 255, 0.15);
+    }
+
+    .comment-rating .star.filled {
+      color: var(--nv-green);
+      text-shadow: var(--nv-green-glow);
+    }
+
+    /* Blockquote comment body */
+    .comment-text {
+      margin: 0 0 1rem;
+      padding-left: 1rem;
+      border-left: 2px solid rgba(118, 185, 0, 0.3);
+      font-size: 0.93rem;
+      color: var(--text-muted);
+      font-style: italic;
+      line-height: 1.75;
+    }
+
+    /* Footer row: timestamp */
+    .comment-footer { display: flex; align-items: center; }
+
+    .comment-date {
+      font-family: 'Share Tech Mono', monospace;
+      font-size: 0.65rem;
+      letter-spacing: 0.07em;
+      color: var(--text-dim);
+    }
+
+    /* No comments state */
+    .no-comments {
+      text-align: center;
+      color: var(--text-muted);
+      padding: 3rem 1rem;
+      font-family: 'Share Tech Mono', monospace;
+      font-size: 0.85rem;
+      letter-spacing: 0.05em;
+    }
+
+    /* Loader ring (used by comments.js) */
+    .loader-ring {
+      display: inline-block;
+      width: 18px; height: 18px;
+      border: 2px solid rgba(118, 185, 0, 0.3);
+      border-top-color: var(--nv-green);
+      border-radius: 50%;
+      animation: spin 0.8s linear infinite;
+      vertical-align: middle;
+    }
+
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+
+    /* ────────────────────────────────────────────────────────
+       SIDE PANEL (right column)
+    ──────────────────────────────────────────────────────── */
+    .side-panel {
+      background: var(--surface-dark);
+      border: 1px solid var(--nv-green-border);
+      border-radius: 8px;
+      padding: 1.5rem;
+      box-shadow: 0 0 30px rgba(118, 185, 0, 0.05);
+    }
+
+    .side-panel-title {
+      font-family: 'Share Tech Mono', monospace;
+      font-size: 0.7rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--nv-green);
+      margin: 0 0 1.25rem;
+      padding-bottom: 0.75rem;
+      border-bottom: 1px solid var(--nv-green-border);
+    }
+
+    /* ── Rating breakdown bars ── */
+    .rating-bars { margin-bottom: 1.75rem; }
+
+    .rating-bar-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+
+    .rating-bar-label {
+      font-family: 'Share Tech Mono', monospace;
+      font-size: 0.65rem;
+      color: var(--text-muted);
+      width: 12px;
+      text-align: right;
+      flex-shrink: 0;
+    }
+
+    .rating-bar-track {
+      flex: 1;
+      height: 4px;
+      background: rgba(255, 255, 255, 0.07);
+      border-radius: 2px;
+      overflow: hidden;
+    }
+
+    .rating-bar-fill {
+      height: 100%;
+      background: var(--nv-green);
+      border-radius: 2px;
+      transition: width 1s ease;
+    }
+
+    .rating-bar-pct {
+      font-family: 'Share Tech Mono', monospace;
+      font-size: 0.6rem;
+      color: var(--text-dim);
+      width: 28px;
+      text-align: right;
+      flex-shrink: 0;
+    }
+
+    /* ── Quick stats in side panel ── */
+    .side-quick-stats {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.75rem;
+      margin-bottom: 1.75rem;
+    }
+
+    .side-stat-box {
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid rgba(255, 255, 255, 0.06);
+      border-radius: 6px;
+      padding: 0.9rem 0.75rem;
+      text-align: center;
+    }
+
+    .side-stat-value {
+      display: block;
+      font-family: 'Rajdhani', sans-serif;
+      font-size: 1.4rem;
+      font-weight: 700;
+      color: var(--nv-green);
+      line-height: 1;
+      margin-bottom: 0.3rem;
+    }
+
+    .side-stat-label {
+      font-family: 'Share Tech Mono', monospace;
+      font-size: 0.58rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--text-dim);
+    }
+
+    /* Rec stat: full width */
+    .side-stat-box.full {
+      grid-column: 1 / -1;
+    }
+
+    /* ── Top products list ── */
+    .top-products { }
+
+    .top-product-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0.6rem 0;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+      gap: 0.5rem;
+    }
+
+    .top-product-item:last-child { border-bottom: none; }
+
+    .top-product-name {
+      font-family: 'Share Tech Mono', monospace;
+      font-size: 0.68rem;
+      letter-spacing: 0.04em;
+      color: #e6e6e6;
+    }
+
+    .top-product-stars {
+      font-size: 0.8rem;
+      color: var(--nv-green);
+      letter-spacing: 0.02em;
+      flex-shrink: 0;
+    }
+
+    /* ────────────────────────────────────────────────────────
+       SCROLL REVEAL (matches main.js IntersectionObserver)
+    ──────────────────────────────────────────────────────── */
+    .reveal {
+      opacity: 0;
+      transform: translateY(22px);
+      transition: opacity 0.55s ease, transform 0.55s ease;
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: none;
+    }
+
+    .reveal-delay-1 { transition-delay: 0.12s; }
+    .reveal-delay-2 { transition-delay: 0.24s; }
+    .reveal-delay-3 { transition-delay: 0.36s; }
+
+    /* ────────────────────────────────────────────────────────
+       FOOTER
+    ──────────────────────────────────────────────────────── */
+    .footer {
+      background: #030303;
+      border-top: 1px solid var(--nv-green-border);
+      padding: 3.5rem 0 0;
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr 1.5fr;
+      gap: 2.5rem;
+      padding-bottom: 3rem;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+    }
+
+    /* Brand column */
+    .footer-brand p {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+      line-height: 1.7;
+      margin: 1rem 0 1.5rem;
+      max-width: 260px;
+    }
+
+    .footer-social {
+      display: flex;
+      gap: 0.5rem;
+    }
+
+    .social-link {
+      width: 34px; height: 34px;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 4px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      transition: border-color 0.2s, color 0.2s, background 0.2s;
+    }
+
+    .social-link:hover {
+      border-color: var(--nv-green);
+      color: var(--nv-green);
+      background: var(--nv-green-dim);
+    }
+
+    /* Column headings */
+    .footer-col h4 {
+      font-family: 'Rajdhani', sans-serif;
+      font-size: 0.85rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--nv-green);
+      margin: 0 0 1rem;
+    }
+
+    .footer-links {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+
+    .footer-links li { margin-bottom: 0.5rem; }
+
+    .footer-links a {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+      transition: color 0.2s;
+    }
+
+    .footer-links a:hover { color: var(--nv-green); }
+
+    .footer-contact-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.65rem;
+      margin-bottom: 0.75rem;
+    }
+
+    .footer-contact-item .icon {
+      font-size: 1rem;
+      flex-shrink: 0;
+      margin-top: 1px;
+    }
+
+    .footer-contact-item p {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      margin: 0;
+      line-height: 1.6;
+    }
+
+    /* Bottom bar */
+    .footer-bottom {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      padding: 1.25rem 0;
+    }
+
+    .footer-bottom p {
+      font-family: 'Share Tech Mono', monospace;
+      font-size: 0.68rem;
+      letter-spacing: 0.06em;
+      color: var(--text-dim);
+      margin: 0;
+    }
+
+    @media (max-width: 768px) {
+      .footer-grid { grid-template-columns: 1fr 1fr; }
+      .footer-brand { grid-column: 1 / -1; }
+      .footer-bottom { flex-direction: column; text-align: center; }
+    }
+
+    @media (max-width: 480px) {
+      .footer-grid { grid-template-columns: 1fr; }
+    }
+
+    /* ────────────────────────────────────────────────────────
+       UTILITY: SECTION SPACER
+    ──────────────────────────────────────────────────────── */
+    .section-divider {
+      height: 1px;
+      background: linear-gradient(to right, transparent, var(--nv-green-border), transparent);
+      margin: 2rem 0;
+    }
+
+    /* ────────────────────────────────────────────────────────
+       KEYFRAMES
+    ──────────────────────────────────────────────────────── */
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to   { opacity: 1; transform: none; }
+    }
+
+    @keyframes fadeInDown {
+      from { opacity: 0; transform: translateY(-18px); }
+      to   { opacity: 1; transform: none; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ══════════════════════════════════════════════════════════
+       NAVIGATION
+       Standard NVIDIA site nav with id="main-nav", id="nav-links",
+       id="nav-hamburger". Nav links order per spec:
+       Home | About & Founders | Products | Staff | Timeline | Feedback
+  ══════════════════════════════════════════════════════════ -->
+  <nav class="navbar" id="main-nav" aria-label="Main navigation">
+    <div class="nav-inner">
+
+      <!-- Logo / Brand -->
+      <a href="index.html" class="nav-logo" aria-label="NVIDIA Corporation home">
+        <span class="logo-nvidia-text">NVIDIA</span>
+      </a>
+
+      <!-- Desktop navigation links -->
+      <ul class="nav-links" id="nav-links" role="list">
+        <li><a href="index.html"    id="nav-home">Home</a></li>
+        <li><a href="about.html"    id="nav-about">About &amp; Founders</a></li>
+        <li><a href="products.html" id="nav-products">Products</a></li>
+        <li><a href="staff.html"    id="nav-staff">Staff</a></li>
+        <li><a href="timeline.html" id="nav-timeline">Timeline</a></li>
+        <li><a href="feedback.html" id="nav-feedback" class="active">Feedback</a></li>
+      </ul>
+
+      <!-- Mobile hamburger button -->
+      <button class="nav-hamburger" id="nav-hamburger"
+              aria-label="Toggle navigation menu"
+              aria-expanded="false"
+              aria-controls="nav-links">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+
+    </div><!-- /.nav-inner -->
+  </nav>
+  <!-- /NAVIGATION -->
+
+
+  <!-- ══════════════════════════════════════════════════════════
+       PAGE HERO
+       Full-width hero with circuit-bg, badge, h1, sub-heading,
+       and a three-stat summary row.
+  ══════════════════════════════════════════════════════════ -->
+  <header class="page-hero" aria-labelledby="feedback-hero-heading">
+
+    <!-- Circuit-grid decorative background -->
+    <div class="circuit-bg" aria-hidden="true">
+      <div class="circuit-bg-fade"></div>
+    </div>
+
+    <!-- Hero text content -->
+    <div class="container hero-content">
+
+      <!-- Category badge -->
+      <div class="badge" aria-label="Section: Customer Feedback">
+        // CUSTOMER FEEDBACK
+      </div>
+
+      <!-- Main page heading -->
+      <h1 id="feedback-hero-heading">
+        HEAR FROM THE<br>
+        <span class="text-gradient">DEVELOPER COMMUNITY</span>
+      </h1>
+
+      <!-- Sub-heading paragraph -->
+      <p class="hero-sub">
+        Real reviews from NVIDIA developers, data scientists, and gamers worldwide.
+      </p>
+
+      <!-- Hero stats row: three quick-glance metrics -->
+      <div class="hero-stats" aria-label="Overall rating statistics">
+
+        <!-- Stat 1: Average star rating -->
+        <div class="hero-stat" aria-label="5-star average rating">
+          <span class="hero-stat-value">★ 5.0</span>
+          <span class="hero-stat-label">Star Average</span>
+        </div>
+
+        <!-- Stat 2: Total review count -->
+        <div class="hero-stat" aria-label="50,000 plus reviews">
+          <span class="hero-stat-value">50,000+</span>
+          <span class="hero-stat-label">Reviews</span>
+        </div>
+
+        <!-- Stat 3: Recommendation percentage -->
+        <div class="hero-stat" aria-label="98 percent recommend">
+          <span class="hero-stat-value">98%</span>
+          <span class="hero-stat-label">Recommend</span>
+        </div>
+
+      </div><!-- /.hero-stats -->
+
+    </div><!-- /.container.hero-content -->
+  </header>
+  <!-- /PAGE HERO -->
+
+
+  <!-- ══════════════════════════════════════════════════════════
+       MAIN CONTENT AREA
+       Two-column grid layout:
+         Left  (1fr)  — Feedback form + Filter bar + Comments list
+         Right (300px) — Sticky stats / ratings side panel
+  ══════════════════════════════════════════════════════════ -->
+  <main class="main-section" id="main-content" aria-label="Customer feedback and reviews">
+    <div class="container">
+      <div class="feedback-layout">
+
+        <!-- ══════════════════════════════════════════════════
+             LEFT COLUMN: FORM + FILTER + COMMENTS
+        ══════════════════════════════════════════════════ -->
+        <div class="feedback-left">
+
+          <!-- ────────────────────────────────────────────
+               COMMENT SUBMISSION FORM
+               All validation and submit handling is done
+               by initCommentForm() in comments.js.
+          ──────────────────────────────────────────────── -->
+          <section aria-labelledby="form-heading">
+
+            <!-- Card wrapper with corner accents -->
+            <div class="card reveal" id="feedback-form-card">
+              <div class="card-corner card-corner-tl" aria-hidden="true"></div>
+              <div class="card-corner card-corner-br" aria-hidden="true"></div>
+
+              <h2 class="form-section-heading" id="form-heading">
+                LEAVE YOUR FEEDBACK
+              </h2>
+
+              <!-- The form — id="comment-form" referenced by comments.js -->
+              <form id="comment-form" novalidate aria-label="Submit your product feedback">
+
+                <!-- ── Full Name field ── -->
+                <div class="form-group">
+                  <label class="form-label" for="c-name">Full Name</label>
+                  <input
+                    class="form-input"
+                    type="text"
+                    id="c-name"
+                    name="c-name"
+                    placeholder="Your Full Name"
+                    autocomplete="name"
+                    aria-required="true"
+                    aria-describedby="err-name"
+                  />
+                  <!-- Validation error message; toggled visible by comments.js -->
+                  <span class="form-error" id="err-name" role="alert" aria-live="polite"></span>
+                </div>
+
+                <!-- ── Role / Title field ── -->
+                <div class="form-group">
+                  <label class="form-label" for="c-role">Role / Title</label>
+                  <input
+                    class="form-input"
+                    type="text"
+                    id="c-role"
+                    name="c-role"
+                    placeholder="e.g., AI Researcher, Game Developer, Data Scientist"
+                    autocomplete="organization-title"
+                    aria-required="true"
+                    aria-describedby="err-role"
+                  />
+                  <span class="form-error" id="err-role" role="alert" aria-live="polite"></span>
+                </div>
+
+                <!-- ── Product dropdown ── -->
+                <div class="form-group">
+                  <label class="form-label" for="c-product">Product Reviewed</label>
+                  <select
+                    class="form-select"
+                    id="c-product"
+                    name="c-product"
+                    aria-required="true"
+                    aria-describedby="err-product"
+                  >
+                    <option value="">-- Select a Product --</option>
+                    <!-- GeForce Consumer GPUs -->
+                    <optgroup label="GeForce Consumer GPUs">
+                      <option value="GeForce RTX 5090">GeForce RTX 5090</option>
+                      <option value="GeForce RTX 4090">GeForce RTX 4090</option>
+                      <option value="RTX 6000 Ada">RTX 6000 Ada</option>
+                    </optgroup>
+                    <!-- Data Center / AI GPUs -->
+                    <optgroup label="Data Center / AI">
+                      <option value="H100 Tensor Core GPU">H100 Tensor Core GPU</option>
+                      <option value="H200 Tensor Core GPU">H200 Tensor Core GPU</option>
+                      <option value="B200 Blackwell GPU">B200 Blackwell GPU</option>
+                    </optgroup>
+                    <!-- DGX Systems -->
+                    <optgroup label="DGX Systems">
+                      <option value="DGX H200 System">DGX H200 System</option>
+                    </optgroup>
+                    <!-- Automotive & Edge -->
+                    <optgroup label="Automotive & Edge">
+                      <option value="DRIVE Thor Platform">DRIVE Thor Platform</option>
+                      <option value="NVIDIA Jetson">NVIDIA Jetson</option>
+                    </optgroup>
+                    <!-- Developer Platforms -->
+                    <optgroup label="Developer Platforms">
+                      <option value="NVIDIA Omniverse">NVIDIA Omniverse</option>
+                      <option value="CUDA Developer Platform">CUDA Developer Platform</option>
+                      <option value="NVIDIA NIM / Inference">NVIDIA NIM / Inference</option>
+                    </optgroup>
+                  </select>
+                  <span class="form-error" id="err-product" role="alert" aria-live="polite"></span>
+                </div>
+
+                <!-- ── Interactive star rating input ── -->
+                <!--
+                  comments.js: initStarRating() attaches mouseenter/mouseleave/click
+                  listeners to each .star-btn. The hidden #rating-value input stores
+                  the selected numeric value (1–5).
+                -->
+                <div class="form-group star-rating-group">
+                  <label class="form-label" id="star-rating-label">Your Rating</label>
+                  <div
+                    id="star-rating-input"
+                    role="group"
+                    aria-labelledby="star-rating-label"
+                    aria-describedby="err-rating"
+                  >
+                    <!-- Five clickable star buttons; data-value = 1 through 5 -->
+                    <button type="button" class="star-btn" data-value="1"
+                            aria-label="Rate 1 star">★</button>
+                    <button type="button" class="star-btn" data-value="2"
+                            aria-label="Rate 2 stars">★</button>
+                    <button type="button" class="star-btn" data-value="3"
+                            aria-label="Rate 3 stars">★</button>
+                    <button type="button" class="star-btn" data-value="4"
+                            aria-label="Rate 4 stars">★</button>
+                    <button type="button" class="star-btn" data-value="5"
+                            aria-label="Rate 5 stars">★</button>
+                  </div>
+
+                  <!-- Hidden input stores the selected numeric rating value -->
+                  <input type="hidden" id="rating-value" name="rating-value" value="0" />
+
+                  <!-- Error span for rating validation -->
+                  <span class="form-error" id="err-rating" role="alert" aria-live="polite"></span>
+                </div>
+
+                <!-- ── Comment / review textarea ── -->
+                <div class="form-group">
+                  <label class="form-label" for="c-comment">Your Review</label>
+                  <textarea
+                    class="form-textarea"
+                    id="c-comment"
+                    name="c-comment"
+                    placeholder="Share your experience with NVIDIA products..."
+                    aria-required="true"
+                    aria-describedby="err-comment"
+                    minlength="20"
+                  ></textarea>
+                  <span class="form-error" id="err-comment" role="alert" aria-live="polite"></span>
+                </div>
+
+                <!-- ── Submit button ── -->
+                <!--
+                  id="submit-comment" is referenced by comments.js to show the
+                  loading spinner and reset the button after submission.
+                -->
+                <button
+                  type="submit"
+                  class="btn btn-primary btn-full"
+                  id="submit-comment"
+                  aria-label="Submit your feedback"
+                >
+                  SUBMIT FEEDBACK
+                </button>
+
+                <!-- ── Success confirmation message ── -->
+                <!--
+                  Hidden by default; comments.js adds class .visible after
+                  a successful submission and removes it after 5 seconds.
+                -->
+                <div id="comment-success" class="form-success" role="status" aria-live="polite">
+                  // FEEDBACK SUBMITTED SUCCESSFULLY. THANK YOU.
+                </div>
+
+              </form><!-- /#comment-form -->
+
+            </div><!-- /.card -->
+          </section>
+          <!-- /COMMENT SUBMISSION FORM -->
+
+
+          <!-- ────────────────────────────────────────────
+               FILTER BAR + COMMUNITY REVIEWS HEADING
+               Filter chips are read by initFilters() in
+               comments.js — clicking them calls
+               renderComments(data-filter value).
+          ──────────────────────────────────────────────── -->
+          <section aria-labelledby="reviews-heading" class="reveal">
+
+            <div class="filter-bar">
+              <!-- Section header + review count -->
+              <div class="filter-bar-header">
+                <h2 class="filter-bar-title" id="reviews-heading">
+                  COMMUNITY REVIEWS
+                </h2>
+                <span class="review-count" aria-live="polite">
+                  <!-- comments.js updates this span with filtered count -->
+                  <span id="comment-count">0</span> reviews
+                </span>
+              </div>
+
+              <!-- Filter chip buttons
+                   data-filter values must match product keyword substrings used
+                   in renderComments() filter logic inside comments.js.
+                   'all' shows everything; other values are partial-match strings. -->
+              <div class="filter-chips" role="group" aria-label="Filter reviews by product category">
+
+                <!-- ALL (active by default) -->
+                <button
+                  type="button"
+                  class="filter-chip active"
+                  data-filter="all"
+                  aria-pressed="true"
+                  aria-label="Show all reviews"
+                >ALL</button>
+
+                <!-- GeForce consumer GPUs -->
+                <button
+                  type="button"
+                  class="filter-chip"
+                  data-filter="GeForce"
+                  aria-pressed="false"
+                  aria-label="Show GeForce reviews"
+                >GEFORCE</button>
+
+                <!-- Tensor Core data center GPUs (H100, H200, B200) -->
+                <button
+                  type="button"
+                  class="filter-chip"
+                  data-filter="Tensor Core"
+                  aria-pressed="false"
+                  aria-label="Show Datacenter reviews"
+                >DATACENTER</button>
+
+                <!-- DGX systems -->
+                <button
+                  type="button"
+                  class="filter-chip"
+                  data-filter="DGX"
+                  aria-pressed="false"
+                  aria-label="Show DGX system reviews"
+                >DGX</button>
+
+                <!-- Automotive / DRIVE platform -->
+                <button
+                  type="button"
+                  class="filter-chip"
+                  data-filter="DRIVE"
+                  aria-pressed="false"
+                  aria-label="Show automotive reviews"
+                >AUTOMOTIVE</button>
+
+                <!-- Developer platforms (CUDA, NIM, Omniverse) -->
+                <button
+                  type="button"
+                  class="filter-chip"
+                  data-filter="CUDA"
+                  aria-pressed="false"
+                  aria-label="Show developer platform reviews"
+                >DEVELOPER</button>
+
+              </div><!-- /.filter-chips -->
+            </div><!-- /.filter-bar -->
+
+            <!-- ─────────────────────────────────────────
+                 COMMENTS LIST
+                 comments.js: renderComments() generates
+                 .comment-card article elements here.
+                 Each card includes .comment-header,
+                 .comment-text (blockquote), .comment-footer.
+            ──────────────────────────────────────────── -->
+            <div id="comments-list" aria-live="polite" aria-label="Customer reviews list">
+              <!--
+                Placeholder while comments.js loads.
+                renderComments() replaces this on DOMContentLoaded.
+              -->
+              <div class="no-comments">
+                <span class="loader-ring" aria-hidden="true"></span>
+                &nbsp; Loading reviews...
+              </div>
+            </div><!-- /#comments-list -->
+
+          </section>
+          <!-- /FILTER BAR + COMMUNITY REVIEWS -->
+
+        </div><!-- /.feedback-left -->
+
+
+        <!-- ══════════════════════════════════════════════════
+             RIGHT COLUMN: STICKY STATS SIDE PANEL
+             Displays rating breakdown bars, quick stats,
+             and top-rated product highlights.
+        ══════════════════════════════════════════════════ -->
+        <aside class="feedback-right" aria-label="Rating statistics panel">
+
+          <!-- Neon green bordered sticky side panel -->
+          <div class="side-panel reveal reveal-delay-1">
+
+            <!-- ── Rating Breakdown ── -->
+            <h3 class="side-panel-title">// RATING BREAKDOWN</h3>
+
+            <div class="rating-bars" aria-label="Star rating distribution">
+
+              <!-- 5 stars — highest share -->
+              <div class="rating-bar-row" aria-label="5 stars: 78 percent">
+                <span class="rating-bar-label" aria-hidden="true">5</span>
+                <div class="rating-bar-track">
+                  <div class="rating-bar-fill" style="width: 78%;"></div>
+                </div>
+                <span class="rating-bar-pct" aria-hidden="true">78%</span>
+              </div>
+
+              <!-- 4 stars -->
+              <div class="rating-bar-row" aria-label="4 stars: 14 percent">
+                <span class="rating-bar-label" aria-hidden="true">4</span>
+                <div class="rating-bar-track">
+                  <div class="rating-bar-fill" style="width: 14%;"></div>
+                </div>
+                <span class="rating-bar-pct" aria-hidden="true">14%</span>
+              </div>
+
+              <!-- 3 stars -->
+              <div class="rating-bar-row" aria-label="3 stars: 5 percent">
+                <span class="rating-bar-label" aria-hidden="true">3</span>
+                <div class="rating-bar-track">
+                  <div class="rating-bar-fill" style="width: 5%;"></div>
+                </div>
+                <span class="rating-bar-pct" aria-hidden="true">5%</span>
+              </div>
+
+              <!-- 2 stars -->
+              <div class="rating-bar-row" aria-label="2 stars: 2 percent">
+                <span class="rating-bar-label" aria-hidden="true">2</span>
+                <div class="rating-bar-track">
+                  <div class="rating-bar-fill" style="width: 2%;"></div>
+                </div>
+                <span class="rating-bar-pct" aria-hidden="true">2%</span>
+              </div>
+
+              <!-- 1 star -->
+              <div class="rating-bar-row" aria-label="1 star: 1 percent">
+                <span class="rating-bar-label" aria-hidden="true">1</span>
+                <div class="rating-bar-track">
+                  <div class="rating-bar-fill" style="width: 1%;"></div>
+                </div>
+                <span class="rating-bar-pct" aria-hidden="true">1%</span>
+              </div>
+
+            </div><!-- /.rating-bars -->
+
+            <div class="section-divider" aria-hidden="true"></div>
+
+            <!-- ── Quick Summary Stats ── -->
+            <h3 class="side-panel-title">// QUICK STATS</h3>
+
+            <div class="side-quick-stats" aria-label="Review summary statistics">
+
+              <!-- Total Reviews -->
+              <div class="side-stat-box" aria-label="Total reviews: 50,000 plus">
+                <span class="side-stat-value">50K+</span>
+                <span class="side-stat-label">Total Reviews</span>
+              </div>
+
+              <!-- Avg Rating -->
+              <div class="side-stat-box" aria-label="Average rating: 4.9 out of 5">
+                <span class="side-stat-value">4.9</span>
+                <span class="side-stat-label">Avg Rating</span>
+              </div>
+
+              <!-- % Recommend — full width -->
+              <div class="side-stat-box full" aria-label="98 percent of reviewers recommend NVIDIA">
+                <span class="side-stat-value">98%</span>
+                <span class="side-stat-label">Would Recommend NVIDIA</span>
+              </div>
+
+            </div><!-- /.side-quick-stats -->
+
+            <div class="section-divider" aria-hidden="true"></div>
+
+            <!-- ── Top Products ── -->
+            <h3 class="side-panel-title">// TOP PRODUCTS</h3>
+
+            <div class="top-products" aria-label="Top-rated NVIDIA products">
+
+              <!-- Product 1: GeForce RTX Series -->
+              <div class="top-product-item">
+                <span class="top-product-name">GeForce RTX Series</span>
+                <span class="top-product-stars" aria-label="5 stars">★★★★★</span>
+              </div>
+
+              <!-- Product 2: H100 / H200 Tensor Core -->
+              <div class="top-product-item">
+                <span class="top-product-name">H100 / H200 GPUs</span>
+                <span class="top-product-stars" aria-label="5 stars">★★★★★</span>
+              </div>
+
+              <!-- Product 3: DGX Systems -->
+              <div class="top-product-item">
+                <span class="top-product-name">DGX H200 Systems</span>
+                <span class="top-product-stars" aria-label="5 stars">★★★★★</span>
+              </div>
+
+              <!-- Product 4: CUDA Platform -->
+              <div class="top-product-item">
+                <span class="top-product-name">CUDA Platform</span>
+                <span class="top-product-stars" aria-label="4.8 stars">★★★★★</span>
+              </div>
+
+              <!-- Product 5: DRIVE Thor -->
+              <div class="top-product-item">
+                <span class="top-product-name">DRIVE Thor</span>
+                <span class="top-product-stars" aria-label="4 stars">★★★★☆</span>
+              </div>
+
+            </div><!-- /.top-products -->
+
+          </div><!-- /.side-panel -->
+
+        </aside><!-- /.feedback-right -->
+
+      </div><!-- /.feedback-layout -->
+    </div><!-- /.container -->
+  </main>
+  <!-- /MAIN CONTENT AREA -->
+
+
+  <!-- ══════════════════════════════════════════════════════════
+       STANDARD FOOTER
+       Matches nav: Home | About & Founders | Products |
+                    Staff | Timeline | Feedback
+       id="footer-year" is updated by setYear() in main.js.
+  ══════════════════════════════════════════════════════════ -->
+  <footer class="footer" id="site-footer" aria-label="Site footer">
+    <div class="container">
+      <div class="footer-grid">
+
+        <!-- ── Brand / About column ── -->
+        <div class="footer-brand">
+          <a href="index.html" class="nav-logo" aria-label="NVIDIA Corporation home">
+            <span class="logo-nvidia-text">NVIDIA</span>
+          </a>
+          <p>
+            NVIDIA pioneered accelerated computing to tackle problems ordinary computers
+            can't. Our work in AI, graphics, and high-performance computing is shaping
+            the future of technology.
+          </p>
+          <!-- Social media links -->
+          <div class="footer-social" aria-label="NVIDIA social media links">
+            <a href="https://twitter.com/nvidia" class="social-link"
+               aria-label="NVIDIA on Twitter / X" target="_blank" rel="noopener">𝕏</a>
+            <a href="https://www.linkedin.com/company/nvidia" class="social-link"
+               aria-label="NVIDIA on LinkedIn" target="_blank" rel="noopener">in</a>
+            <a href="https://github.com/NVIDIA" class="social-link"
+               aria-label="NVIDIA on GitHub" target="_blank" rel="noopener">⌥</a>
+            <a href="https://www.youtube.com/user/nvidia" class="social-link"
+               aria-label="NVIDIA on YouTube" target="_blank" rel="noopener">▶</a>
+          </div>
+        </div>
+
+        <!-- ── Company navigation column ── -->
+        <div class="footer-col">
+          <h4>Company</h4>
+          <ul class="footer-links" role="list">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="about.html">About &amp; Founders</a></li>
+            <li><a href="staff.html">Staff</a></li>
+            <li><a href="timeline.html">Timeline</a></li>
+          </ul>
+        </div>
+
+        <!-- ── Products navigation column ── -->
+        <div class="footer-col">
+          <h4>Products</h4>
+          <ul class="footer-links" role="list">
+            <li><a href="products.html">GeForce RTX</a></li>
+            <li><a href="products.html">Data Center GPUs</a></li>
+            <li><a href="products.html">DGX Systems</a></li>
+            <li><a href="products.html">DRIVE Platform</a></li>
+            <li><a href="products.html">CUDA &amp; NIM</a></li>
+          </ul>
+        </div>
+
+        <!-- ── Contact / HQ column ── -->
+        <div class="footer-col">
+          <h4>Contact</h4>
+          <div class="footer-contact-item">
+            <span class="icon" aria-hidden="true">📍</span>
+            <p>2788 San Tomas Expressway<br>Santa Clara, CA 95051</p>
+          </div>
+          <div class="footer-contact-item">
+            <span class="icon" aria-hidden="true">📞</span>
+            <p>+1 (408) 486-2000</p>
+          </div>
+          <div class="footer-contact-item">
+            <span class="icon" aria-hidden="true">📧</span>
+            <p>investor-relations@nvidia.com</p>
+          </div>
+          <div class="footer-contact-item">
+            <span class="icon" aria-hidden="true">💬</span>
+            <p><a href="feedback.html" style="color: var(--nv-green);">Leave Feedback</a></p>
+          </div>
+        </div>
+
+      </div><!-- /.footer-grid -->
+
+      <!-- ── Footer bottom bar ── -->
+      <div class="footer-bottom">
+        <p>
+          &copy; <span id="footer-year"></span> NVIDIA Corporation. All rights reserved.
+          NVIDIA and the NVIDIA logo are registered trademarks.
+        </p>
+        <p>
+          <a href="#" style="color: var(--text-dim);">Privacy Policy</a>
+          &nbsp;|&nbsp;
+          <a href="#" style="color: var(--text-dim);">Terms of Use</a>
+          &nbsp;|&nbsp;
+          <a href="#" style="color: var(--text-dim);">Legal Info</a>
+        </p>
+      </div><!-- /.footer-bottom -->
+
+    </div><!-- /.container -->
+  </footer>
+  <!-- /FOOTER -->
+
+
+  <!-- ══════════════════════════════════════════════════════════
+       SCRIPTS
+       Load order is critical:
+         1. data.js      — CompanyData namespace (synchronous)
+         2. comments.js  — registers DOMContentLoaded listener
+                           (must come before main.js)
+         3. main.js      — shared nav / reveal / counters /
+                           footer year — also uses DOMContentLoaded
+       comments.js's DOMContentLoaded fires:
+         renderComments(), initStarRating(),
+         initFilters(), initCommentForm()
+  ══════════════════════════════════════════════════════════ -->
+  <script src="js/data.js"></script>
+  <script src="js/comments.js"></script>
+  <script src="js/main.js"></script>
+
+</body>
+</html>

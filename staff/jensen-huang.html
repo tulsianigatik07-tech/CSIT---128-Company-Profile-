@@ -1,0 +1,665 @@
+<!DOCTYPE html>
+<!--
+  staff/jensen-huang.html — NVIDIA Corporation
+  Individual staff profile: Jensen Huang, CEO & Co-Founder.
+  Part of the interlinked staff section (assignment requirement:
+  "staff page with interlinked pages").
+-->
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <meta name="description" content="Jensen Huang — Co-Founder & CEO of NVIDIA Corporation. The visionary behind the GPU and the AI computing revolution."/>
+  <title>Jensen Huang — CEO & Co-Founder | NVIDIA</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⚡</text></svg>"/>
+  <link rel="stylesheet" href="../css/style.css"/>
+  <style>
+    /* ── Profile hero ── */
+    .profile-hero {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      position: relative;
+      overflow: hidden;
+      padding-top: var(--nav-height);
+    }
+
+    .profile-split {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: var(--space-3xl);
+      align-items: center;
+      position: relative;
+      z-index: 1;
+    }
+
+    /* ── Avatar + visual ── */
+    .profile-avatar-wrap {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .profile-avatar-ring {
+      position: relative;
+      width: 320px;
+      height: 320px;
+    }
+
+    /* Rotating ring */
+    .profile-avatar-ring::before {
+      content: '';
+      position: absolute;
+      inset: -12px;
+      border-radius: 50%;
+      border: 1px solid transparent;
+      border-top-color: var(--clr-green);
+      border-right-color: var(--clr-green);
+      animation: rotate 4s linear infinite;
+    }
+
+    .profile-avatar-ring::after {
+      content: '';
+      position: absolute;
+      inset: -24px;
+      border-radius: 50%;
+      border: 1px solid transparent;
+      border-bottom-color: rgba(118,185,0,0.4);
+      border-left-color: rgba(118,185,0,0.4);
+      animation: rotate 6s linear infinite reverse;
+    }
+
+    @keyframes rotate { to { transform: rotate(360deg); } }
+
+    .profile-avatar-inner {
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #1a2a00 0%, #0a1200 50%, #000 100%);
+      border: 2px solid var(--clr-border-bright);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-display);
+      font-size: 7rem;
+      font-weight: 700;
+      color: var(--clr-green);
+      text-shadow: var(--glow-lg);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .profile-avatar-inner::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at 30% 30%, rgba(118,185,0,0.15) 0%, transparent 60%);
+    }
+
+    /* ── Profile info ── */
+    .profile-name {
+      font-family: var(--font-display);
+      font-size: 3.5rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: -0.01em;
+      line-height: 1.05;
+      margin-bottom: var(--space-sm);
+    }
+
+    .profile-role {
+      font-family: var(--font-mono);
+      font-size: var(--fs-sm);
+      color: var(--clr-green);
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      margin-bottom: var(--space-xl);
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+
+    .profile-role::before {
+      content: '//';
+      opacity: 0.5;
+    }
+
+    .profile-badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      margin-bottom: var(--space-xl);
+    }
+
+    .profile-badge {
+      padding: 0.25rem 0.75rem;
+      border: 1px solid var(--clr-border);
+      font-family: var(--font-mono);
+      font-size: var(--fs-xs);
+      color: var(--clr-text-muted);
+      letter-spacing: 0.08em;
+    }
+
+    .profile-desc {
+      font-size: var(--fs-lg);
+      color: var(--clr-text-muted);
+      line-height: 1.8;
+      margin-bottom: var(--space-xl);
+    }
+
+    /* ── Quote block ── */
+    .profile-quote {
+      border-left: 3px solid var(--clr-green);
+      padding-left: var(--space-xl);
+      margin-block: var(--space-2xl);
+      position: relative;
+    }
+
+    .profile-quote::before {
+      content: '"';
+      position: absolute;
+      top: -1rem;
+      left: var(--space-lg);
+      font-family: var(--font-display);
+      font-size: 5rem;
+      color: var(--clr-green);
+      opacity: 0.15;
+      line-height: 1;
+    }
+
+    .profile-quote blockquote {
+      font-family: var(--font-display);
+      font-size: var(--fs-2xl);
+      font-weight: 600;
+      color: var(--clr-text);
+      line-height: 1.4;
+      font-style: italic;
+      margin-bottom: var(--space-sm);
+    }
+
+    .profile-quote cite {
+      font-family: var(--font-mono);
+      font-size: var(--fs-xs);
+      color: var(--clr-text-muted);
+      letter-spacing: 0.1em;
+    }
+
+    /* ── Facts grid ── */
+    .facts-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: var(--space-md);
+      margin-bottom: var(--space-2xl);
+    }
+
+    .fact-item {
+      padding: var(--space-lg);
+      border: 1px solid var(--clr-border);
+    }
+
+    .fact-label {
+      font-family: var(--font-mono);
+      font-size: var(--fs-xs);
+      color: var(--clr-text-muted);
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      margin-bottom: 4px;
+    }
+
+    .fact-value {
+      font-family: var(--font-display);
+      font-size: var(--fs-xl);
+      font-weight: 700;
+      color: var(--clr-green);
+    }
+
+    /* ── Timeline ── */
+    .career-timeline {
+      padding-left: var(--space-2xl);
+      position: relative;
+    }
+
+    .career-timeline::before {
+      content: '';
+      position: absolute;
+      left: 0; top: 8px; bottom: 8px;
+      width: 1px;
+      background: linear-gradient(to bottom, var(--clr-green), transparent);
+    }
+
+    .career-event {
+      position: relative;
+      padding-bottom: var(--space-xl);
+    }
+
+    .career-event::before {
+      content: '';
+      position: absolute;
+      left: calc(-1 * var(--space-2xl) + 0px - 4px);
+      top: 6px;
+      width: 8px; height: 8px;
+      background: var(--clr-green);
+      border-radius: 50%;
+      box-shadow: var(--glow-sm);
+    }
+
+    .career-year {
+      font-family: var(--font-mono);
+      font-size: var(--fs-xs);
+      color: var(--clr-green);
+      letter-spacing: 0.1em;
+      margin-bottom: 4px;
+    }
+
+    .career-title {
+      font-family: var(--font-display);
+      font-size: var(--fs-xl);
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+
+    .career-org {
+      font-size: var(--fs-sm);
+      color: var(--clr-text-muted);
+    }
+
+    /* ── Back / nav ── */
+    .profile-nav-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: var(--space-2xl);
+    }
+
+    .back-link {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-sm);
+      font-family: var(--font-mono);
+      font-size: var(--fs-xs);
+      color: var(--clr-text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      transition: color var(--t-base);
+    }
+
+    .back-link:hover { color: var(--clr-green); }
+    .back-link::before { content: '←'; }
+
+    /* ── Awards ── */
+    .awards-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+
+    .awards-list li {
+      display: flex;
+      align-items: flex-start;
+      gap: var(--space-sm);
+      font-size: var(--fs-sm);
+      color: var(--clr-text-muted);
+      padding: var(--space-md);
+      border: 1px solid var(--clr-border);
+    }
+
+    .awards-list li::before {
+      content: '▸';
+      color: var(--clr-green);
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+
+    /* ── Staff nav ── */
+    .staff-prev-next {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: var(--space-lg);
+      margin-top: var(--space-2xl);
+    }
+
+    .staff-nav-card {
+      padding: var(--space-lg);
+      border: 1px solid var(--clr-border);
+      display: flex;
+      align-items: center;
+      gap: var(--space-md);
+      transition: all var(--t-base);
+      text-decoration: none;
+      color: inherit;
+    }
+
+    .staff-nav-card:hover {
+      border-color: var(--clr-border-bright);
+      box-shadow: var(--glow-sm);
+      color: inherit;
+    }
+
+    .staff-nav-label {
+      font-family: var(--font-mono);
+      font-size: var(--fs-xs);
+      color: var(--clr-text-muted);
+      letter-spacing: 0.1em;
+      margin-bottom: 4px;
+    }
+
+    .staff-nav-name {
+      font-family: var(--font-display);
+      font-size: var(--fs-xl);
+      font-weight: 700;
+    }
+
+    @media (max-width: 768px) {
+      .profile-split { grid-template-columns: 1fr; }
+      .profile-avatar-ring { width: 200px; height: 200px; }
+      .profile-avatar-inner { font-size: 4.5rem; }
+      .profile-name { font-size: 2.5rem; }
+      .facts-grid { grid-template-columns: 1fr; }
+      .staff-prev-next { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Moving scan line -->
+  <div class="scan-line" aria-hidden="true"></div>
+
+  <!-- ══ NAVIGATION ═════════════════════════════════════════════ -->
+  <nav class="navbar" id="main-nav" aria-label="Main navigation">
+    <div class="nav-inner">
+      <a href="../index.html" class="nav-logo" aria-label="NVIDIA home">
+        <div class="nav-logo-eye" aria-hidden="true">
+          <svg viewBox="0 0 36 36" fill="none">
+            <polygon points="18,2 34,30 2,30" stroke="#76b900" stroke-width="1.5" fill="rgba(118,185,0,0.08)"/>
+            <circle cx="18" cy="20" r="5" fill="#76b900" opacity="0.9"/>
+          </svg>
+        </div>
+        <span class="nav-logo-text">NVI<span>DIA</span></span>
+      </a>
+      <ul class="nav-links" id="nav-links" role="list">
+        <li><a href="../index.html">Home</a></li>
+        <li><a href="../about.html">About</a></li>
+        <li><a href="../products.html">Products</a></li>
+        <li><a href="../staff.html" class="active">Staff</a></li>
+        <li><a href="../timeline.html">Timeline</a></li>
+        <li><a href="../feedback.html" class="nav-cta">Feedback</a></li>
+      </ul>
+      <button class="nav-hamburger" id="nav-hamburger" aria-label="Toggle navigation" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- ══ PROFILE HERO ═══════════════════════════════════════════ -->
+  <section class="profile-hero" aria-labelledby="profile-name">
+    <div class="circuit-bg" aria-hidden="true"><div class="circuit-bg-fade"></div></div>
+
+    <div class="container" style="padding-top: var(--space-xl);">
+      <div class="profile-nav-bar">
+        <a href="../staff.html" class="back-link">Back to Staff</a>
+        <span class="badge">// LEADERSHIP PROFILE</span>
+      </div>
+
+      <div class="profile-split">
+        <!-- Avatar -->
+        <div class="profile-avatar-wrap reveal">
+          <div class="profile-avatar-ring">
+            <div class="profile-avatar-inner" aria-hidden="true">JH</div>
+          </div>
+        </div>
+
+        <!-- Info -->
+        <div class="reveal reveal-delay-1">
+          <div class="profile-role">CEO & CO-FOUNDER</div>
+          <h1 class="profile-name" id="profile-name">
+            Jensen<br/><span class="text-gradient">Huang</span>
+          </h1>
+
+          <div class="profile-badges">
+            <span class="profile-badge">Co-Founder</span>
+            <span class="profile-badge">Since 1993</span>
+            <span class="profile-badge">Forbes #1 Tech CEO</span>
+            <span class="profile-badge">IEEE Milestone</span>
+          </div>
+
+          <p class="profile-desc">
+            Jensen Huang co-founded NVIDIA in 1993 and has served as its President
+            and CEO since inception. Under his leadership, NVIDIA evolved from a
+            graphics chip startup into the backbone of modern AI infrastructure —
+            making the GPU the world's most important computing platform.
+          </p>
+
+          <div style="display:flex; gap:var(--space-md); flex-wrap:wrap;">
+            <a href="../about.html" class="btn btn-primary">Our Founders Story</a>
+            <a href="../products.html" class="btn btn-outline">View NVIDIA Products</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══ KEY FACTS ══════════════════════════════════════════════ -->
+  <section class="section" aria-labelledby="facts-heading">
+    <div class="container">
+      <div class="section-label" aria-hidden="true">KEY FACTS</div>
+      <h2 class="section-title reveal" id="facts-heading">
+        BY THE <span class="text-gradient">NUMBERS</span>
+      </h2>
+
+      <div class="facts-grid reveal reveal-delay-1">
+        <div class="fact-item">
+          <div class="fact-label">Age</div>
+          <div class="fact-value">61</div>
+        </div>
+        <div class="fact-item">
+          <div class="fact-label">Years at NVIDIA</div>
+          <div class="fact-value">32+</div>
+        </div>
+        <div class="fact-item">
+          <div class="fact-label">Education</div>
+          <div class="fact-value" style="font-size:var(--fs-base);">B.S. Electrical Eng., Oregon State<br/>M.S. Stanford University</div>
+        </div>
+        <div class="fact-item">
+          <div class="fact-label">Net Worth (est.)</div>
+          <div class="fact-value">$120B+</div>
+        </div>
+        <div class="fact-item">
+          <div class="fact-label">Born</div>
+          <div class="fact-value" style="font-size:var(--fs-base);">Tainan, Taiwan, 1963</div>
+        </div>
+        <div class="fact-item">
+          <div class="fact-label">Known For</div>
+          <div class="fact-value" style="font-size:var(--fs-sm); color:var(--clr-text-muted);">Inventing the GPU, CUDA, DGX AI Platform</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══ SIGNATURE QUOTE ═══════════════════════════════════════ -->
+  <section style="background:var(--clr-surface); border-top:1px solid var(--clr-border); border-bottom:1px solid var(--clr-border); padding-block:var(--space-3xl);" aria-label="Signature quote">
+    <div class="container" style="max-width:800px;">
+      <div class="profile-quote reveal">
+        <blockquote>
+          "The whole world is being reimagined with the help of AI. And
+          at the heart of AI is the GPU — the thing we invented."
+        </blockquote>
+        <cite>— Jensen Huang, NVIDIA CEO, GTC 2024</cite>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══ BIOGRAPHY ══════════════════════════════════════════════ -->
+  <section class="section" aria-labelledby="bio-heading">
+    <div class="container" style="display:grid; grid-template-columns:1.5fr 1fr; gap:var(--space-3xl); align-items:start;">
+
+      <!-- Career Timeline -->
+      <div class="reveal">
+        <div class="section-label" aria-hidden="true">CAREER TIMELINE</div>
+        <h2 class="section-title" id="bio-heading">
+          THE <span class="text-gradient">JOURNEY</span>
+        </h2>
+
+        <div class="career-timeline" role="list" aria-label="Career milestones">
+          <div class="career-event" role="listitem">
+            <div class="career-year">1963</div>
+            <div class="career-title">Born in Tainan, Taiwan</div>
+            <div class="career-org">Immigrated to the United States at age 9. Grew up in Kentucky and Oregon.</div>
+          </div>
+          <div class="career-event" role="listitem">
+            <div class="career-year">1984</div>
+            <div class="career-title">B.S. Electrical Engineering</div>
+            <div class="career-org">Oregon State University — Graduated with honors.</div>
+          </div>
+          <div class="career-event" role="listitem">
+            <div class="career-year">1985–1992</div>
+            <div class="career-title">Chip Designer, AMD</div>
+            <div class="career-org">Worked on graphics and microprocessor design. Left to join LSI Logic as director of CoreWare.</div>
+          </div>
+          <div class="career-event" role="listitem">
+            <div class="career-year">1990</div>
+            <div class="career-title">M.S. Electrical Engineering</div>
+            <div class="career-org">Stanford University. Continued work at LSI Logic during studies.</div>
+          </div>
+          <div class="career-event" role="listitem">
+            <div class="career-year">1993</div>
+            <div class="career-title">Co-Founded NVIDIA Corporation</div>
+            <div class="career-org">With Chris Malachowsky and Curtis Priem. Initial funding: $40,000. Meeting place: Denny's diner in San Jose.</div>
+          </div>
+          <div class="career-event" role="listitem">
+            <div class="career-year">1999</div>
+            <div class="career-title">Invented the GPU</div>
+            <div class="career-org">GeForce 256 launched — coined the term "Graphics Processing Unit" and changed computing forever.</div>
+          </div>
+          <div class="career-event" role="listitem">
+            <div class="career-year">2006</div>
+            <div class="career-title">Launched CUDA</div>
+            <div class="career-org">Parallel computing platform that enabled deep learning research — the foundation of the AI revolution.</div>
+          </div>
+          <div class="career-event" role="listitem">
+            <div class="career-year">2024</div>
+            <div class="career-title">NVIDIA hits $3.3T Valuation</div>
+            <div class="career-org">NVIDIA becomes the most valuable company in history, surpassing Apple and Microsoft.</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Awards & Recognition -->
+      <div class="reveal reveal-delay-1">
+        <div class="section-label" aria-hidden="true">RECOGNITION</div>
+        <h3 class="section-title" style="font-size:var(--fs-2xl);">
+          AWARDS &amp; <span class="text-gradient">HONORS</span>
+        </h3>
+        <ul class="awards-list" role="list" aria-label="Awards and recognition">
+          <li>Fortune's #1 Businessperson of the Year (2017)</li>
+          <li>Harvard Business Review: Best-Performing CEO (multiple years)</li>
+          <li>IEEE Robert N. Noyce Award</li>
+          <li>Time 100 Most Influential People</li>
+          <li>Bloomberg 50 Leaders (multiple years)</li>
+          <li>Inducted into Silicon Valley Engineering Hall of Fame</li>
+          <li>Doctor Honoris Causa, National Taiwan University</li>
+          <li>Forbes: One of the Richest People in Tech (2024)</li>
+        </ul>
+
+        <div style="margin-top:var(--space-2xl);">
+          <div class="section-label" aria-hidden="true">KNOWN FOR</div>
+          <div style="display:flex; flex-wrap:wrap; gap:var(--space-sm); margin-top:var(--space-sm);">
+            <span class="badge">GPU Invention</span>
+            <span class="badge">CUDA Platform</span>
+            <span class="badge">DGX AI Systems</span>
+            <span class="badge">Leather Jacket</span>
+            <span class="badge">GTC Keynotes</span>
+            <span class="badge">Accelerated Computing</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══ STAFF NAVIGATION ════════════════════════════════════════ -->
+  <section style="background:var(--clr-surface); border-top:1px solid var(--clr-border); padding-block:var(--space-2xl);" aria-label="Browse other staff profiles">
+    <div class="container">
+      <div class="section-label" aria-hidden="true">BROWSE PROFILES</div>
+      <div class="staff-prev-next">
+        <a href="colette-kress.html" class="staff-nav-card" aria-label="View Colette Kress profile">
+          <div>
+            <div class="staff-nav-label">← PREV</div>
+            <div class="staff-nav-name">Colette Kress</div>
+            <div style="font-family:var(--font-mono);font-size:var(--fs-xs);color:var(--clr-text-muted);">EVP & CFO</div>
+          </div>
+        </a>
+        <a href="bill-dally.html" class="staff-nav-card" aria-label="View Bill Dally profile">
+          <div>
+            <div class="staff-nav-label" style="text-align:right;">NEXT →</div>
+            <div class="staff-nav-name" style="text-align:right;">Bill Dally</div>
+            <div style="font-family:var(--font-mono);font-size:var(--fs-xs);color:var(--clr-text-muted);text-align:right;">Chief Scientist</div>
+          </div>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══ FOOTER ═════════════════════════════════════════════════ -->
+  <footer class="footer" aria-label="Site footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a href="../index.html" class="nav-logo" aria-label="NVIDIA home">
+            <div class="nav-logo-eye" aria-hidden="true">
+              <svg viewBox="0 0 36 36" fill="none"><polygon points="18,2 34,30 2,30" stroke="#76b900" stroke-width="1.5" fill="rgba(118,185,0,0.08)"/><circle cx="18" cy="20" r="5" fill="#76b900" opacity="0.9"/></svg>
+            </div>
+            <span class="nav-logo-text">NVI<span>DIA</span></span>
+          </a>
+          <p>The world leader in accelerated computing. Powering AI, gaming, robotics, and scientific discovery since 1993.</p>
+          <div class="footer-social" aria-label="Social media links">
+            <a href="#" class="social-link" aria-label="LinkedIn">in</a>
+            <a href="#" class="social-link" aria-label="Twitter/X">𝕏</a>
+            <a href="#" class="social-link" aria-label="GitHub">⌥</a>
+            <a href="#" class="social-link" aria-label="YouTube">▶</a>
+          </div>
+        </div>
+        <div class="footer-col">
+          <h4>Company</h4>
+          <ul class="footer-links">
+            <li><a href="../index.html">Home</a></li>
+            <li><a href="../about.html">About & Founders</a></li>
+            <li><a href="../staff.html">Leadership</a></li>
+            <li><a href="../timeline.html">History</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Products</h4>
+          <ul class="footer-links">
+            <li><a href="../products.html">GeForce Gaming</a></li>
+            <li><a href="../products.html">Data Center AI</a></li>
+            <li><a href="../products.html">DRIVE Platform</a></li>
+            <li><a href="../products.html">CUDA Ecosystem</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Contact</h4>
+          <div class="footer-contact-item">
+            <span class="icon" aria-hidden="true">📧</span>
+            <p>developer@nvidia.com</p>
+          </div>
+          <div class="footer-contact-item">
+            <span class="icon" aria-hidden="true">📞</span>
+            <p>+1 (408) 486-2000</p>
+          </div>
+          <div class="footer-contact-item">
+            <span class="icon" aria-hidden="true">📍</span>
+            <p>2788 San Tomas Expressway<br/>Santa Clara, CA 95051</p>
+          </div>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; <span id="footer-year"></span> <span>NVIDIA Corporation</span>. All rights reserved.</p>
+        <p>// <span>ACCELERATING THE WORLD</span></p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../js/data.js"></script>
+  <script src="../js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,52 @@
+[
+  {
+    "id": "seed-001",
+    "name": "Dr. Sarah Mitchell",
+    "role": "AI Research Scientist, MIT",
+    "product": "H100 Tensor Core GPU",
+    "rating": 5,
+    "comment": "The H100 completely transformed our LLM training pipeline. We went from 6 weeks per training run to under 4 days. The NVLink interconnect between 8 GPUs is seamless — no bottlenecks, no surprises. NVIDIA's CUDA ecosystem matures with every release.",
+    "timestamp": "2025-11-15T09:30:00Z",
+    "approved": true
+  },
+  {
+    "id": "seed-002",
+    "name": "Marcus Reinholt",
+    "role": "Senior 3D Artist, Industrial Light & Magic",
+    "product": "RTX 4090 & Omniverse",
+    "rating": 5,
+    "comment": "RTX path tracing in Omniverse is jaw-dropping. Real-time GI that we used to bake overnight now renders interactively. The DLSS 3 Frame Generation is a game changer for viewport performance on complex USD scenes.",
+    "timestamp": "2025-12-02T14:15:00Z",
+    "approved": true
+  },
+  {
+    "id": "seed-003",
+    "name": "Kenji Yamamoto",
+    "role": "Lead Engineer, Toyota Mobility Foundation",
+    "product": "DRIVE Thor Platform",
+    "rating": 4,
+    "comment": "DRIVE Thor gives us the compute headroom we need for multi-sensor fusion at ASIL-D safety levels. Integration with DriveWorks was smoother than previous platforms. Documentation could be more comprehensive for edge cases, hence 4 stars.",
+    "timestamp": "2025-12-20T11:00:00Z",
+    "approved": true
+  },
+  {
+    "id": "seed-004",
+    "name": "Priya Sharma",
+    "role": "ML Infrastructure Lead, Anthropic",
+    "product": "DGX H200",
+    "rating": 5,
+    "comment": "Switched our entire training cluster to DGX H200. The HBM3e memory bandwidth eliminates the memory wall that was holding back our 70B+ parameter models. The NIM microservices make inference deployment actually pleasant. Exceptional hardware.",
+    "timestamp": "2026-01-08T08:45:00Z",
+    "approved": true
+  },
+  {
+    "id": "seed-005",
+    "name": "Alex Chen",
+    "role": "Competitive Gamer & Streamer",
+    "product": "GeForce RTX 5090",
+    "rating": 5,
+    "comment": "I stream at 4K60 while gaming at 4K144 — and my CPU barely flinches. DLSS 4 Multi Frame Generation is witchcraft. Valorant at 500+ FPS with NVIDIA Reflex Ultra is genuinely unfair. Best GPU money can buy, period.",
+    "timestamp": "2026-02-14T20:30:00Z",
+    "approved": true
+  }
+]

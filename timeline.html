@@ -1,0 +1,1837 @@
+<!DOCTYPE html>
+<!--
+  timeline.html — NVIDIA Corporation Company Profile
+  Page: Company History & Timeline
+  ──────────────────────────────────────────────────────────────────────
+  Sections:
+    1. Navigation (sticky, shared across all pages)
+    2. Page Hero — circuit-bg, badge, H1, subtitle
+    3. Intro Quote Block — Jensen Huang CEO quote card
+    4. Milestone Timeline Table — PRIMARY TABLE (assignment requirement)
+         Semantic HTML: <caption>, <thead>, <tbody>, <tfoot>
+         15+ milestone rows spanning 1993–2026
+         Highlighted key years (1999, 2006, 2020, 2024)
+    5. GPU Architecture Generations Table — second table, 10 rows
+    6. Visual Timeline Strip — horizontal scroll, decade markers, event dots
+    7. Revenue Growth Bar Chart — pure CSS, IntersectionObserver animation
+    8. Footer (shared across all pages)
+  ──────────────────────────────────────────────────────────────────────
+  Author:   NVIDIA Company Profile Project
+  Design:   NVIDIA Black & Green GPU Aesthetic
+  Year:     2026
+-->
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <!-- ── SEO Meta Tags ── -->
+  <meta name="description" content="NVIDIA Corporation Company Timeline — 30 years of computing history from a Denny's startup to the most valuable semiconductor company on Earth. Milestones, GPU architectures, and revenue growth." />
+  <meta name="keywords" content="NVIDIA timeline, GPU history, NVIDIA milestones, Jensen Huang, CUDA, GeForce, Blackwell, Hopper, AI GPU, semiconductor history" />
+  <meta name="author" content="NVIDIA Corporation" />
+  <meta name="robots" content="index, follow" />
+
+  <!-- ── Open Graph / Social ── -->
+  <meta property="og:title" content="NVIDIA — 30 Years of Computing History" />
+  <meta property="og:description" content="From a Denny's booth in 1993 to the engine of the AI era. Explore NVIDIA's full company timeline." />
+  <meta property="og:type" content="website" />
+  <meta property="og:image" content="assets/images/og-timeline.jpg" />
+
+  <title>Company Timeline — NVIDIA Corporation</title>
+
+  <!-- ── Favicon (SVG emoji fallback) ── -->
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⬛</text></svg>" />
+
+  <!-- ── Main Stylesheet (shared design tokens, components, layout) ── -->
+  <link rel="stylesheet" href="css/style.css" />
+
+  <!-- ══════════════════════════════════════════════════════════════════
+       PAGE-SPECIFIC STYLES
+       All styles below are scoped to this page and do not affect others.
+  ══════════════════════════════════════════════════════════════════════ -->
+  <style>
+
+    /* ─────────────────────────────────────────────────────────────────
+       SECTION: PAGE HERO
+       Full-width intro section with circuit grid and centered text
+    ───────────────────────────────────────────────────────────────── */
+    .page-hero {
+      position: relative;
+      padding-top: calc(var(--nav-height) + var(--space-3xl));
+      padding-bottom: var(--space-3xl);
+      text-align: center;
+      overflow: hidden;
+      background: var(--clr-bg);
+    }
+
+    /* Subtle green radial glow behind the hero text */
+    .page-hero::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 50%;
+      transform: translateX(-50%);
+      width: 900px;
+      height: 500px;
+      background: radial-gradient(ellipse 70% 60% at 50% 30%,
+        rgba(118,185,0,0.08) 0%,
+        transparent 70%);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    /* All hero content sits above the circuit-bg */
+    .page-hero > *:not(.circuit-bg) {
+      position: relative;
+      z-index: 1;
+    }
+
+    .page-hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      padding: 0.3rem 1rem;
+      border: 1px solid var(--clr-green);
+      font-family: var(--font-mono);
+      font-size: var(--fs-xs);
+      color: var(--clr-green);
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      margin-bottom: var(--space-xl);
+      box-shadow: var(--glow-sm);
+    }
+
+    .page-hero h1 {
+      font-family: var(--font-display);
+      font-size: clamp(2.5rem, 7vw, 5.5rem);
+      font-weight: 700;
+      line-height: 1.05;
+      text-transform: uppercase;
+      letter-spacing: -0.01em;
+      margin-bottom: var(--space-lg);
+      color: var(--clr-white);
+    }
+
+    .page-hero .hero-sub {
+      font-size: var(--fs-lg);
+      color: var(--clr-text-muted);
+      max-width: 560px;
+      margin-inline: auto;
+      line-height: 1.75;
+    }
+
+    /* Decorative scan-line underline below hero */
+    .hero-divider {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-md);
+      margin-top: var(--space-2xl);
+    }
+
+    .hero-divider-line {
+      height: 1px;
+      width: 120px;
+      background: linear-gradient(to right, transparent, var(--clr-green), transparent);
+    }
+
+    .hero-divider-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--clr-green);
+      box-shadow: var(--glow-sm);
+      animation: heroDotPulse 2s ease-in-out infinite;
+    }
+
+    @keyframes heroDotPulse {
+      0%, 100% { transform: scale(1); opacity: 1; }
+      50%       { transform: scale(1.6); opacity: 0.6; }
+    }
+
+
+    /* ─────────────────────────────────────────────────────────────────
+       SECTION: INTRO QUOTE BLOCK
+       Full-width dark card with green left-border, italic quote text
+    ───────────────────────────────────────────────────────────────── */
+    .quote-section {
+      padding-block: var(--space-2xl);
+      background: var(--clr-surface);
+      border-top: 1px solid var(--clr-border);
+      border-bottom: 1px solid var(--clr-border);
+    }
+
+    /* The quote card: full container width, bordered left with green */
+    .quote-card {
+      background: rgba(118,185,0,0.03);
+      border: 1px solid var(--clr-border);
+      border-left: 3px solid var(--clr-green);
+      border-radius: 0 var(--radius-md) var(--radius-md) 0;
+      padding: var(--space-2xl) var(--space-3xl);
+      position: relative;
+      overflow: hidden;
+    }
+
+    /* Large decorative quotation mark in the background */
+    .quote-card::before {
+      content: '\201C';          /* left double quotation mark */
+      position: absolute;
+      top: -0.2em;
+      left: 0.2em;
+      font-family: var(--font-display);
+      font-size: 14rem;
+      color: var(--clr-green);
+      opacity: 0.04;
+      line-height: 1;
+      pointer-events: none;
+      user-select: none;
+    }
+
+    /* Green glow accent top-right */
+    .quote-card::after {
+      content: '';
+      position: absolute;
+      top: 0; right: 0;
+      width: 200px; height: 200px;
+      background: radial-gradient(circle, rgba(118,185,0,0.06) 0%, transparent 70%);
+      pointer-events: none;
+    }
+
+    .quote-text {
+      font-family: var(--font-display);
+      font-size: clamp(1.3rem, 2.5vw, 1.8rem);
+      font-weight: 500;
+      font-style: italic;
+      color: var(--clr-white);
+      line-height: 1.5;
+      position: relative;
+      z-index: 1;
+      margin-bottom: var(--space-lg);
+    }
+
+    /* Green decorative dash before the quote text */
+    .quote-text::before {
+      content: '> ';
+      color: var(--clr-green);
+      font-style: normal;
+      font-family: var(--font-mono);
+    }
+
+    .quote-attribution {
+      font-family: var(--font-mono);
+      font-size: var(--fs-sm);
+      color: var(--clr-green);
+      letter-spacing: 0.08em;
+      position: relative;
+      z-index: 1;
+    }
+
+
+    /* ─────────────────────────────────────────────────────────────────
+       SECTION: TABLE STYLES (shared by both tables)
+       Dark themed with green header, alternating rows, hover highlight
+    ───────────────────────────────────────────────────────────────── */
+
+    /* Wrapper provides horizontal scroll on small screens */
+    .table-wrapper {
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      border: 1px solid var(--clr-border);
+      border-radius: var(--radius-md);
+      /* Custom scrollbar styling */
+      scrollbar-width: thin;
+      scrollbar-color: var(--clr-green) transparent;
+    }
+
+    .table-wrapper::-webkit-scrollbar {
+      height: 4px;
+    }
+
+    .table-wrapper::-webkit-scrollbar-track {
+      background: transparent;
+    }
+
+    .table-wrapper::-webkit-scrollbar-thumb {
+      background: var(--clr-green);
+      border-radius: 2px;
+    }
+
+    /* Base table: no default borders, collapse cell spacing */
+    .data-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: var(--fs-sm);
+      /* Minimum width ensures content readable on scroll */
+      min-width: 800px;
+    }
+
+    /* Table caption: displayed above table, styled as section label */
+    .data-table caption {
+      caption-side: top;
+      text-align: left;
+      font-family: var(--font-mono);
+      font-size: var(--fs-xs);
+      color: var(--clr-text-muted);
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      padding: var(--space-md) var(--space-md) var(--space-sm);
+      border-bottom: 1px solid var(--clr-border);
+    }
+
+    /* Caption accent indicator */
+    .data-table caption::before {
+      content: '▸ ';
+      color: var(--clr-green);
+    }
+
+    /* ── THEAD: green-tinted header row ── */
+    .data-table thead tr {
+      background: rgba(118, 185, 0, 0.10);
+      border-bottom: 2px solid var(--clr-green);
+    }
+
+    .data-table th {
+      padding: 1rem 1.1rem;
+      text-align: left;
+      font-family: var(--font-mono);
+      font-size: var(--fs-xs);
+      font-weight: 400;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--clr-green);
+      white-space: nowrap;
+      /* Sticky header so column labels stay visible on vertical scroll */
+      position: sticky;
+      top: 0;
+      z-index: 2;
+      background: rgba(10, 10, 10, 0.97);
+      border-bottom: 2px solid var(--clr-green);
+      box-shadow: 0 1px 0 rgba(118,185,0,0.2);
+    }
+
+    /* FIRST COLUMN header: extra left spacing to visually separate */
+    .data-table th:first-child {
+      padding-left: var(--space-lg);
+    }
+
+    /* ── TBODY: alternating rows and hover state ── */
+    .data-table tbody tr {
+      border-bottom: 1px solid rgba(118, 185, 0, 0.07);
+      transition: background var(--t-fast);
+    }
+
+    /* Even rows get a very subtle green tint */
+    .data-table tbody tr:nth-child(even) {
+      background: rgba(118, 185, 0, 0.03);
+    }
+
+    /* Hover: brighter green overlay across entire row */
+    .data-table tbody tr:hover {
+      background: rgba(118, 185, 0, 0.08);
+    }
+
+    .data-table td {
+      padding: 0.85rem 1.1rem;
+      color: var(--clr-text);
+      vertical-align: top;
+      line-height: 1.55;
+    }
+
+    .data-table td:first-child {
+      padding-left: var(--space-lg);
+    }
+
+    /* Year column: monospaced, green-accented */
+    .data-table td.col-year {
+      font-family: var(--font-mono);
+      font-size: var(--fs-base);
+      color: var(--clr-green);
+      font-weight: 400;
+      white-space: nowrap;
+    }
+
+    /* Product/GPU column: slightly muted mono */
+    .data-table td.col-product {
+      font-family: var(--font-mono);
+      font-size: var(--fs-xs);
+      color: var(--clr-text-muted);
+      white-space: nowrap;
+    }
+
+    /* Architecture tag pill */
+    .arch-tag {
+      display: inline-block;
+      padding: 0.15rem 0.6rem;
+      border: 1px solid rgba(118,185,0,0.25);
+      border-radius: 2px;
+      font-family: var(--font-mono);
+      font-size: 0.65rem;
+      color: var(--clr-green);
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      white-space: nowrap;
+      background: rgba(118,185,0,0.04);
+    }
+
+    /* Em dash placeholder for empty cells */
+    .dash {
+      color: var(--clr-text-dim);
+      font-family: var(--font-mono);
+    }
+
+    /* ── HIGHLIGHT ROW: key milestone years ── */
+    /* Left-border brightened to solid green, slightly brighter bg */
+    .highlight-row {
+      position: relative;
+    }
+
+    .highlight-row td:first-child {
+      border-left: 2px solid var(--clr-green);
+      box-shadow: inset 3px 0 12px rgba(118,185,0,0.08);
+    }
+
+    /* Glow text on the year cell of a highlight row */
+    .highlight-row td.col-year {
+      color: var(--clr-green-bright);
+      text-shadow: 0 0 14px rgba(118,185,0,0.6);
+    }
+
+    /* ── TFOOT: source attribution ── */
+    .data-table tfoot tr {
+      border-top: 1px solid var(--clr-border);
+      background: rgba(118,185,0,0.02);
+    }
+
+    .data-table tfoot td {
+      padding: 0.75rem var(--space-lg);
+      font-style: italic;
+      font-size: var(--fs-xs);
+      color: var(--clr-text-muted);
+      font-family: var(--font-mono);
+      letter-spacing: 0.04em;
+    }
+
+    /* ── Section wrapper shared by both tables ── */
+    .tables-section {
+      padding-block: var(--space-section);
+      background: var(--clr-bg);
+    }
+
+    /* Spacing between the two tables */
+    .table-block + .table-block {
+      margin-top: var(--space-3xl);
+    }
+
+
+    /* ─────────────────────────────────────────────────────────────────
+       SECTION: VISUAL TIMELINE STRIP
+       Horizontal scrollable decade-based timeline with event dots
+    ───────────────────────────────────────────────────────────────── */
+    .visual-timeline-section {
+      padding-block: var(--space-section);
+      background: var(--clr-surface);
+      border-top: 1px solid var(--clr-border);
+      border-bottom: 1px solid var(--clr-border);
+      overflow: hidden;
+    }
+
+    /* Outer scrollable container */
+    .vtl-scroll-container {
+      overflow-x: auto;
+      overflow-y: visible;
+      -webkit-overflow-scrolling: touch;
+      padding-bottom: var(--space-xl);
+      scrollbar-width: thin;
+      scrollbar-color: var(--clr-green) transparent;
+    }
+
+    .vtl-scroll-container::-webkit-scrollbar {
+      height: 4px;
+    }
+
+    .vtl-scroll-container::-webkit-scrollbar-thumb {
+      background: var(--clr-green);
+      border-radius: 2px;
+    }
+
+    /* Inner flex row — wide enough to contain all decades side by side */
+    .vtl-track {
+      display: flex;
+      align-items: flex-start;
+      min-width: 1400px;
+      padding: 0 var(--space-xl);
+      gap: 0;
+      position: relative;
+    }
+
+    /* Horizontal spine line */
+    .vtl-track::before {
+      content: '';
+      position: absolute;
+      top: 72px;                /* aligns with center of dots */
+      left: var(--space-xl);
+      right: var(--space-xl);
+      height: 1px;
+      background: linear-gradient(to right,
+        transparent,
+        var(--clr-green) 5%,
+        var(--clr-green) 95%,
+        transparent);
+      box-shadow: 0 0 8px rgba(118,185,0,0.3);
+    }
+
+    /* Each decade block takes equal space */
+    .vtl-decade {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      padding-right: var(--space-xl);
+      position: relative;
+    }
+
+    /* Decade label (e.g. "1990s") */
+    .vtl-decade-label {
+      font-family: var(--font-display);
+      font-size: var(--fs-3xl);
+      font-weight: 700;
+      color: rgba(118,185,0,0.08);
+      letter-spacing: 0.05em;
+      line-height: 1;
+      margin-bottom: var(--space-sm);
+      user-select: none;
+      pointer-events: none;
+      /* Sits slightly behind the events */
+      z-index: 0;
+    }
+
+    /* Events within a decade */
+    .vtl-events {
+      display: flex;
+      flex-direction: column;
+      gap: 0;
+      width: 100%;
+      margin-top: 0;
+    }
+
+    /* Each individual event on the timeline */
+    .vtl-event {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      padding-top: var(--space-xl);    /* push below the spine line */
+      position: relative;
+      width: 100%;
+    }
+
+    /* Even events flip to appear above the spine (staggered reading) */
+    .vtl-event:nth-child(even) {
+      padding-top: 0;
+      padding-bottom: var(--space-xl);
+      flex-direction: column-reverse;
+    }
+
+    /* Dot on the spine */
+    .vtl-dot {
+      position: absolute;
+      top: -8px;          /* centers on the spine line at 72px */
+      left: 0;
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      background: var(--clr-green);
+      border: 2px solid var(--clr-bg);
+      box-shadow: 0 0 10px rgba(118,185,0,0.7), 0 0 20px rgba(118,185,0,0.3);
+      z-index: 2;
+      cursor: pointer;
+      transition: transform var(--t-fast), box-shadow var(--t-fast);
+    }
+
+    .vtl-event:hover .vtl-dot {
+      transform: scale(1.4);
+      box-shadow: 0 0 18px rgba(118,185,0,0.9), 0 0 36px rgba(118,185,0,0.4);
+    }
+
+    /* Key milestone dot: slightly larger, uses the bright green */
+    .vtl-dot.vtl-dot-key {
+      width: 18px;
+      height: 18px;
+      top: -10px;
+      background: var(--clr-green-bright);
+    }
+
+    /* Connector line from dot down to label */
+    .vtl-connector {
+      width: 1px;
+      height: 18px;
+      background: linear-gradient(to bottom, var(--clr-green), rgba(118,185,0,0.1));
+      margin-left: 6px;   /* center under dot */
+    }
+
+    .vtl-event:nth-child(even) .vtl-connector {
+      background: linear-gradient(to top, var(--clr-green), rgba(118,185,0,0.1));
+    }
+
+    /* Event label card */
+    .vtl-label {
+      background: var(--clr-surface-2);
+      border: 1px solid var(--clr-border);
+      border-radius: var(--radius-sm);
+      padding: 0.5rem 0.75rem;
+      max-width: 140px;
+      transition: border-color var(--t-base);
+    }
+
+    .vtl-event:hover .vtl-label {
+      border-color: var(--clr-border-bright);
+    }
+
+    .vtl-label-year {
+      font-family: var(--font-mono);
+      font-size: 0.65rem;
+      color: var(--clr-green);
+      letter-spacing: 0.1em;
+      display: block;
+      margin-bottom: 2px;
+    }
+
+    .vtl-label-name {
+      font-family: var(--font-display);
+      font-size: var(--fs-sm);
+      color: var(--clr-text);
+      font-weight: 600;
+      line-height: 1.3;
+    }
+
+
+    /* ─────────────────────────────────────────────────────────────────
+       SECTION: REVENUE GROWTH BAR CHART (pure CSS, no library)
+       Bars grow from height:0 to full height via IntersectionObserver
+       triggering a CSS class that enables the transition.
+    ───────────────────────────────────────────────────────────────── */
+    .revenue-section {
+      padding-block: var(--space-section);
+      background: var(--clr-bg);
+    }
+
+    /* Chart outer wrapper — provides the fixed-height coordinate space */
+    .bar-chart-outer {
+      position: relative;
+      padding-top: var(--space-2xl);
+    }
+
+    /* Y-axis grid lines (purely decorative, CSS-drawn) */
+    .bar-chart-grid {
+      position: absolute;
+      top: var(--space-2xl);
+      left: 0; right: 0;
+      bottom: 60px;          /* leave room for x-axis labels */
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      pointer-events: none;
+    }
+
+    .grid-line {
+      width: 100%;
+      height: 1px;
+      background: rgba(118,185,0,0.07);
+      position: relative;
+    }
+
+    /* Y-axis label on the left of each grid line */
+    .grid-line::before {
+      content: attr(data-label);
+      position: absolute;
+      left: 0;
+      top: -8px;
+      font-family: var(--font-mono);
+      font-size: 0.6rem;
+      color: var(--clr-text-dim);
+      letter-spacing: 0.05em;
+      white-space: nowrap;
+      transform: translateX(-100%) translateX(-8px);
+    }
+
+    /* The main bar container: flex row, bars grow from bottom */
+    .bar-container {
+      display: flex;
+      align-items: flex-end;
+      gap: 1.5rem;
+      height: 300px;
+      padding-left: 3rem;   /* room for Y-axis labels */
+      position: relative;
+    }
+
+    /* Individual bar */
+    .bar {
+      flex: 1;
+      /* Gradient: dark green at bottom, bright green at top */
+      background: linear-gradient(to top, var(--clr-green-dim), var(--clr-green));
+      border-radius: 2px 2px 0 0;
+      min-width: 40px;
+      position: relative;
+      /* START at zero height, grows on .animated class */
+      transform: scaleY(0);
+      transform-origin: bottom center;
+      transition: transform 0.9s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+      cursor: default;
+    }
+
+    /* When the section enters the viewport, bars grow to full size */
+    .bar.animated {
+      transform: scaleY(1);
+    }
+
+    /* Staggered animation delays for each bar */
+    .bar:nth-child(1) { transition-delay: 0.0s; }
+    .bar:nth-child(2) { transition-delay: 0.1s; }
+    .bar:nth-child(3) { transition-delay: 0.2s; }
+    .bar:nth-child(4) { transition-delay: 0.3s; }
+    .bar:nth-child(5) { transition-delay: 0.4s; }
+    .bar:nth-child(6) { transition-delay: 0.5s; }
+
+    /* Hover: slightly brighter bar */
+    .bar:hover {
+      background: linear-gradient(to top, var(--clr-green-dim), var(--clr-green-bright));
+    }
+
+    /* Value label floating above the bar */
+    .bar-value {
+      position: absolute;
+      bottom: calc(100% + 6px);
+      left: 50%;
+      transform: translateX(-50%);
+      font-family: var(--font-mono);
+      font-size: 0.65rem;
+      color: var(--clr-green);
+      white-space: nowrap;
+      letter-spacing: 0.04em;
+      opacity: 0;
+      transition: opacity 0.3s ease 0.9s;  /* fades in after bar grows */
+    }
+
+    .bar.animated .bar-value {
+      opacity: 1;
+    }
+
+    /* Green glow line at the top edge of the bar */
+    .bar::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 2px;
+      background: var(--clr-green-bright);
+      box-shadow: 0 0 8px var(--clr-green), 0 0 16px rgba(118,185,0,0.4);
+      border-radius: 2px 2px 0 0;
+    }
+
+    /* X-axis: year labels below each bar */
+    .bar-labels {
+      display: flex;
+      gap: 1.5rem;
+      padding-left: 3rem;
+      margin-top: 0.5rem;
+    }
+
+    .bar-label {
+      flex: 1;
+      text-align: center;
+      font-family: var(--font-mono);
+      font-size: 0.65rem;
+      color: var(--clr-text-muted);
+      letter-spacing: 0.08em;
+      min-width: 40px;
+    }
+
+    /* X-axis baseline */
+    .bar-baseline {
+      margin-left: 3rem;
+      height: 1px;
+      background: rgba(118,185,0,0.2);
+    }
+
+    /* Revenue chart legend / note */
+    .chart-note {
+      margin-top: var(--space-lg);
+      padding-left: 3rem;
+      font-family: var(--font-mono);
+      font-size: var(--fs-xs);
+      color: var(--clr-text-muted);
+      font-style: italic;
+    }
+
+
+    /* ─────────────────────────────────────────────────────────────────
+       RESPONSIVE OVERRIDES
+    ───────────────────────────────────────────────────────────────── */
+    @media (max-width: 768px) {
+      .quote-card {
+        padding: var(--space-xl) var(--space-lg);
+      }
+
+      .quote-text {
+        font-size: 1.1rem;
+      }
+
+      /* On mobile, make the bar chart scrollable */
+      .bar-chart-outer {
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+      }
+
+      .bar-container,
+      .bar-labels {
+        min-width: 420px;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .page-hero h1 {
+        font-size: 2.2rem;
+      }
+    }
+
+  </style>
+</head>
+<body>
+
+  <!-- ══════════════════════════════════════════════════════════════════
+       NAVIGATION
+       Sticky top navbar. Shared across all pages.
+       main.js handles: scrolled class, hamburger toggle, active link.
+  ══════════════════════════════════════════════════════════════════════ -->
+  <nav class="navbar" id="main-nav" aria-label="Main navigation">
+    <div class="nav-inner">
+
+      <!-- Logo -->
+      <a href="index.html" class="nav-logo" aria-label="NVIDIA — Return to Home">
+        <div class="nav-logo-eye" aria-hidden="true">
+          <!-- NVIDIA-style geometric eye / triangle logo SVG -->
+          <svg viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <polygon points="18,3 33,30 3,30" fill="none" stroke="#76b900" stroke-width="1.5"/>
+            <polygon points="18,11 27,27 9,27" fill="#76b900" opacity="0.25"/>
+            <circle cx="18" cy="22" r="3" fill="#76b900"/>
+          </svg>
+        </div>
+        <span class="nav-logo-text">NV<span>IDIA</span></span>
+      </a>
+
+      <!-- Desktop nav links -->
+      <ul class="nav-links" id="nav-links" role="list">
+        <li><a href="index.html"    id="nav-home"     >Home</a></li>
+        <li><a href="about.html"    id="nav-about"    >About &amp; Founders</a></li>
+        <li><a href="products.html" id="nav-products" >Products</a></li>
+        <li><a href="staff.html"    id="nav-staff"    >Staff</a></li>
+        <li><a href="timeline.html" id="nav-timeline" class="active">Timeline</a></li>
+        <li><a href="feedback.html" id="nav-feedback" class="nav-cta">Feedback</a></li>
+      </ul>
+
+      <!-- Hamburger for mobile -->
+      <button class="nav-hamburger" id="nav-hamburger"
+              aria-label="Toggle navigation menu"
+              aria-expanded="false"
+              aria-controls="nav-links">
+        <span></span><span></span><span></span>
+      </button>
+
+    </div>
+  </nav><!-- /nav#main-nav -->
+
+
+  <!-- ══════════════════════════════════════════════════════════════════
+       1. PAGE HERO
+       Circuit-bg grid backdrop, badge, main H1, and subtitle copy.
+  ══════════════════════════════════════════════════════════════════════ -->
+  <header class="page-hero" aria-labelledby="timeline-hero-heading">
+
+    <!-- Circuit grid background (decorative, hidden from screen readers) -->
+    <div class="circuit-bg" aria-hidden="true">
+      <div class="circuit-bg-fade"></div>
+    </div>
+
+    <!-- Badge label -->
+    <div class="page-hero-badge" aria-label="Section tag">// COMPANY HISTORY</div>
+
+    <!-- Main page heading -->
+    <h1 id="timeline-hero-heading">
+      30 YEARS OF<br>
+      <span class="text-gradient">COMPUTING HISTORY</span>
+    </h1>
+
+    <!-- Subtitle / teaser copy -->
+    <p class="hero-sub">
+      From a startup founded in a Denny's to the most valuable company on earth.
+    </p>
+
+    <!-- Decorative divider with pulsing dot -->
+    <div class="hero-divider" aria-hidden="true">
+      <div class="hero-divider-line"></div>
+      <div class="hero-divider-dot"></div>
+      <div class="hero-divider-line"></div>
+    </div>
+
+  </header><!-- /header.page-hero -->
+
+
+  <!-- ══════════════════════════════════════════════════════════════════
+       2. INTRO QUOTE BLOCK
+       Full-width dark card with Jensen Huang's defining statement.
+       Green left border, italic styled quote text.
+  ══════════════════════════════════════════════════════════════════════ -->
+  <section class="quote-section" aria-label="CEO quote">
+    <div class="container">
+      <!-- Quote card: full width, green left border -->
+      <blockquote class="quote-card reveal" id="jensen-quote-card">
+
+        <!-- The quote text itself -->
+        <p class="quote-text" id="jensen-quote-text">
+          We are the engine of the AI era. And our journey is just beginning.
+        </p>
+
+        <!-- Attribution line -->
+        <footer class="quote-attribution" id="jensen-quote-attribution">
+          &#8212;&#8212; Jensen Huang, CEO &amp; Co-Founder
+        </footer>
+
+      </blockquote>
+    </div>
+  </section><!-- /section.quote-section -->
+
+
+  <!-- ══════════════════════════════════════════════════════════════════
+       3 & 4. MILESTONE TIMELINE TABLE + GPU ARCHITECTURE TABLE
+       Both tables live inside one section to share padding.
+       Assignment requirement: semantic HTML tables with caption / tfoot.
+  ══════════════════════════════════════════════════════════════════════ -->
+  <section class="tables-section" aria-labelledby="milestone-table-heading">
+    <div class="container">
+
+      <!-- ─────────────────────────────────────
+           3. PRIMARY MILESTONE TIMELINE TABLE
+           id="timeline-table" per spec
+           ───────────────────────────────────── -->
+      <div class="table-block reveal">
+
+        <!-- Section label above the table -->
+        <div class="section-label" aria-hidden="true">Major Milestones</div>
+        <h2 class="section-title" id="milestone-table-heading">
+          Company <span class="text-gradient">Milestones</span>
+        </h2>
+        <p class="section-desc" style="margin-bottom: var(--space-2xl); color: var(--clr-text-muted);">
+          Every GPU generation, every breakthrough, and every market-defining moment
+          from NVIDIA's founding to the present day — presented in one authoritative table.
+        </p>
+
+        <!-- Table horizontal scroll wrapper -->
+        <div class="table-wrapper" role="region" aria-label="NVIDIA milestone timeline table" tabindex="0">
+
+          <!--
+            SEMANTIC TABLE: id="timeline-table" (assignment requirement)
+            Columns: YEAR | EVENT | GPU / PRODUCT | ARCHITECTURE | SIGNIFICANCE
+            Rows ordered chronologically 1993–2026, 16 milestone rows.
+            Key years (1999, 2006, 2020, 2024) have class="highlight-row".
+          -->
+          <table class="data-table" id="timeline-table" aria-describedby="tl-caption">
+
+            <!-- Caption: describes table content for accessibility and citation -->
+            <caption id="tl-caption">
+              NVIDIA Corporation &mdash; Major Milestones &amp; GPU Releases (1993&ndash;2026)
+            </caption>
+
+            <!-- Column headers -->
+            <thead>
+              <tr>
+                <th scope="col" id="col-year">Year</th>
+                <th scope="col" id="col-event">Event</th>
+                <th scope="col" id="col-gpu">GPU&nbsp;/&nbsp;Product</th>
+                <th scope="col" id="col-arch">Architecture</th>
+                <th scope="col" id="col-sig">Significance</th>
+              </tr>
+            </thead>
+
+            <!-- Timeline data rows -->
+            <tbody>
+
+              <!-- 1993: Company founded -->
+              <tr>
+                <td class="col-year" headers="col-year">1993</td>
+                <td headers="col-event"><strong>Company Founded</strong></td>
+                <td class="col-product dash" headers="col-gpu">&mdash;</td>
+                <td headers="col-arch"><span class="dash">&mdash;</span></td>
+                <td headers="col-sig">Jensen Huang, Chris Malachowsky, and Curtis Priem found NVIDIA Corporation in Santa Clara, CA — famously over a meeting at Denny's.</td>
+              </tr>
+
+              <!-- 1995: NV1 -->
+              <tr>
+                <td class="col-year" headers="col-year">1995</td>
+                <td headers="col-event"><strong>NV1 GPU Released</strong></td>
+                <td class="col-product" headers="col-gpu">NV1</td>
+                <td headers="col-arch"><span class="arch-tag">NV1</span></td>
+                <td headers="col-sig">NVIDIA's first commercial product. Featured quadratic texturing and integrated audio. Unique design that ultimately did not align with industry standards but proved the team's engineering capability.</td>
+              </tr>
+
+              <!-- 1997: RIVA 128 -->
+              <tr>
+                <td class="col-year" headers="col-year">1997</td>
+                <td headers="col-event"><strong>RIVA 128 Launches</strong></td>
+                <td class="col-product" headers="col-gpu">RIVA 128</td>
+                <td headers="col-arch"><span class="arch-tag">NV3</span></td>
+                <td headers="col-sig">First NVIDIA product to achieve mainstream success. Sold one million units in four months. Saved the company from financial collapse and established NVIDIA as a credible GPU maker.</td>
+              </tr>
+
+              <!-- 1999: GeForce 256 — KEY YEAR (highlight-row) -->
+              <tr class="highlight-row">
+                <td class="col-year" headers="col-year">1999</td>
+                <td headers="col-event"><strong>GeForce 256 Released</strong></td>
+                <td class="col-product" headers="col-gpu">GeForce&nbsp;256</td>
+                <td headers="col-arch"><span class="arch-tag">NV10</span></td>
+                <td headers="col-sig">Coined the term "GPU" (Graphics Processing Unit). World's first GPU to perform hardware transform &amp; lighting (T&amp;L), freeing CPUs from geometry calculations and launching the modern GPU era. NVIDIA also IPOs on Nasdaq this year.</td>
+              </tr>
+
+              <!-- 2001: Xbox Partnership -->
+              <tr>
+                <td class="col-year" headers="col-year">2001</td>
+                <td headers="col-event"><strong>Xbox Partnership</strong></td>
+                <td class="col-product" headers="col-gpu">Xbox&nbsp;GPU</td>
+                <td headers="col-arch"><span class="arch-tag">NV2A</span></td>
+                <td headers="col-sig">Microsoft selects NVIDIA to design and supply the GPU for the original Xbox gaming console. Marks NVIDIA's entry into the console market and validates its GPU designs for real-time gaming applications at scale.</td>
+              </tr>
+
+              <!-- 2006: CUDA — KEY YEAR (highlight-row) -->
+              <tr class="highlight-row">
+                <td class="col-year" headers="col-year">2006</td>
+                <td headers="col-event"><strong>CUDA Launched</strong></td>
+                <td class="col-product" headers="col-gpu">Tesla&nbsp;C870</td>
+                <td headers="col-arch"><span class="arch-tag">G80</span></td>
+                <td headers="col-sig">CUDA (Compute Unified Device Architecture) is released, transforming GPUs from graphics chips into general-purpose parallel computing engines. Scientists, researchers, and engineers can now program GPUs in C. Foundational moment that makes everything from AI to scientific simulation possible on NVIDIA hardware.</td>
+              </tr>
+
+              <!-- 2008: Tesla Architecture -->
+              <tr>
+                <td class="col-year" headers="col-year">2008</td>
+                <td headers="col-event"><strong>Tesla Architecture</strong></td>
+                <td class="col-product" headers="col-gpu">Tesla</td>
+                <td headers="col-arch"><span class="arch-tag">Tesla</span></td>
+                <td headers="col-sig">First GPU microarchitecture purpose-built for HPC (High-Performance Computing). Introduced a unified shader architecture. Named after inventor Nikola Tesla — establishes NVIDIA's data-center compute product line.</td>
+              </tr>
+
+              <!-- 2010: Fermi -->
+              <tr>
+                <td class="col-year" headers="col-year">2010</td>
+                <td headers="col-event"><strong>Fermi Architecture</strong></td>
+                <td class="col-product" headers="col-gpu">GTX&nbsp;480</td>
+                <td headers="col-arch"><span class="arch-tag">Fermi</span></td>
+                <td headers="col-sig">Introduced ECC (error-correcting code) memory support, double-precision floating-point performance, and a cache hierarchy. The architecture makes NVIDIA GPUs suitable for serious scientific and financial computing at professional accuracy levels.</td>
+              </tr>
+
+              <!-- 2012: Deep Learning Breakthrough -->
+              <tr>
+                <td class="col-year" headers="col-year">2012</td>
+                <td headers="col-event"><strong>Deep Learning Breakthrough</strong></td>
+                <td class="col-product" headers="col-gpu">GTX&nbsp;580</td>
+                <td headers="col-arch"><span class="arch-tag">Fermi</span></td>
+                <td headers="col-sig">AlexNet, trained on two NVIDIA GTX 580 GPUs by Hinton et al., wins the ImageNet Large Scale Visual Recognition Challenge by a massive margin. This moment launches the modern deep learning revolution and makes NVIDIA indispensable to AI research.</td>
+              </tr>
+
+              <!-- 2016: Pascal & DGX-1 -->
+              <tr>
+                <td class="col-year" headers="col-year">2016</td>
+                <td headers="col-event"><strong>Pascal &amp; DGX-1</strong></td>
+                <td class="col-product" headers="col-gpu">GTX&nbsp;1080&nbsp;/&nbsp;DGX-1</td>
+                <td headers="col-arch"><span class="arch-tag">Pascal</span></td>
+                <td headers="col-sig">Pascal architecture delivers a generational leap in performance-per-watt. Simultaneously, NVIDIA ships the DGX-1 — the world's first AI supercomputer in a box — to OpenAI. Jensen Huang personally delivers it. Marks the beginning of NVIDIA's AI infrastructure business.</td>
+              </tr>
+
+              <!-- 2018: Turing & RTX -->
+              <tr>
+                <td class="col-year" headers="col-year">2018</td>
+                <td headers="col-event"><strong>Turing &amp; RTX Ray Tracing</strong></td>
+                <td class="col-product" headers="col-gpu">RTX&nbsp;2080</td>
+                <td headers="col-arch"><span class="arch-tag">Turing</span></td>
+                <td headers="col-sig">Turing introduces dedicated RT Cores for real-time hardware ray tracing, and Tensor Cores for deep learning inference. Brings cinematic-quality rendering to consumer gaming for the first time. RTX becomes a brand synonymous with AI-accelerated graphics.</td>
+              </tr>
+
+              <!-- 2020: Ampere — KEY YEAR (highlight-row) -->
+              <tr class="highlight-row">
+                <td class="col-year" headers="col-year">2020</td>
+                <td headers="col-event"><strong>Ampere Architecture</strong></td>
+                <td class="col-product" headers="col-gpu">RTX&nbsp;3090&nbsp;/&nbsp;A100</td>
+                <td headers="col-arch"><span class="arch-tag">Ampere</span></td>
+                <td headers="col-sig">Ampere ships across gaming (RTX 30 series) and data center (A100). The A100 is the largest GPU ever manufactured at launch (54 billion transistors on TSMC 7nm). Third-generation Tensor Cores deliver 20× AI throughput over Volta. Becomes the default training GPU for large language models.</td>
+              </tr>
+
+              <!-- 2022: Hopper H100 -->
+              <tr>
+                <td class="col-year" headers="col-year">2022</td>
+                <td headers="col-event"><strong>Hopper H100 Unveiled</strong></td>
+                <td class="col-product" headers="col-gpu">H100&nbsp;SXM5</td>
+                <td headers="col-arch"><span class="arch-tag">Hopper</span></td>
+                <td headers="col-sig">Purpose-built for LLM (large language model) training. Introduces the Transformer Engine, enabling FP8 precision for unprecedented throughput on GPT-class models. 4nm TSMC process. 80 billion transistors. NVLink 4.0 enables 900 GB/s GPU-to-GPU bandwidth in DGX H100 clusters.</td>
+              </tr>
+
+              <!-- 2023: AI Boom -->
+              <tr>
+                <td class="col-year" headers="col-year">2023</td>
+                <td headers="col-event"><strong>AI Boom Peaks</strong></td>
+                <td class="col-product" headers="col-gpu">H100</td>
+                <td headers="col-arch"><span class="arch-tag">Hopper</span></td>
+                <td headers="col-sig">Following ChatGPT's global viral moment, every major tech company races to acquire NVIDIA H100s. NVIDIA quarterly revenue triples year-over-year. The company crosses the $1 trillion market cap threshold — the first semiconductor company in history to do so.</td>
+              </tr>
+
+              <!-- 2024: Blackwell — KEY YEAR (highlight-row) -->
+              <tr class="highlight-row">
+                <td class="col-year" headers="col-year">2024</td>
+                <td headers="col-event"><strong>Blackwell Architecture</strong></td>
+                <td class="col-product" headers="col-gpu">B200&nbsp;/&nbsp;GB200</td>
+                <td headers="col-arch"><span class="arch-tag">Blackwell</span></td>
+                <td headers="col-sig">Blackwell delivers up to 30× inference performance over H100 for large language models. The GB200 NVL72 rack system combines 72 GPUs into a single 1.4 exaFLOP AI supercomputer. Named after statistician David Blackwell. Demand vastly exceeds supply; Jensen Huang calls it "the most successful product launch in NVIDIA's history."</td>
+              </tr>
+
+              <!-- 2025: Rubin Announced -->
+              <tr>
+                <td class="col-year" headers="col-year">2025</td>
+                <td headers="col-event"><strong>Rubin Architecture Announced</strong></td>
+                <td class="col-product" headers="col-gpu">Rubin&nbsp;R100</td>
+                <td headers="col-arch"><span class="arch-tag">Rubin</span></td>
+                <td headers="col-sig">NVIDIA unveils the next-generation Rubin GPU architecture at GTC 2025. Planned for production in 2026. Named after mathematician Walter Rubin. Will feature NVIDIA's next-generation NVLink 6 interconnect and HBM4 memory. Continues NVIDIA's one-year GPU release cadence.</td>
+              </tr>
+
+              <!-- 2026: $3.3T Valuation -->
+              <tr>
+                <td class="col-year" headers="col-year">2026</td>
+                <td headers="col-event"><strong>$3.3 Trillion Valuation</strong></td>
+                <td class="col-product dash" headers="col-gpu">&mdash;</td>
+                <td headers="col-arch"><span class="dash">&mdash;</span></td>
+                <td headers="col-sig">NVIDIA becomes the most valuable semiconductor company in history with a market capitalization exceeding $3.3 trillion. Surpasses Apple and Microsoft at peak to become the world's most valuable company. Fiscal year revenue exceeds $130 billion annually.</td>
+              </tr>
+
+            </tbody>
+
+            <!-- Footer: source attribution -->
+            <tfoot>
+              <tr>
+                <td colspan="5" id="tl-sources">
+                  &#9432;&nbsp; Sources: NVIDIA Investor Relations, official press releases, GTC keynote transcripts, and published third-party benchmarks.
+                  All performance figures refer to peak theoretical or published specifications at time of announcement.
+                </td>
+              </tr>
+            </tfoot>
+
+          </table><!-- /#timeline-table -->
+        </div><!-- /.table-wrapper -->
+      </div><!-- /.table-block (primary) -->
+
+
+      <!-- ─────────────────────────────────────
+           4. GPU ARCHITECTURE EVOLUTION TABLE
+           Section: "GPU Architecture Generations"
+           ───────────────────────────────────── -->
+      <div class="table-block reveal reveal-delay-1" style="margin-top: var(--space-3xl);">
+
+        <!-- Section label -->
+        <div class="section-label" aria-hidden="true">Architecture Evolution</div>
+        <h2 class="section-title" id="arch-table-heading">
+          GPU Architecture <span class="text-gradient">Generations</span>
+        </h2>
+        <p class="section-desc" style="margin-bottom: var(--space-2xl); color: var(--clr-text-muted);">
+          A decade-by-decade look at the microarchitectures that transformed gaming,
+          science, and artificial intelligence.
+        </p>
+
+        <!-- Horizontal scroll wrapper -->
+        <div class="table-wrapper" role="region" aria-label="GPU architecture generations table" tabindex="0">
+
+          <!--
+            SEMANTIC TABLE: GPU Architecture Generations
+            Columns: Architecture | Year | Process Node | Max GPU Die | Key Innovation
+            10 rows spanning Tesla (2008) through Blackwell (2024)
+          -->
+          <table class="data-table" id="architecture-table" aria-describedby="arch-caption">
+
+            <caption id="arch-caption">
+              NVIDIA GPU Microarchitecture Generations (2008&ndash;2024) &mdash; Process Nodes &amp; Key Innovations
+            </caption>
+
+            <thead>
+              <tr>
+                <th scope="col">Architecture</th>
+                <th scope="col">Year</th>
+                <th scope="col">Process&nbsp;Node</th>
+                <th scope="col">Flagship&nbsp;Die</th>
+                <th scope="col">Key&nbsp;Innovation</th>
+              </tr>
+            </thead>
+
+            <tbody>
+
+              <tr>
+                <td><strong><span class="arch-tag">Tesla</span></strong></td>
+                <td class="col-year">2008</td>
+                <td class="col-product">65&nbsp;nm</td>
+                <td class="col-product">GT200</td>
+                <td>First unified shader architecture for general-purpose GPU computing (GPGPU). Enabled CUDA to reach its potential.</td>
+              </tr>
+
+              <tr>
+                <td><strong><span class="arch-tag">Fermi</span></strong></td>
+                <td class="col-year">2010</td>
+                <td class="col-product">40&nbsp;nm</td>
+                <td class="col-product">GF100</td>
+                <td>ECC memory support, L1/L2 cache hierarchy, and true double-precision floating point. First GPU to feel truly "scientific-grade."</td>
+              </tr>
+
+              <tr>
+                <td><strong><span class="arch-tag">Kepler</span></strong></td>
+                <td class="col-year">2012</td>
+                <td class="col-product">28&nbsp;nm</td>
+                <td class="col-product">GK110</td>
+                <td>Massive efficiency improvement over Fermi. Dynamic Parallelism allows the GPU to spawn its own compute tasks. Used in Titan supercomputers.</td>
+              </tr>
+
+              <tr>
+                <td><strong><span class="arch-tag">Maxwell</span></strong></td>
+                <td class="col-year">2014</td>
+                <td class="col-product">28&nbsp;nm</td>
+                <td class="col-product">GM200</td>
+                <td>Revolutionary performance-per-watt on the same 28nm node via redesigned SM (Streaming Multiprocessor) layout. Multi-Projection for VR.</td>
+              </tr>
+
+              <tr>
+                <td><strong><span class="arch-tag">Pascal</span></strong></td>
+                <td class="col-year">2016</td>
+                <td class="col-product">16&nbsp;nm</td>
+                <td class="col-product">GP100</td>
+                <td>HBM2 memory, NVLink GPU interconnect, Unified Memory with page migration. First architecture to ship in a consumer GPU and an AI supercomputer simultaneously.</td>
+              </tr>
+
+              <tr>
+                <td><strong><span class="arch-tag">Volta</span></strong></td>
+                <td class="col-year">2017</td>
+                <td class="col-product">12&nbsp;nm</td>
+                <td class="col-product">GV100</td>
+                <td>First-generation Tensor Cores enable mixed-precision matrix math at unprecedented scale. Tensor Core delivers 125 TFLOPS peak for deep learning inference. Powers Summit, the world's fastest supercomputer at launch.</td>
+              </tr>
+
+              <tr>
+                <td><strong><span class="arch-tag">Turing</span></strong></td>
+                <td class="col-year">2018</td>
+                <td class="col-product">12&nbsp;nm</td>
+                <td class="col-product">TU102</td>
+                <td>Dedicated RT Cores for real-time ray tracing. Second-generation Tensor Cores. DLSS (Deep Learning Super Sampling) debuts, using AI to upscale lower-resolution frames at high quality.</td>
+              </tr>
+
+              <tr>
+                <td><strong><span class="arch-tag">Ampere</span></strong></td>
+                <td class="col-year">2020</td>
+                <td class="col-product">7&nbsp;nm</td>
+                <td class="col-product">GA102</td>
+                <td>Third-generation Tensor Cores with TF32 format. Structural sparsity doubles effective throughput for pruned neural nets. A100 becomes the default AI training GPU globally for three years.</td>
+              </tr>
+
+              <tr>
+                <td><strong><span class="arch-tag">Hopper</span></strong></td>
+                <td class="col-year">2022</td>
+                <td class="col-product">4&nbsp;nm</td>
+                <td class="col-product">GH100</td>
+                <td>Transformer Engine with FP8 precision. NVLink 4.0 at 900 GB/s GPU-to-GPU. Confidential Computing for secure AI workloads. Becomes the backbone of every major LLM training cluster worldwide.</td>
+              </tr>
+
+              <tr>
+                <td><strong><span class="arch-tag">Blackwell</span></strong></td>
+                <td class="col-year">2024</td>
+                <td class="col-product">4&nbsp;nm</td>
+                <td class="col-product">GB100</td>
+                <td>Dual-die GPU connected via NV-HBI (10 TB/s die-to-die). Fifth-generation Tensor Cores. 30× inference throughput over H100 for LLMs. GB200 NVL72 rack delivers 1.4 exaFLOPS. Redefines what "a GPU" means.</td>
+              </tr>
+
+            </tbody>
+
+            <tfoot>
+              <tr>
+                <td colspan="5">
+                  &#9432;&nbsp; Process nodes listed are primary manufacturing nodes at launch.
+                  Some architectures span multiple nodes (e.g., Ampere: 7nm for A100, 8nm for RTX 30 consumer series).
+                  Sources: NVIDIA technical whitepapers and IEEE publications.
+                </td>
+              </tr>
+            </tfoot>
+
+          </table><!-- /#architecture-table -->
+        </div><!-- /.table-wrapper -->
+      </div><!-- /.table-block (architecture) -->
+
+    </div><!-- /.container -->
+  </section><!-- /.tables-section -->
+
+
+  <!-- ══════════════════════════════════════════════════════════════════
+       5. VISUAL TIMELINE STRIP
+       Horizontal scrollable strip divided into four decade sections.
+       Each decade has labeled event dots positioned on a spine line.
+       Events stagger above/below the spine for readability.
+  ══════════════════════════════════════════════════════════════════════ -->
+  <section class="visual-timeline-section" aria-labelledby="vtl-heading">
+    <div class="container">
+      <div class="section-label" aria-hidden="true">Visual Timeline</div>
+      <h2 class="section-title reveal" id="vtl-heading">
+        The <span class="text-gradient">Journey</span> at a Glance
+      </h2>
+      <p class="section-desc reveal reveal-delay-1" style="margin-bottom: var(--space-2xl); color: var(--clr-text-muted);">
+        Scroll right to travel through three decades of GPU evolution.
+        Highlighted dots mark world-changing milestones.
+      </p>
+    </div>
+
+    <!-- The scrollable track sits outside the container so it can bleed edge-to-edge -->
+    <div class="vtl-scroll-container" role="region" aria-label="Interactive visual timeline" tabindex="0">
+      <div class="vtl-track" id="vtl-track">
+
+        <!-- ── DECADE: 1990s ── -->
+        <div class="vtl-decade" aria-label="1990s decade">
+          <div class="vtl-decade-label" aria-hidden="true">1990s</div>
+          <div class="vtl-events">
+
+            <div class="vtl-event">
+              <div class="vtl-dot vtl-dot-key" title="1993: NVIDIA founded" aria-label="1993 NVIDIA Founded"></div>
+              <div class="vtl-connector" aria-hidden="true"></div>
+              <div class="vtl-label">
+                <span class="vtl-label-year">1993</span>
+                <span class="vtl-label-name">NVIDIA Founded</span>
+              </div>
+            </div>
+
+            <div class="vtl-event">
+              <div class="vtl-dot" title="1995: NV1 released"></div>
+              <div class="vtl-connector" aria-hidden="true"></div>
+              <div class="vtl-label">
+                <span class="vtl-label-year">1995</span>
+                <span class="vtl-label-name">NV1 GPU</span>
+              </div>
+            </div>
+
+            <div class="vtl-event">
+              <div class="vtl-dot" title="1997: RIVA 128"></div>
+              <div class="vtl-connector" aria-hidden="true"></div>
+              <div class="vtl-label">
+                <span class="vtl-label-year">1997</span>
+                <span class="vtl-label-name">RIVA 128</span>
+              </div>
+            </div>
+
+            <div class="vtl-event">
+              <div class="vtl-dot vtl-dot-key" title="1999: GeForce 256 — first GPU"></div>
+              <div class="vtl-connector" aria-hidden="true"></div>
+              <div class="vtl-label">
+                <span class="vtl-label-year">1999</span>
+                <span class="vtl-label-name">GeForce 256 &amp; IPO</span>
+              </div>
+            </div>
+
+          </div>
+        </div><!-- /decade 1990s -->
+
+        <!-- ── DECADE: 2000s ── -->
+        <div class="vtl-decade" aria-label="2000s decade">
+          <div class="vtl-decade-label" aria-hidden="true">2000s</div>
+          <div class="vtl-events">
+
+            <div class="vtl-event">
+              <div class="vtl-dot" title="2001: Xbox Partnership"></div>
+              <div class="vtl-connector" aria-hidden="true"></div>
+              <div class="vtl-label">
+                <span class="vtl-label-year">2001</span>
+                <span class="vtl-label-name">Xbox GPU</span>
+              </div>
+            </div>
+
+            <div class="vtl-event">
+              <div class="vtl-dot vtl-dot-key" title="2006: CUDA Launched"></div>
+              <div class="vtl-connector" aria-hidden="true"></div>
+              <div class="vtl-label">
+                <span class="vtl-label-year">2006</span>
+                <span class="vtl-label-name">CUDA Launched</span>
+              </div>
+            </div>
+
+            <div class="vtl-event">
+              <div class="vtl-dot" title="2008: Tesla Architecture"></div>
+              <div class="vtl-connector" aria-hidden="true"></div>
+              <div class="vtl-label">
+                <span class="vtl-label-year">2008</span>
+                <span class="vtl-label-name">Tesla Arch.</span>
+              </div>
+            </div>
+
+          </div>
+        </div><!-- /decade 2000s -->
+
+        <!-- ── DECADE: 2010s ── -->
+        <div class="vtl-decade" aria-label="2010s decade">
+          <div class="vtl-decade-label" aria-hidden="true">2010s</div>
+          <div class="vtl-events">
+
+            <div class="vtl-event">
+              <div class="vtl-dot" title="2010: Fermi"></div>
+              <div class="vtl-connector" aria-hidden="true"></div>
+              <div class="vtl-label">
+                <span class="vtl-label-year">2010</span>
+                <span class="vtl-label-name">Fermi</span>
+              </div>
+            </div>
+
+            <div class="vtl-event">
+              <div class="vtl-dot vtl-dot-key" title="2012: AlexNet Deep Learning Breakthrough"></div>
+              <div class="vtl-connector" aria-hidden="true"></div>
+              <div class="vtl-label">
+                <span class="vtl-label-year">2012</span>
+                <span class="vtl-label-name">AlexNet / Deep Learning</span>
+              </div>
+            </div>
+
+            <div class="vtl-event">
+              <div class="vtl-dot" title="2014: Maxwell"></div>
+              <div class="vtl-connector" aria-hidden="true"></div>
+              <div class="vtl-label">
+                <span class="vtl-label-year">2014</span>
+                <span class="vtl-label-name">Maxwell</span>
+              </div>
+            </div>
+
+            <div class="vtl-event">
+              <div class="vtl-dot" title="2016: Pascal & DGX-1"></div>
+              <div class="vtl-connector" aria-hidden="true"></div>
+              <div class="vtl-label">
+                <span class="vtl-label-year">2016</span>
+                <span class="vtl-label-name">Pascal &amp; DGX-1</span>
+              </div>
+            </div>
+
+            <div class="vtl-event">
+              <div class="vtl-dot" title="2017: Volta / Tensor Cores"></div>
+              <div class="vtl-connector" aria-hidden="true"></div>
+              <div class="vtl-label">
+                <span class="vtl-label-year">2017</span>
+                <span class="vtl-label-name">Volta / Tensor Cores</span>
+              </div>
+            </div>
+
+            <div class="vtl-event">
+              <div class="vtl-dot" title="2018: Turing / RTX Ray Tracing"></div>
+              <div class="vtl-connector" aria-hidden="true"></div>
+              <div class="vtl-label">
+                <span class="vtl-label-year">2018</span>
+                <span class="vtl-label-name">Turing / RTX</span>
+              </div>
+            </div>
+
+          </div>
+        </div><!-- /decade 2010s -->
+
+        <!-- ── DECADE: 2020s ── -->
+        <div class="vtl-decade" aria-label="2020s decade">
+          <div class="vtl-decade-label" aria-hidden="true">2020s</div>
+          <div class="vtl-events">
+
+            <div class="vtl-event">
+              <div class="vtl-dot vtl-dot-key" title="2020: Ampere — largest GPU ever at launch"></div>
+              <div class="vtl-connector" aria-hidden="true"></div>
+              <div class="vtl-label">
+                <span class="vtl-label-year">2020</span>
+                <span class="vtl-label-name">Ampere A100</span>
+              </div>
+            </div>
+
+            <div class="vtl-event">
+              <div class="vtl-dot" title="2022: Hopper H100"></div>
+              <div class="vtl-connector" aria-hidden="true"></div>
+              <div class="vtl-label">
+                <span class="vtl-label-year">2022</span>
+                <span class="vtl-label-name">Hopper H100</span>
+              </div>
+            </div>
+
+            <div class="vtl-event">
+              <div class="vtl-dot vtl-dot-key" title="2023: $1T Market Cap — AI Boom"></div>
+              <div class="vtl-connector" aria-hidden="true"></div>
+              <div class="vtl-label">
+                <span class="vtl-label-year">2023</span>
+                <span class="vtl-label-name">$1T Market Cap</span>
+              </div>
+            </div>
+
+            <div class="vtl-event">
+              <div class="vtl-dot vtl-dot-key" title="2024: Blackwell Architecture"></div>
+              <div class="vtl-connector" aria-hidden="true"></div>
+              <div class="vtl-label">
+                <span class="vtl-label-year">2024</span>
+                <span class="vtl-label-name">Blackwell B200</span>
+              </div>
+            </div>
+
+            <div class="vtl-event">
+              <div class="vtl-dot" title="2025: Rubin Announced"></div>
+              <div class="vtl-connector" aria-hidden="true"></div>
+              <div class="vtl-label">
+                <span class="vtl-label-year">2025</span>
+                <span class="vtl-label-name">Rubin R100</span>
+              </div>
+            </div>
+
+            <div class="vtl-event">
+              <div class="vtl-dot vtl-dot-key" title="2026: $3.3T Most Valuable"></div>
+              <div class="vtl-connector" aria-hidden="true"></div>
+              <div class="vtl-label">
+                <span class="vtl-label-year">2026</span>
+                <span class="vtl-label-name">$3.3T Valuation</span>
+              </div>
+            </div>
+
+          </div>
+        </div><!-- /decade 2020s -->
+
+      </div><!-- /#vtl-track -->
+    </div><!-- /.vtl-scroll-container -->
+  </section><!-- /.visual-timeline-section -->
+
+
+  <!-- ══════════════════════════════════════════════════════════════════
+       6. REVENUE GROWTH BAR CHART (Pure CSS + IntersectionObserver)
+       Six years of approximate annual revenue rendered as CSS bars.
+       No external chart library — 100% HTML/CSS/vanilla JS.
+       Bars animate from scaleY(0) → scaleY(1) when the section
+       enters the viewport via IntersectionObserver.
+  ══════════════════════════════════════════════════════════════════════ -->
+  <section class="revenue-section" aria-labelledby="revenue-heading" id="revenue-section">
+    <div class="container">
+
+      <div class="section-label" aria-hidden="true">Financial Growth</div>
+      <h2 class="section-title reveal" id="revenue-heading">
+        Revenue <span class="text-gradient">Growth</span>
+      </h2>
+      <p class="section-desc reveal reveal-delay-1" style="margin-bottom: var(--space-2xl); color: var(--clr-text-muted);">
+        Annual revenue growth from 2019 to 2024 illustrates NVIDIA's transformation
+        from a gaming-focused company into the infrastructure backbone of the AI era.
+        Fiscal year figures are approximate.
+      </p>
+
+      <!-- Chart outer: contains grid lines and the bar container -->
+      <div class="bar-chart-outer reveal reveal-delay-2" id="bar-chart-container" aria-label="NVIDIA annual revenue bar chart">
+
+        <!-- Y-axis grid lines (5 lines, 0 → $130B) -->
+        <div class="bar-chart-grid" aria-hidden="true">
+          <div class="grid-line" data-label="$130B"></div>
+          <div class="grid-line" data-label="$100B"></div>
+          <div class="grid-line" data-label="$70B"></div>
+          <div class="grid-line" data-label="$40B"></div>
+          <div class="grid-line" data-label="$10B"></div>
+        </div>
+
+        <!-- Bar container: flex row, bars grow from bottom.
+             Heights are expressed as % of chart container (300px).
+             $130B = 100% = 300px; each bar height = (value / 130) × 100% -->
+        <div class="bar-container" id="bar-container" role="list">
+
+          <!--
+            BAR: 2019 — $11.7B
+            Height = (11.7 / 130) × 300px ≈ 27px → 9% of 300px
+            Expressed as a percentage of the flex container height.
+          -->
+          <div class="bar" id="bar-2019"
+               style="height: 9%;"
+               role="listitem"
+               aria-label="2019 revenue: 11.7 billion dollars">
+            <span class="bar-value">$11.7B</span>
+          </div>
+
+          <!-- BAR: 2020 — $16.7B → ~12.8% -->
+          <div class="bar" id="bar-2020"
+               style="height: 12.8%;"
+               role="listitem"
+               aria-label="2020 revenue: 16.7 billion dollars">
+            <span class="bar-value">$16.7B</span>
+          </div>
+
+          <!-- BAR: 2021 — $26.9B → ~20.7% -->
+          <div class="bar" id="bar-2021"
+               style="height: 20.7%;"
+               role="listitem"
+               aria-label="2021 revenue: 26.9 billion dollars">
+            <span class="bar-value">$26.9B</span>
+          </div>
+
+          <!-- BAR: 2022 — $26.97B → ~20.7% (nearly same as 2021) -->
+          <div class="bar" id="bar-2022"
+               style="height: 20.7%;"
+               role="listitem"
+               aria-label="2022 revenue: 26.97 billion dollars">
+            <span class="bar-value">$26.97B</span>
+          </div>
+
+          <!-- BAR: 2023 — $44.9B → ~34.5% -->
+          <div class="bar" id="bar-2023"
+               style="height: 34.5%;"
+               role="listitem"
+               aria-label="2023 revenue: 44.9 billion dollars">
+            <span class="bar-value">$44.9B</span>
+          </div>
+
+          <!-- BAR: 2024 — $130B → 100% (max height) -->
+          <div class="bar" id="bar-2024"
+               style="height: 100%;"
+               role="listitem"
+               aria-label="2024 revenue: 130 billion dollars">
+            <span class="bar-value">$130B</span>
+          </div>
+
+        </div><!-- /#bar-container -->
+
+        <!-- X-axis baseline -->
+        <div class="bar-baseline" aria-hidden="true"></div>
+
+        <!-- X-axis year labels -->
+        <div class="bar-labels" role="list" aria-label="Years">
+          <div class="bar-label" role="listitem">FY2019</div>
+          <div class="bar-label" role="listitem">FY2020</div>
+          <div class="bar-label" role="listitem">FY2021</div>
+          <div class="bar-label" role="listitem">FY2022</div>
+          <div class="bar-label" role="listitem">FY2023</div>
+          <div class="bar-label" role="listitem">FY2024</div>
+        </div>
+
+        <!-- Chart footnote -->
+        <p class="chart-note">
+          * Revenue figures are approximate fiscal year totals. FY2024 ended January 2024.
+          Source: NVIDIA Corporation Annual Reports &amp; Investor Relations.
+        </p>
+
+      </div><!-- /.bar-chart-outer -->
+    </div><!-- /.container -->
+  </section><!-- /.revenue-section -->
+
+
+  <!-- ══════════════════════════════════════════════════════════════════
+       FOOTER
+       Shared across all pages. Mirrors nav links order.
+  ══════════════════════════════════════════════════════════════════════ -->
+  <footer class="footer" id="site-footer" aria-label="Site footer">
+    <div class="container">
+      <div class="footer-grid">
+
+        <!-- Brand column -->
+        <div class="footer-brand">
+          <a href="index.html" class="nav-logo" aria-label="NVIDIA home">
+            <div class="nav-logo-eye" aria-hidden="true">
+              <svg viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                <polygon points="18,3 33,30 3,30" fill="none" stroke="#76b900" stroke-width="1.5"/>
+                <polygon points="18,11 27,27 9,27" fill="#76b900" opacity="0.25"/>
+                <circle cx="18" cy="22" r="3" fill="#76b900"/>
+              </svg>
+            </div>
+            <span class="nav-logo-text">NV<span>IDIA</span></span>
+          </a>
+          <p>
+            Accelerating the world's most important industries through
+            the power of GPU computing, AI, and accelerated data science.
+            Founded 1993 &mdash; Santa Clara, California.
+          </p>
+          <div class="footer-social" aria-label="NVIDIA social media">
+            <a href="https://www.linkedin.com/company/nvidia" class="social-link" aria-label="LinkedIn" target="_blank" rel="noopener">in</a>
+            <a href="https://twitter.com/nvidia" class="social-link" aria-label="Twitter/X" target="_blank" rel="noopener">𝕏</a>
+            <a href="https://github.com/NVIDIA" class="social-link" aria-label="GitHub" target="_blank" rel="noopener">&#9673;</a>
+            <a href="https://www.youtube.com/nvidia" class="social-link" aria-label="YouTube" target="_blank" rel="noopener">&#9654;</a>
+          </div>
+        </div>
+
+        <!-- Company nav column -->
+        <div class="footer-col">
+          <h4>Company</h4>
+          <ul class="footer-links" role="list">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="about.html">About &amp; Founders</a></li>
+            <li><a href="products.html">Products</a></li>
+            <li><a href="staff.html">Staff</a></li>
+            <li><a href="timeline.html" aria-current="page">Timeline</a></li>
+            <li><a href="feedback.html">Feedback</a></li>
+          </ul>
+        </div>
+
+        <!-- Technologies column -->
+        <div class="footer-col">
+          <h4>Technologies</h4>
+          <ul class="footer-links" role="list">
+            <li><a href="products.html">GeForce Gaming GPUs</a></li>
+            <li><a href="products.html">Data Center AI</a></li>
+            <li><a href="products.html">CUDA Platform</a></li>
+            <li><a href="products.html">DLSS &amp; RTX</a></li>
+            <li><a href="products.html">NVIDIA Drive</a></li>
+          </ul>
+        </div>
+
+        <!-- Contact info column -->
+        <div class="footer-col">
+          <h4>Contact</h4>
+          <div class="footer-contact-item">
+            <span class="icon" aria-hidden="true">&#128205;</span>
+            <p>2788 San Tomas Expressway<br>Santa Clara, CA 95051, USA</p>
+          </div>
+          <div class="footer-contact-item">
+            <span class="icon" aria-hidden="true">&#128222;</span>
+            <p>+1 (408) 486-2000</p>
+          </div>
+          <div class="footer-contact-item">
+            <span class="icon" aria-hidden="true">&#128140;</span>
+            <p>investor.relations@nvidia.com</p>
+          </div>
+        </div>
+
+      </div><!-- /.footer-grid -->
+
+      <!-- Footer bottom bar: copyright + tagline -->
+      <div class="footer-bottom">
+        <p>
+          &copy; <span id="footer-year"></span>
+          <span>NVIDIA Corporation</span>. All rights reserved.
+          NVIDIA, the NVIDIA logo, GeForce, CUDA, and Blackwell are trademarks of NVIDIA Corporation.
+        </p>
+        <p>Built with <span>&#9632;</span> GPU speed.</p>
+      </div>
+
+    </div><!-- /.container -->
+  </footer><!-- /#site-footer -->
+
+
+  <!-- ══════════════════════════════════════════════════════════════════
+       SCRIPTS
+       Load order: data.js → main.js → page-specific inline script.
+       main.js handles: nav scroll, hamburger, .reveal IntersectionObserver.
+  ══════════════════════════════════════════════════════════════════════ -->
+  <script src="js/data.js"></script>
+  <script src="js/main.js"></script>
+
+  <script>
+    /**
+     * timeline.js (inline)
+     * ─────────────────────────────────────────────────────────────────
+     * Page-specific JavaScript for timeline.html.
+     *
+     * Responsibilities:
+     *   1. Revenue bar chart animation via IntersectionObserver.
+     *      When #bar-chart-container enters the viewport, all .bar
+     *      elements receive the .animated class which triggers the
+     *      CSS scaleY transition from 0 → 1.
+     *
+     *   2. Visual timeline dot hover tooltip enhancement
+     *      (title attributes already set in HTML for basic tooltip).
+     *
+     *   3. Table row keyboard accessibility:
+     *      highlight-row elements get aria-label enhancements.
+     * ─────────────────────────────────────────────────────────────────
+     */
+
+    /* ── 1. BAR CHART ANIMATION ───────────────────────────────────── */
+    (function initBarChart() {
+      const chartContainer = document.getElementById('bar-chart-container');
+      const bars           = document.querySelectorAll('.bar');
+
+      if (!chartContainer || bars.length === 0) return;
+
+      /**
+       * IntersectionObserver: fires when the chart container scrolls
+       * into view. Once triggered, adds .animated to all bars.
+       * Threshold of 0.25 means 25% of the element must be visible.
+       */
+      const observer = new IntersectionObserver(
+        function(entries) {
+          entries.forEach(function(entry) {
+            if (entry.isIntersecting) {
+              // Trigger bar grow animation
+              bars.forEach(function(bar) {
+                bar.classList.add('animated');
+              });
+              // Disconnect after first trigger — animation only plays once
+              observer.disconnect();
+            }
+          });
+        },
+        { threshold: 0.25 }
+      );
+
+      observer.observe(chartContainer);
+    })();
+
+
+    /* ── 2. VISUAL TIMELINE: active highlight on dot click ───────── */
+    (function initTimelineDots() {
+      const dots = document.querySelectorAll('.vtl-dot');
+
+      dots.forEach(function(dot) {
+        dot.addEventListener('click', function() {
+          // Remove active state from any previously active dot
+          dots.forEach(function(d) { d.style.background = ''; });
+          // Highlight clicked dot bright
+          this.style.background = 'var(--clr-green-bright)';
+          this.style.boxShadow  = 'var(--glow-lg)';
+        });
+      });
+    })();
+
+
+    /* ── 3. TABLE: add aria-label to highlight rows for screen readers */
+    (function enhanceHighlightRows() {
+      const highlightRows = document.querySelectorAll('.highlight-row');
+      highlightRows.forEach(function(row) {
+        const yearCell = row.querySelector('.col-year');
+        if (yearCell) {
+          row.setAttribute('aria-label',
+            'Key milestone year: ' + yearCell.textContent.trim()
+          );
+        }
+      });
+    })();
+
+
+    /* ── 4. TABLE SORT indicator (visual-only, keyboard accessible) ── */
+    /**
+     * Clicking a <th> in #timeline-table adds an ascending/descending
+     * sort indicator (▲/▼) via aria-sort. Actual row reordering is
+     * deliberately omitted to keep the chronological narrative intact,
+     * but the visual affordance is provided.
+     */
+    (function initTableSortIndicator() {
+      const ths = document.querySelectorAll('#timeline-table thead th');
+      ths.forEach(function(th) {
+        th.setAttribute('tabindex', '0');
+        th.setAttribute('role', 'columnheader');
+        th.style.cursor = 'pointer';
+        th.style.userSelect = 'none';
+
+        function toggleSortIndicator() {
+          const current = th.getAttribute('aria-sort');
+          // Reset all other columns
+          ths.forEach(function(t) {
+            t.removeAttribute('aria-sort');
+            t.style.color = '';
+          });
+          // Toggle this column
+          if (current === 'ascending') {
+            th.setAttribute('aria-sort', 'descending');
+          } else {
+            th.setAttribute('aria-sort', 'ascending');
+          }
+          th.style.color = 'var(--clr-green-bright)';
+        }
+
+        th.addEventListener('click', toggleSortIndicator);
+        th.addEventListener('keydown', function(e) {
+          if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            toggleSortIndicator();
+          }
+        });
+      });
+    })();
+
+  </script>
+
+</body>
+</html>
